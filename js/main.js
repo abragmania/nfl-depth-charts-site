@@ -1,13 +1,13 @@
-import * as router from "./router.js?v=25b394fd6c";
-import { renderLanding } from "./landing.js?v=25b394fd6c";
-import { renderTeam } from "./team.js?v=25b394fd6c";
-import { renderZoomSide, renderZoomGroup } from "./zoom.js?v=25b394fd6c";
-import { renderMatchup } from "./matchup.js?v=25b394fd6c";
-import { renderGuide } from "./guide.js?v=25b394fd6c";
-import { openPanel } from "./panel.js?v=25b394fd6c";
-import { esc } from "./cards.js?v=25b394fd6c";
-import { disposeCurrentView } from "./viewfit.js?v=25b394fd6c";
-import "./refresh.js?v=25b394fd6c"; // side effect only: defines window.NFLRefresh
+import * as router from "./router.js?v=80b4b143bd";
+import { renderLanding } from "./landing.js?v=80b4b143bd";
+import { renderTeam } from "./team.js?v=80b4b143bd";
+import { renderZoomSide, renderZoomGroup } from "./zoom.js?v=80b4b143bd";
+import { renderMatchup } from "./matchup.js?v=80b4b143bd";
+import { renderGuide } from "./guide.js?v=80b4b143bd";
+import { openPanel } from "./panel.js?v=80b4b143bd";
+import { esc } from "./cards.js?v=80b4b143bd";
+import { disposeCurrentView } from "./viewfit.js?v=80b4b143bd";
+import "./refresh.js?v=80b4b143bd"; // side effect only: defines window.NFLRefresh
 
 const root = document.getElementById("app");
 const search = document.getElementById("search");

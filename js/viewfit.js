@@ -17,7 +17,7 @@
 
 // D138: the list mode's second threshold is "too narrow to draw the field at the floor", which is the
 // design canvas times that floor — read from field.js rather than written down twice.
-import { LAYOUT_WIDTH } from "./field.js?v=25b394fd6c";
+import { LAYOUT_WIDTH } from "./field.js?v=80b4b143bd";
 
 // ---- view registry ----------------------------------------------------------------------------
 
@@ -245,61 +245,7 @@ export function shortNamesSpread(kWidth, kHeight, min = SHORT_NAMES_MIN_SPREAD) 
 // leave the same window at two sizes depending on how it was reached. A resize redraws at the exact spread instead.
 const SHORT_RESPREAD_TOLERANCE = 0.0005;
 
-// D138: about 1320 — the widest window that still cannot draw the field readably when held upright.
-export const LIST_PORTRAIT_WIDTH = Math.round(LAYOUT_WIDTH * MIN_READABLE_SCALE) + 24;
 const STEP_RANK = { none: 0, header: 1, depth: 2, scroll: 3 };
-
-// ---- D138: the phone/tablet LIST, the step before all the others -------------------------------
-//
-// D138 (Adam, 2026-09-17, for "people I share the link with"): "I would like this to auto-properly appear
-// on phones." An upright phone gets no field at all — a vertical list by position group — and so does a
-// tablet held upright. The decision is a MEASUREMENT of the window and nothing else: no user-agent string,
-// no device sniffing, and no CSS media query (a query may STYLE the list; it may not decide the mode, or
-// the page and the code would hold two different opinions about which view is on screen).
-//
-// Two windows take the list:
-//   width < LIST_MAX_WIDTH                     any phone, whichever way up it is held
-//   portrait AND width < LIST_PORTRAIT_WIDTH   a window taller than it is wide that could not draw the
-//                                              field readably even at D134's floor (a tablet upright)
-// LIST_PORTRAIT_WIDTH is the design canvas at the readable floor plus the page's own side chrome, so it
-// moves with the floor instead of being a number that quietly goes stale.
-export const LIST_MAX_WIDTH = 700;
-// D138 IS PARKED ON PURPOSE (Adam: "phone step 1 doesn't need to happen yet, let's get the main thing
-// looking right first"). THE ONE SWITCH: while it is false the list is unreachable and every window on
-// every page behaves exactly as it did before the phone work — isListWindow below is the single point any
-// caller can reach the list through, so nothing else needs a guard. `?phone=1` in the URL forces it on for
-// QA of the unfinished work; the URL is read once, at startup, and never again. PROJECT.md's PHONE VIEW line holds
-// the inventory.
-export const PHONE_LIST_ENABLED = false;
-const PHONE_LIST_FORCED = typeof location !== "undefined" && /[?&]phone=1(&|$)/.test(location.search || "");
-export const phoneListOn = () => PHONE_LIST_ENABLED || PHONE_LIST_FORCED;
-
-// The rule itself, exported so the ruling stays under test while the feature is parked: turning the switch
-// on must not be the first time anybody finds out what these two bars do.
-// A sideways phone is NOT a list window (its width clears both bars), which is D138 decision (1): it keeps
-// the field, and step 5 will give it drag-to-pan.
-export function listWindowRule(width, height, current = "none") {
-  // Once the list is in force it is only given back when the window is comfortably big enough for the
-  // field, exactly as every other step in this file is (FIT_HYSTERESIS): a window dragged across the
-  // threshold cannot flip the whole page back and forth. Leaving the list at 700 x 1.05 = 735.
-  const slack = current === "list" ? FIT_HYSTERESIS : 1;
-  if (width < LIST_MAX_WIDTH * slack) return true;
-  return height > width && width < LIST_PORTRAIT_WIDTH * slack;
-}
-
-// What every caller actually asks. With the switch off this is `false` for every window there is.
-export function isListWindow(width, height, current = "none") {
-  return phoneListOn() && listWindowRule(width, height, current);
-}
-
-// The mode the app is in NOW. The list and the field are two different renders rather than two states of
-// one view, so the hysteresis above needs somewhere to remember which one is on screen; every entry point
-// (the team page's first render, the list's own resize watcher) goes through this one function.
-let currentViewMode = "field";
-export function decideViewMode(width = window.innerWidth, height = window.innerHeight) {
-  currentViewMode = isListWindow(width, height, currentViewMode) ? "list" : "field";
-  return currentViewMode;
-}
 
 // D140 (lead, 2026-09-17): in the SCROLLING state only, the canvas is the club's own natural height
 // (field.js's `ownHeight` option) while the scale stays pinned to the floor, so every club still draws at
@@ -321,12 +267,7 @@ const STEP_GAIN = K_EPSILON;
 // The scale is `min(width fit, height fit)` on the UNSPREAD canvas, which is exactly what mountScaledField
 // ends up applying: the spread is chosen to make the canvas fill the width at the height fit, so a
 // height-bound page lands on the height fit and a width-bound one on the width fit either way.
-export function chooseFitStep({ width, height, headerGain = 0, full, reduced = null, floor = 0, steps = {}, current = "none", own = null,
-  winWidth = width, winHeight = height }) {
-  // D138: the list is decided before any scale arithmetic — a window this narrow cannot draw a readable
-  // field at all, so no step below can help it. It is asked of the WINDOW (winWidth/winHeight), never of
-  // the field's own box: an open 440px panel narrows the box without making the window a phone.
-  if (steps.list && isListWindow(winWidth, winHeight, current)) return { step: "list", scale: 0, scrolls: false };
+export function chooseFitStep({ width, height, headerGain = 0, full, reduced = null, floor = 0, steps = {}, current = "none", own = null }) {
   const scaleAt = (h, p) => capToWidthFit(width / p.layoutWidth, h / p.layoutHeight);
   const useHeader = !!steps.header;
   const useDepth = !!(steps.depth && reduced);
@@ -497,7 +438,7 @@ export function mountScaledField({ root, probe, build, onDraw, onText, panel = n
   // D134 cascade state: which step is in force, what folding the chrome away was actually worth, whether
   // the page is in the floor-and-scroll state, and whether an expanded column has forced full depth back.
   const floor = cascade?.floor || 0;
-  const steps = { header: !!cascade?.setCompact, depth: !!(cascade?.setDepth && cascade?.reduced), list: !!cascade?.setList };
+  const steps = { header: !!cascade?.setCompact, depth: !!(cascade?.setDepth && cascade?.reduced) };
   let step = "none";
   // D107: the width below which this page's chrome folds for EVERY club, whatever its own header would do
   // (HEADER_FOLD_WIDTH; 0 or absent leaves the fold to the cascade alone, which is what the side pages and
@@ -664,17 +605,8 @@ export function mountScaledField({ root, probe, build, onDraw, onText, panel = n
         floor, steps: expandedFullDepth ? { ...steps, depth: false } : steps,
         current: memoryless ? "none" : current,
         own: cascade?.own || null, // D140: read only in the scrolling state, and only when the page offers it
-        // D138: the list is a question about the WINDOW, not about the box this field was given.
-        winWidth: window.innerWidth, winHeight: window.innerHeight,
       });
       decision = ask(step);
-      // D138: a window that has become a list window is no longer this view's problem — the page re-renders
-      // as the list and this mount is disposed with it. Deferred out of the measuring path so nothing is
-      // re-entered halfway through a decision.
-      if (decision.step === "list") {
-        setTimeout(() => { if (!dead) cascade.setList(); }, 0);
-        return { changed: false, redraw: false };
-      }
       // What folding the header away is worth is MEASURED, not remembered, on every fresh decision: it is
       // folded once, measured for real, and the decision then made on that number. Remembering it across
       // loads is what let one cold load decide on a stale zero and take a step further down the cascade than

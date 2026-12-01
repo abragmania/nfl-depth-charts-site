@@ -3,21 +3,16 @@
 <head>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8MNFFYKRD"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-Y8MNFFYKRD');window.addEventListener('hashchange', function () { gtag('event', 'page_view', { page_location: location.href, page_path: location.pathname + location.hash }); });</script>
 <meta charset="utf-8">
-<!-- D138/B3 is PARKED with the rest of the phone view (viewfit.js's PHONE_LIST_ENABLED): the phone step
-     wants `viewport-fit=cover` here, which only pays off once the app bar carries the notch's own
-     env(safe-area-inset-*) padding, so the meta goes back in with that step rather than ahead of it.
-     Whenever it lands: never user-scalable=no — a reader must always be able to pinch a depth chart. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- D67: tools/publish.mjs rewrites this to "1" in the published copy. "1" means "there is no server":
      public/js/api.js reads the pre-rendered files under api/ and refresh.js hides the Refresh control. -->
 <meta name="nfl-static" content="1">
 <title>NFL Depth Charts</title>
-<link rel="stylesheet" href="css/styles.css?v=25b394fd6c">
-<link rel="stylesheet" href="css/panel.css?v=25b394fd6c">
-<link rel="stylesheet" href="css/zoom.css?v=25b394fd6c">
-<link rel="stylesheet" href="css/matchup.css?v=25b394fd6c">
-<link rel="stylesheet" href="css/phone.css?v=25b394fd6c">
-<link rel="stylesheet" href="css/guide.css?v=25b394fd6c">
+<link rel="stylesheet" href="css/styles.css?v=80b4b143bd">
+<link rel="stylesheet" href="css/panel.css?v=80b4b143bd">
+<link rel="stylesheet" href="css/zoom.css?v=80b4b143bd">
+<link rel="stylesheet" href="css/matchup.css?v=80b4b143bd">
+<link rel="stylesheet" href="css/guide.css?v=80b4b143bd">
 </head>
 <body>
 <header class="topbar">
@@ -28,7 +23,7 @@
 </header>
 <main id="app" aria-live="polite"></main>
 <!-- D209 part (1): the shared site strip (brand + Depth Charts/Analytics tabs), painted into #sitebar above. -->
-<script type="module" src="js/sitebar.js?v=25b394fd6c"></script>
-<script type="module" src="js/main.js?v=25b394fd6c"></script>
+<script type="module" src="js/sitebar.js?v=80b4b143bd"></script>
+<script type="module" src="js/main.js?v=80b4b143bd"></script>
 </body>
 </html>

@@ -1,11 +1,10 @@
-import { getTeams, getTeam, invalidateTeam } from "./api.js?v=25b394fd6c";
-import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=25b394fd6c";
-import { renderColumn, renderTray, esc, fitNames, wireDepthToggles, espnSchemeOf, unitTagsHtml, assetUrl } from "./cards.js?v=25b394fd6c";
-import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, decideViewMode, HEADER_FOLD_WIDTH } from "./viewfit.js?v=25b394fd6c";
-import { navStripHtml, wireNav } from "./nav.js?v=25b394fd6c";
-import { renderPhoneList } from "./phonelist.js?v=25b394fd6c";
-import { isPlated, crestSrc } from "./clublogo.js?v=25b394fd6c";
-import { fmtKickoffET } from "./gamesbar.js?v=25b394fd6c";
+import { getTeams, getTeam, invalidateTeam } from "./api.js?v=80b4b143bd";
+import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=80b4b143bd";
+import { renderColumn, renderTray, esc, fitNames, wireDepthToggles, espnSchemeOf, unitTagsHtml, assetUrl } from "./cards.js?v=80b4b143bd";
+import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=80b4b143bd";
+import { navStripHtml, wireNav } from "./nav.js?v=80b4b143bd";
+import { isPlated, crestSrc } from "./clublogo.js?v=80b4b143bd";
+import { fmtKickoffET } from "./gamesbar.js?v=80b4b143bd";
 
 const dash = "—";
 const STALE_HOURS = 36;
@@ -220,8 +219,7 @@ export const REDUCED_DEPTH_OPTS = { maxDepthRows: REDUCED_DEPTH_ROWS, depthChip:
 // `cascadeOpts` (D134): `floor` is this page's own readable-scale floor, `depth` whether it offers the
 // less-depth step, `setCompact` its own chrome-folding hook, and `foldWidth` (D107) the window width below
 // which that hook is held on for every club however well this one fits. A page that passes none of them keeps the
-// team page's own defaults. D138 adds `setList`: only a page that knows how to draw itself as the phone
-// list offers that step, which today is the Team page alone (step 1).
+// team page's own defaults.
 export function mountTeamField(root, view, team, teamAbbr, layoutOpts = {}, cascadeOpts = {}) {
   const panel = root.querySelector(".player-panel");
   let depthOpts = null; // set by the cascade's setDepth hook below; read by every build from here on
@@ -251,7 +249,6 @@ export function mountTeamField(root, view, team, teamAbbr, layoutOpts = {}, casc
       // HEADER_FOLD_WIDTH). The Offense/Defense pages print no key and pass nothing, so they never fold on
       // width alone — their header is one line at every width by CSS.
       foldWidth: cascadeOpts.foldWidth || 0,
-      setList: cascadeOpts.setList || null, // D138: a window that has become a phone window re-renders the page
     },
     onDraw: (el) => { wireFieldClicks(el, teamAbbr); wireDepthToggles(el); fitNames(el); },
     // The names are fitted when the markup is drawn, and again once the real font has landed — the
@@ -327,31 +324,15 @@ export async function renderTeam(root, search, abbr, playerKey) {
     return;
   }
 
-  // D138 step 1: an upright phone, or a tablet held upright, gets the vertical list instead of the field.
-  // ONE decision function makes that call — viewfit.js's own cascade, measuring the window, never a
-  // user-agent string and never a CSS media query. Everything below the branch is the field page,
-  // untouched by the ruling.
   const nav = navStripHtml({ teams, abbr: A, page: "team", primary: team.colourPrimary, secondary: team.colourSecondary });
-  const asList = decideViewMode() === "list";
-  if (asList) {
-    // The nav strip, the club header and the key are this module's markup; the list is handed them as
-    // strings so the two files never import each other. The header goes in without its banner legend
-    // (phonelist puts the key's own chip in the phone header instead).
-    renderPhoneList(root, {
-      view, team, abbr: A,
-      chrome: { nav, header: headerHtml(team, view, fromFixture, teams, false), legend: legendHtml("legend-banner legend-collapsed") },
-      rerender: () => renderTeam(root, search, A, playerKey),
-    });
-  } else {
-    // The field is mounted EMPTY first so mountTeamField can measure the real box (header height, legend
-    // wrapping, the window) before it decides how wide a canvas to ask field.js for — see mountTeamField.
-    // D59: the shared nav strip renders first, directly under the app bar, on every team-context page.
-    root.innerHTML = `
-      ${nav}
-      ${headerHtml(team, view, fromFixture, teams, true)}
-      ${teamBodyHtml(team)}
-      `;
-  }
+  // The field is mounted EMPTY first so mountTeamField can measure the real box (header height, legend
+  // wrapping, the window) before it decides how wide a canvas to ask field.js for — see mountTeamField.
+  // D59: the shared nav strip renders first, directly under the app bar, on every team-context page.
+  root.innerHTML = `
+    ${nav}
+    ${headerHtml(team, view, fromFixture, teams, true)}
+    ${teamBodyHtml(team)}
+    `;
 
   // The router keys the player panel off whichever view last rendered, not off this module specifically —
   // main.js reads this cache to open/close the panel without re-rendering the view underneath it. zoom.js
@@ -362,7 +343,7 @@ export async function renderTeam(root, search, abbr, playerKey) {
   // still applies to them, unchanged.
   window.__nflView = { abbr: A, view, teamMeta: team, page: "team" };
 
-  if (!asList) wireNav(root); // D59: switcher routes to the equivalent page on the newly picked team (the list wires its own)
+  wireNav(root); // D59: switcher routes to the equivalent page on the newly picked team
   wireLegend(root);
 
   // "Refresh now" kicks off a server-side refresh cycle (window.NFLRefresh, from refresh.js — main.js
@@ -382,10 +363,8 @@ export async function renderTeam(root, search, abbr, playerKey) {
   };
   window.addEventListener("nfl:data-refreshed", teamRefreshListener, { once: true });
 
-  if (asList) { highlightSelected(root, playerKey); return; }
   // D134: the whole-team page offers all three steps — fold the legend into its chip, then one backup per
-  // column behind a "+N more" chip, then the readable floor with the page scrolling. D138 adds a fourth
-  // answer above all of them: a window narrow enough for the list re-renders this page as the list.
+  // column behind a "+N more" chip, then the readable floor with the page scrolling.
   // D146 (4): `fillHeight` — with the player panel open the field is WIDTH-bound and the height fit
   // goes unused, so the rows spread into it instead of leaving a bare strip under the field (field.js's
   // bothSides branch). It is inert whenever the height binds, which is every window with the panel shut.
@@ -396,7 +375,6 @@ export async function renderTeam(root, search, abbr, playerKey) {
     // at the same scale on every club's page.
     foldWidth: HEADER_FOLD_WIDTH,
     setCompact: (on) => setTeamCompact(root, on),
-    setList: () => renderTeam(root, search, A, playerKey),
   });
   highlightSelected(root, playerKey);
 }
