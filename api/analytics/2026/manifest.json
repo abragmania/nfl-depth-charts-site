@@ -125,9 +125,9 @@
   },
   {
    "week": 12,
-   "hash": "84be2dccfbd87443",
+   "hash": "23437559eeae420b",
    "plays": 1952,
-   "builtAt": "2026-12-01T12:05:29.666Z"
+   "builtAt": "2026-12-02T11:03:23.665Z"
   }
  ],
  "throughWeek": 12,
@@ -149,25 +149,25 @@
    "sha": "daba66ad0b618519"
   },
   "pfr": {
-   "fetchedAt": "2026-12-01T12:05:04.440Z",
+   "fetchedAt": "2026-12-02T11:02:52.488Z",
    "sha": "0468b5c76ce0bd72"
   },
   "pfrRush": {
-   "fetchedAt": "2026-12-01T12:05:04.705Z",
+   "fetchedAt": "2026-12-02T11:02:52.628Z",
    "sha": "72d87aab9115152c0f2924dc2053a84ad42a814cb22bc3c22e03f37696de8a21"
   },
   "pfrRec": {
-   "fetchedAt": "2026-12-01T12:05:04.970Z",
+   "fetchedAt": "2026-12-02T11:02:52.929Z",
    "sha": "ee0924a5de73ed33197312ea43456f58db9b27e53978b2db0371e755d8cabf2f"
   },
   "routes": {
-   "fetchedAt": "2026-12-01T12:05:05.262Z",
-   "sha": "6348d0fedac69ee46e24c8ac3c62b02a2b7e975798336137accaef599d06eecf"
+   "fetchedAt": "2026-12-02T11:02:53.190Z",
+   "sha": "df450b3bfe7aaea15c229d621edbb034522830f64c0dc880ce5b52633e1a4d68"
   },
   "participation": null,
   "snaps": {
-   "fetchedAt": "2026-12-01T12:00:34.963Z",
-   "sha": "915c6371cf5c13f93f43e6baf275381830713dc6220087a9910468ddf0b5e9ee"
+   "fetchedAt": "2026-12-02T11:00:40.231Z",
+   "sha": "0556d3c0200c6cce92d22c39157a7bc45cc8185c72784a48cbd854b33f256d6f"
   }
  }
 }
