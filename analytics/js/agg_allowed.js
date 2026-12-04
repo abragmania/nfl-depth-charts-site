@@ -48,10 +48,10 @@
 // FANTASY ARGUMENT: optional. When given it must be fantasyByPlayer(blocks, players, allowedFantasyState(st)) (the
 // whole scope of the blocks, no team, opponent, down or quarter filter); omitted, that is computed (memoized there).
 // Results are frozen all the way down.
-import { colIndex, clubGames, rushEvent } from "./agg.js?v=80b4b143bd";
-import { fantasyByPlayer } from "./agg_fantasy.js?v=80b4b143bd";
-import { gamesInWindow } from "./filters.js?v=80b4b143bd";
-import { rankWithTies } from "./agg_grid.js?v=80b4b143bd";
+import { colIndex, clubGames, rushEvent } from "./agg.js?v=67d8a84a25";
+import { fantasyByPlayer } from "./agg_fantasy.js?v=67d8a84a25";
+import { gamesInWindow } from "./filters.js?v=67d8a84a25";
+import { rankWithTies } from "./agg_grid.js?v=67d8a84a25";
 
 export const POS_GROUPS = Object.freeze(["QB", "RB", "WR", "TE"]);
 const GROUP_OF = Object.freeze({ QB: "QB", RB: "RB", FB: "RB", HB: "RB", WR: "WR", TE: "TE" });

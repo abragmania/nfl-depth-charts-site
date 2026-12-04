@@ -7,7 +7,7 @@
 // was published instead of how old the data is. isStatic() is api.js's single source of truth for the mode
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
-import { isStatic, resolveUrl } from "./api.js?v=80b4b143bd";
+import { isStatic, resolveUrl } from "./api.js?v=67d8a84a25";
 
 const POLL_MS = 5000;
 const STALE_HOURS = 36; // matches server/api/refresh.js's isStale()
@@ -90,12 +90,15 @@ export async function poll(onEachStatus) {
 export async function trigger(buttonEl, { force = false } = {}) {
   if (isStatic()) return; // D67: nothing to refresh - the published copy is a snapshot, and the button is hidden
   setSpinning(buttonEl, true);
+  let notRefreshed = false;
   try {
     const { ok, status, body, networkError } = await getJson(`/api/refresh${force ? "?force=1" : ""}`, { method: "POST" });
     if (networkError) throw new Error("could not reach the server");
+    // G94: a 409 other than already_running (not_cycle_machine: this computer could not take over) is an error Adam sees.
+    if (status === 409 && body?.error?.code !== "already_running") { notRefreshed = true; throw new Error(body?.error?.message || "this computer did not refresh"); }
     if (!ok && status !== 409) throw new Error(body?.error?.message || `refresh failed to start (${status})`);
-    // A 409 means one is already running (e.g. the scheduled task fired moments ago) - fall through and
-    // poll that run instead of treating it as a failure.
+    // A 409 already_running means one is already running (e.g. the scheduled task fired moments ago) - fall
+    // through and poll that run instead of treating it as a failure.
     const final = await poll();
     showPublishNote(final?.publish ?? null);
     window.dispatchEvent(new CustomEvent("nfl:data-refreshed"));
@@ -104,7 +107,16 @@ export async function trigger(buttonEl, { force = false } = {}) {
     if (buttonEl) buttonEl.title = e.message;
   } finally {
     setSpinning(buttonEl, false);
+    if (notRefreshed) flashLabel(buttonEl, "Not refreshed", NOT_REFRESHED_MS);
   }
+}
+
+// G94: the button's own label says the press did nothing, for a few seconds, then reads as before (the reason is in its title).
+const NOT_REFRESHED_MS = 8000;
+function flashLabel(buttonEl, text, ms) {
+  if (!buttonEl) return;
+  buttonEl.textContent = text;
+  setTimeout(() => { if (buttonEl.textContent === text) buttonEl.textContent = buttonEl.dataset.origLabel ?? text; }, ms);
 }
 
 // What the last cycle did with the public site, in plain words for the line beside the Refresh now button (never
@@ -235,10 +247,12 @@ export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
   writeLastAutoRefreshAttempt(Date.now());
   try {
     showAutoRefreshToast("Refreshing data…");
-    const { ok: postOk, status, networkError } = await getJson("/api/refresh", { method: "POST" });
+    const { ok: postOk, status, body, networkError } = await getJson("/api/refresh", { method: "POST" });
     if (networkError) throw new Error("could not reach the server");
-    // 409 = a run started between our status check and this POST (another tab, the scheduled task, a
-    // manual click) - not a failure, just poll that run instead, exactly like trigger() does.
+    // 409 already_running = a run started between our status check and this POST (another tab, the scheduled task,
+    // a manual click) - not a failure, just poll that run instead, exactly like trigger() does. G94: any other 409
+    // (not_cycle_machine) refreshed nothing, so "Data updated" is never shown for it.
+    if (status === 409 && body?.error?.code !== "already_running") throw new Error(body?.error?.message || "this computer did not refresh");
     if (!postOk && status !== 409) throw new Error(`auto-refresh failed to start (${status})`);
     await poll();
     showAutoRefreshToast("Data updated");

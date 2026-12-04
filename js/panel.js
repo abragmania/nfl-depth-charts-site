@@ -16,10 +16,10 @@
 // Finding 6: rating, status, and roster designation are already computed on the compiled card and are
 // NEVER refetched here — only bio (draft round, full season/college stats) comes from the network, via
 // GET /api/player/{espnId} (server/api/player.js).
-import { esc, snapHistoryHtml, espnPlacement, espnSchemeOf, gameEndNote } from "./cards.js?v=80b4b143bd";
-import { renderHistory, historyRequest } from "./history.js?v=80b4b143bd";
-import { getPlayer, getHistory, getGameLog, getJson } from "./api.js?v=80b4b143bd";
-import { dkGamePoints } from "../analytics/js/agg_fantasy.js?v=80b4b143bd";
+import { esc, snapHistoryHtml, espnPlacement, espnSchemeOf, gameEndNote } from "./cards.js?v=67d8a84a25";
+import { renderHistory, historyRequest } from "./history.js?v=67d8a84a25";
+import { getPlayer, getHistory, getGameLog, getJson } from "./api.js?v=67d8a84a25";
+import { dkGamePoints } from "../analytics/js/agg_fantasy.js?v=67d8a84a25";
 
 const dash = "—";
 const STATUS_CLASS = {

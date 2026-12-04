@@ -24,8 +24,8 @@
 // single caller would be more invasive than just drawing the (much simpler, single-row) chart this band needs.
 // charts/bars.js is untouched by this file as of this draft.
 
-import { displayed } from "../agg_grid.js?v=80b4b143bd";
-import { snapMethodNote } from "../agg.js?v=80b4b143bd";
+import { displayed } from "../agg_grid.js?v=67d8a84a25";
+import { snapMethodNote } from "../agg.js?v=67d8a84a25";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
