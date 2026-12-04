@@ -12,24 +12,24 @@
 // Interactivity (D177): a weekly bar (the fantasy chart's too) sets the window to that week and back; a zone cell
 // lists the plays behind it; the header has a Back button (router.js backLink: the page he came from, else his
 // position's section, D188) and links to his depth-chart card (new tab) and his team page.
-import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, gamesInWindow, rankHref, defaultState } from "../filters.js?v=67d8a84a25";
-import { backLink } from "../router.js?v=67d8a84a25";
-import { loadFor, loadTeams, displayName, loadStatusFeed, loadTeamView, findCardByGsis, loadPlayerStats, loadPlayerHistory, loadPlayerGameLog, clubCards, loadMadden } from "../data.js?v=67d8a84a25";
-import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=67d8a84a25";
-import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=67d8a84a25";
-import { teammateSplits } from "../agg_absence.js?v=67d8a84a25";
-import { aggregateUsage, usageReference, clubGames, colIndex, REF_POS, poolSnapShare, snapMethodNote, SNAP_SHARE_DEF, countsAsClubAttempt } from "../agg.js?v=67d8a84a25";
-import { renderFilterBar } from "../filterbar.js?v=67d8a84a25";
-import { tierOf } from "../table.js?v=67d8a84a25";
-import { tierNote } from "../agg.js?v=67d8a84a25";
-import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=67d8a84a25";
-import { weeklyStrips } from "../charts/bars.js?v=67d8a84a25";
-import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=67d8a84a25";
-import { ratingBars, routeList } from "../charts/hbars.js?v=67d8a84a25";
-import { headlineRow, fantasyBand, phaseBlock, varianceStrip, maddenFoot, playerHead, currentStatus, latestWeekIn, trendStrip, thisWeekStrip } from "./kit.js?v=67d8a84a25";
+import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, gamesInWindow, rankHref, defaultState } from "../filters.js?v=ffb31dd5e4";
+import { backLink } from "../router.js?v=ffb31dd5e4";
+import { loadFor, loadTeams, displayName, loadStatusFeed, loadTeamView, findCardByGsis, loadPlayerStats, loadPlayerHistory, loadPlayerGameLog, clubCards, loadMadden } from "../data.js?v=ffb31dd5e4";
+import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=ffb31dd5e4";
+import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=ffb31dd5e4";
+import { teammateSplits } from "../agg_absence.js?v=ffb31dd5e4";
+import { aggregateUsage, usageReference, clubGames, colIndex, REF_POS, poolSnapShare, snapMethodNote, SNAP_SHARE_DEF, countsAsClubAttempt } from "../agg.js?v=ffb31dd5e4";
+import { renderFilterBar } from "../filterbar.js?v=ffb31dd5e4";
+import { tierOf } from "../table.js?v=ffb31dd5e4";
+import { tierNote } from "../agg.js?v=ffb31dd5e4";
+import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=ffb31dd5e4";
+import { weeklyStrips } from "../charts/bars.js?v=ffb31dd5e4";
+import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=ffb31dd5e4";
+import { ratingBars, routeList } from "../charts/hbars.js?v=ffb31dd5e4";
+import { headlineRow, fantasyBand, phaseBlock, varianceStrip, maddenFoot, playerHead, currentStatus, latestWeekIn, trendStrip, thisWeekStrip } from "./kit.js?v=ffb31dd5e4";
 // D209 part (2): the depth-chart card block that opens every player page, drawn by the SAME code the
 // depth-chart panel uses (public/js/panel.js) — never a copy. See cardBlockHtml/loadCard below.
-import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=67d8a84a25";
+import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=ffb31dd5e4";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NA = `<span class="an-na">–</span>`;

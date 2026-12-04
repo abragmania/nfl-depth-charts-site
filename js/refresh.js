@@ -7,7 +7,9 @@
 // was published instead of how old the data is. isStatic() is api.js's single source of truth for the mode
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
-import { isStatic, resolveUrl } from "./api.js?v=67d8a84a25";
+// Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
+import { isStatic, resolveUrl } from "./api.js?v=ffb31dd5e4";
+import { mountPullNow } from "./site_pull.js?v=ffb31dd5e4";
 
 const POLL_MS = 5000;
 const STALE_HOURS = 36; // matches server/api/refresh.js's isStale()
@@ -275,7 +277,8 @@ function renderPublishedStatus(el, body) {
   el.hidden = false;
   el.classList.remove("amber");
   el.style.background = ""; el.style.color = "";
-  el.title = [at ? `Published ${new Date(at).toLocaleString()}` : "", ...cadenceLines(body?.cadence), "This is a published copy; it updates only when a new snapshot is published."].filter(Boolean).join("\n");
+  el.title = [at ? `Published ${new Date(at).toLocaleString()}` : "", ...cadenceLines(body?.cadence), "This is a published copy; Pull now refreshes and republishes it on GitHub's servers."].filter(Boolean).join("\n");
+  mountPullNow(el); // cloud pull: once per page load, after the chip
 }
 
 // The Refresh now button is markup owned by public/js/team.js and re-created on every team render, so the
