@@ -4,16 +4,16 @@
 // direction was dropped by Adam. The columns read Production, Opportunity, Efficiency, then the ancillary groups (the
 // COLS note below). Every figure comes from agg_rush.js (pure); this file draws, sorts and wires clicks.
 // The weekly strips and the team pill are qb.js's, shared.
-import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=a25ad61a16";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=a25ad61a16";
-import { clubAbbr } from "../clublogo.js?v=a25ad61a16";
-import { clubGames, tierNote, TIER_NAMES, MIN_POOL, POOL_PER_GAME, POOL_FLOOR, snapMethodNote } from "../agg.js?v=a25ad61a16";
-import { aggregateRush, rushReference, rushTier, sortRushRows, rushOpts, rushQueryFrom, RUSH_DEFAULT_POS, RUSH_MIN_CAR, RUSH_TIER_KEYS, BIN_LABELS, GOAL_LINE } from "../agg_rush.js?v=a25ad61a16";
-import { renderFilterBar } from "../filterbar.js?v=a25ad61a16";
-import { decorateDeciding } from "../deciding.js?v=a25ad61a16";
-import { involvementSignals, signalHtml } from "../agg_signal.js?v=a25ad61a16";
-import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=a25ad61a16";
-import { DK_TIPS, CATCH_TIP, withGroups, RZ_TIPS, withRzFigures, shareSample, shareCountHtml, groupCells, viewFrom, withView, columnsFor, pickView, viewCell, wantsDeciding, withViewSort, defaultSortFor, l3Title, WK_COLS, DEC_GROUPS, L3_NOTE, fitOpen, wireView, statusChip, statusNameClass, statusApplies, hlOf, withHl, scrollToHl } from "../table.js?v=a25ad61a16";
+import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=4d92ca46fe";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=4d92ca46fe";
+import { clubAbbr } from "../clublogo.js?v=4d92ca46fe";
+import { clubGames, tierNote, TIER_NAMES, MIN_POOL, POOL_PER_GAME, POOL_FLOOR, snapMethodNote } from "../agg.js?v=4d92ca46fe";
+import { aggregateRush, rushReference, rushTier, sortRushRows, rushOpts, rushQueryFrom, RUSH_DEFAULT_POS, RUSH_MIN_CAR, RUSH_TIER_KEYS, BIN_LABELS, GOAL_LINE } from "../agg_rush.js?v=4d92ca46fe";
+import { renderFilterBar } from "../filterbar.js?v=4d92ca46fe";
+import { decorateDeciding } from "../deciding.js?v=4d92ca46fe";
+import { involvementSignals, signalHtml } from "../agg_signal.js?v=4d92ca46fe";
+import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=4d92ca46fe";
+import { DK_TIPS, CATCH_TIP, withGroups, RZ_TIPS, withRzFigures, shareSample, shareCountHtml, groupCells, viewFrom, withView, columnsFor, pickView, viewCell, wantsDeciding, withViewSort, defaultSortFor, l3Title, WK_COLS, DEC_GROUPS, L3_NOTE, fitOpen, wireView, statusChip, statusNameClass, statusApplies, hlOf, withHl, scrollToHl } from "../table.js?v=4d92ca46fe";
 
 // 👁 fix round, finding 4: qb.js's fix()/int() print JS's native ASCII hyphen for a negative value ("-2", "-0.12"),
 // while epaCar/epaTgt/epaOpp/ryoeAtt on this same table already use signed() and print the true minus ("−0.90").

@@ -1,5 +1,5 @@
-import { getTeams } from "./api.js?v=a25ad61a16";
-import { gamesRowHtml, wireGamesToggle } from "./gamesbar.js?v=a25ad61a16";
+import { getTeams } from "./api.js?v=4d92ca46fe";
+import { gamesRowHtml, wireGamesToggle } from "./gamesbar.js?v=4d92ca46fe";
 
 export const DIVISION_ORDER = ["AFC East", "AFC North", "AFC South", "AFC West", "NFC East", "NFC North", "NFC South", "NFC West"];
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };

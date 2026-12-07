@@ -8,8 +8,8 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=a25ad61a16";
-import { mountPullNow } from "./site_pull.js?v=a25ad61a16";
+import { isStatic, resolveUrl } from "./api.js?v=4d92ca46fe";
+import { mountPullNow } from "./site_pull.js?v=4d92ca46fe";
 
 const POLL_MS = 5000;
 const STALE_HOURS = 36; // matches server/api/refresh.js's isStale()
