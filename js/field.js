@@ -1501,8 +1501,9 @@ export function renderLevelLabels(levels, layoutWidth = LAYOUT_WIDTH) {
     const left = lv.left ?? 0;
     const width = (lv.right ?? layoutWidth) - left;
     const labelTop = lv.labelTop ?? lv.top + 4;
+    // UI sweep 2026-12-07: the label starts at 20, clear of the 4-wide sideline drawn at x=12 (renderFieldSvg).
     return `<div class="level-stripe" style="top:${lv.top}px;left:${left}px;width:${width}px;height:${h}px;--stripe-alpha:${alpha}%"></div>
-      <div class="level-label" style="top:${labelTop}px;left:${left + 8}px">${lv.label}</div>`;
+      <div class="level-label" style="top:${labelTop}px;left:${left + 20}px">${lv.label}</div>`;
   }).join("");
 }
 

@@ -548,7 +548,9 @@ td[class*=" t-"] > span { color:var(--t); font-weight:700; }
 /* D192: EPA/play's headline bar is signed and centred on zero (an-bar-ctr sets left/width inline); a hairline
    marks the zero point so a positive (worse) or negative (better) lean reads without checking the number. */
 .an-def-table td.c-signed { overflow:hidden; }
-.an-def-table td.c-signed::before { content:""; position:absolute; left:50%; top:4px; bottom:4px; width:1px; background:#2a323b; }
+.an-def-table td.c-signed::before { content:""; position:absolute; left:50%; top:4px; bottom:4px; width:1px; background:#2a323b; opacity:.5; z-index:0; }
+/* RULES.md Analytics: the zero hairline sits under the digits, so a number crossing zero reads cleanly. */
+.an-def-table td.c-signed > span { position:relative; z-index:1; text-shadow:0 0 3px var(--bg), 0 0 1px var(--bg); }
 /* Pass rush and Run defense stack in one column (an-def-rush) so the expanded row stays three columns at every
    width instead of the fourth wrapping onto its own orphaned line at 1536/2560. */
 .an-def-rush { display:flex; flex-direction:column; gap:14px; }

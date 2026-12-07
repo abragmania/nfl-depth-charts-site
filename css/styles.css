@@ -984,7 +984,7 @@ a.back { color:var(--muted); }
 .matchup-opp-picker { display:flex; align-items:center; gap:6px; white-space:nowrap; }
 .matchup-opp-picker label { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
 .matchup-opp-picker select { font-size:12px; font-weight:700; color:var(--ink); background:#1c2128; border:1px solid #2a323b;
-  border-radius:16px; padding:4px 10px; max-width:170px; }
+  border-radius:16px; padding:4px 10px; max-width:16rem; }
 .matchup-opp-picker select:hover { border-color:#4a5560; }
 /* D100: the "not this week's opponent" note keeps the scheduled default visible even while a hand-picked
    matchup is on screen — muted and small so it never competes with the title or the two team names. */
@@ -1024,7 +1024,7 @@ a.back { color:var(--muted); }
 .matchup-unit-chip { display:none; font-size:10px; font-weight:800; letter-spacing:.08em; white-space:nowrap;
   padding:2px 7px; border-radius:20px; background:rgba(0,0,0,.34); border:1px solid rgba(255,255,255,.25); }
 .matchup-team-light .matchup-unit-chip { background:rgba(255,255,255,.4); border-color:rgba(0,0,0,.22); }
-.matchup.is-compact .matchup-unit-chip { display:inline-block; }
+.matchup.is-compact .matchup-unit-chip { display:inline-block; flex:none; }
 .matchup.is-compact .matchup-half-banner { display:none; }
 /* The compact matchup must not drop the key outright, or the one page that draws two clubs' cards at once
    explains none of them. It collapses to the same "Legend" chip the team page uses (matchup.js's
@@ -1042,8 +1042,8 @@ a.back { color:var(--muted); }
 .matchup.is-compact .matchup-logo { width:34px; height:34px; padding:3px; }
 .matchup.is-compact .matchup-team-info { display:flex; align-items:baseline; gap:10px; min-width:0; }
 .matchup.is-compact .matchup-team-b .matchup-team-info { flex-direction:row-reverse; }
-.matchup.is-compact .matchup-team-name { font-size:15px; display:inline-flex; align-items:center; gap:8px; min-width:0; }
-.matchup.is-compact .matchup-team-sub { margin-top:0; }
+.matchup.is-compact .matchup-team-name { font-size:15px; display:inline-flex; align-items:center; gap:8px; min-width:0; flex:none; }
+.matchup.is-compact .matchup-team-sub { margin-top:0; flex:none; white-space:nowrap; }
 /* D155 (Adam, 2026-09-18, "yes"): the injury sentence USED to be dropped here — it was the tallest item in
    the block, and dropping it is what made the folded header 57px instead of 112px. With the folded header now
    the only header, dropping it would lose the fact outright, and there was about 250px of bare club colour

@@ -11,8 +11,8 @@
 // offense.js and defense.js's own `go()` still write plain #/offense/#/defense links for every OTHER filter, sort
 // and row-open change, and those round-trip straight back through the same alias, so nothing else here needs to
 // know about them.
-import { renderOffense, offTableHtml } from "./offense.js?v=ffb31dd5e4";
-import { renderDefense, defTableHtml } from "./defense.js?v=ffb31dd5e4";
+import { renderOffense, offTableHtml } from "./offense.js?v=a25ad61a16";
+import { renderDefense, defTableHtml } from "./defense.js?v=a25ad61a16";
 
 const ABBR_RE = /^[A-Z]{2,3}$/;
 

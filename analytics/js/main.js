@@ -7,21 +7,21 @@
 // into one Rankings page (an Offense | Defense switch on top, views/rankings.js) and renamed the picker's tab
 // Clubs, so TEAMS now reads Grid, Rankings, Clubs. The old links (#/usage, #/rushing, #/teams, #/team, #/offense,
 // #/defense) keep working as aliases so nothing already bookmarked breaks.
-import * as router from "./router.js?v=ffb31dd5e4";
-import "../../js/sitebar.js?v=ffb31dd5e4"; // side effect only: paints the shared site strip into #sitebar (D209 part 1)
-import { renderNav, sectionForPos } from "./nav.js?v=ffb31dd5e4";
-import { renderUsage } from "./views/usage.js?v=ffb31dd5e4";
-import { renderPlayer } from "./views/player.js?v=ffb31dd5e4";
-import { renderQb } from "./views/qb.js?v=ffb31dd5e4";
-import { renderQbPlayer } from "./views/qbplayer.js?v=ffb31dd5e4";
-import { renderRushing } from "./views/rushing.js?v=ffb31dd5e4";
-import { renderTeams, renderTeam } from "./views/team.js?v=ffb31dd5e4";
-import { renderTeamDefense } from "./views/team_def.js?v=ffb31dd5e4";
-import { renderGrid } from "./views/grid.js?v=ffb31dd5e4";
-import { renderRankings, legacyHash } from "./views/rankings.js?v=ffb31dd5e4";
-import { renderWeek } from "./views/week.js?v=ffb31dd5e4";
-import { loadSeason, loadSeasons } from "./data.js?v=ffb31dd5e4";
-import { fromQuery, seasonsOf, weekKey, weekLabel, currentSeason, setKnownSeasons, seasonsInTime, SEASONS_WAIT_MS } from "./filters.js?v=ffb31dd5e4";
+import * as router from "./router.js?v=a25ad61a16";
+import "../../js/sitebar.js?v=a25ad61a16"; // side effect only: paints the shared site strip into #sitebar (D209 part 1)
+import { renderNav, sectionForPos } from "./nav.js?v=a25ad61a16";
+import { renderUsage } from "./views/usage.js?v=a25ad61a16";
+import { renderPlayer } from "./views/player.js?v=a25ad61a16";
+import { renderQb } from "./views/qb.js?v=a25ad61a16";
+import { renderQbPlayer } from "./views/qbplayer.js?v=a25ad61a16";
+import { renderRushing } from "./views/rushing.js?v=a25ad61a16";
+import { renderTeams, renderTeam } from "./views/team.js?v=a25ad61a16";
+import { renderTeamDefense } from "./views/team_def.js?v=a25ad61a16";
+import { renderGrid } from "./views/grid.js?v=a25ad61a16";
+import { renderRankings, legacyHash } from "./views/rankings.js?v=a25ad61a16";
+import { renderWeek } from "./views/week.js?v=a25ad61a16";
+import { loadSeason, loadSeasons } from "./data.js?v=a25ad61a16";
+import { fromQuery, seasonsOf, weekKey, weekLabel, currentSeason, setKnownSeasons, seasonsInTime, SEASONS_WAIT_MS } from "./filters.js?v=a25ad61a16";
 
 const root = document.getElementById("app");
 const nav = document.getElementById("an-nav");

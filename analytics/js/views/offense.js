@@ -7,16 +7,16 @@
 //
 // The root <section> carries "an-def an-pl an-off": an-pl for the page spacing every analytics page shares, an-off
 // so a rule can address this page alone.
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=ffb31dd5e4";
-import { loadFor, loadTeams } from "../data.js?v=ffb31dd5e4";
-import { aggregateTeams, teamReference, teamTier, teamZones, sortTeamRows, OFF_TIER, SOFT_KEYS, RANK_LOW_FIRST } from "../agg_team.js?v=ffb31dd5e4";
-import { TIER_NAMES } from "../agg.js?v=ffb31dd5e4";
-import { renderFilterBar } from "../filterbar.js?v=ffb31dd5e4";
-import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=ffb31dd5e4";
-import { windowName } from "./qbplayer.js?v=ffb31dd5e4";
-import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=ffb31dd5e4";
-import { nameOf, headerOf } from "../names.js?v=ffb31dd5e4";
-import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=ffb31dd5e4";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=a25ad61a16";
+import { loadFor, loadTeams } from "../data.js?v=a25ad61a16";
+import { aggregateTeams, teamReference, teamTier, teamZones, sortTeamRows, OFF_TIER, SOFT_KEYS, RANK_LOW_FIRST } from "../agg_team.js?v=a25ad61a16";
+import { TIER_NAMES } from "../agg.js?v=a25ad61a16";
+import { renderFilterBar } from "../filterbar.js?v=a25ad61a16";
+import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=a25ad61a16";
+import { windowName } from "./qbplayer.js?v=a25ad61a16";
+import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=a25ad61a16";
+import { nameOf, headerOf } from "../names.js?v=a25ad61a16";
+import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=a25ad61a16";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) : NA);
 // The headline "how good are they" measure, EPA/play, leads the table with a bar (signed, centred on zero); the

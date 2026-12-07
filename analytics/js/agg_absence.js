@@ -69,9 +69,9 @@
 // the depth chart's fill-in (status.fillIn: a gsis, an object with one, or a name) first when he is in the list, then
 // by the largest of his rises. `fillIn` on the
 // missing man carries the fill-in's before/since shares whether or not he rose.
-import { clubGames, colIndex, rushEvent, frac, snapGame, poolSnapShare, countsAsClubAttempt } from "./agg.js?v=ffb31dd5e4";
-import { gamesInWindow, splitKey, weekInScope } from "./filters.js?v=ffb31dd5e4";
-import { fantasyByPlayer } from "./agg_fantasy.js?v=ffb31dd5e4";
+import { clubGames, colIndex, rushEvent, frac, snapGame, poolSnapShare, countsAsClubAttempt } from "./agg.js?v=a25ad61a16";
+import { gamesInWindow, splitKey, weekInScope } from "./filters.js?v=a25ad61a16";
+import { fantasyByPlayer } from "./agg_fantasy.js?v=a25ad61a16";
 
 export const SKILL_POS = new Set(["QB", "RB", "FB", "WR", "TE"]);
 export const DEF_POS = new Set(["DE", "DT", "NT", "DL", "EDGE", "ED", "LB", "ILB", "OLB", "MLB", "CB", "NB", "DB", "S", "FS", "SS", "SAF"]);

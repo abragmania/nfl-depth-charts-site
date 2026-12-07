@@ -1,9 +1,9 @@
 // This week's games strip (D172) and the matchup page's game line (D173), shared by the landing page and the
 // Matchup page so the two draw the same chips from the same /api/teams `games` list. Pure string builders, no
 // DOM, so they are testable in Node (tests/landing.test.mjs, tests/gamesbar.test.mjs).
-import { icon, weatherIconKey, espnIconKey } from "./icons.js?v=ffb31dd5e4";
-import { assetUrl } from "./cards.js?v=ffb31dd5e4";
-import { isPlated, crestSrc } from "./clublogo.js?v=ffb31dd5e4";
+import { icon, weatherIconKey, espnIconKey } from "./icons.js?v=a25ad61a16";
+import { assetUrl } from "./cards.js?v=a25ad61a16";
+import { isPlated, crestSrc } from "./clublogo.js?v=a25ad61a16";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
