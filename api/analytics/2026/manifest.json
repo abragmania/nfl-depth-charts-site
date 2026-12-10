@@ -59,81 +59,81 @@
  "weeks": [
   {
    "week": 1,
-   "hash": "6f1457498f1acdf1",
+   "hash": "1e7d82d407cb7062",
    "plays": 1924,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 2,
-   "hash": "58261173ec19e8dd",
+   "hash": "0002d82600fda95f",
    "plays": 1936,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 3,
-   "hash": "53aede1c42deeeb7",
+   "hash": "e1045cef440011a4",
    "plays": 2000,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 4,
-   "hash": "85acc8abe5de6e8b",
+   "hash": "9897c8cbaf475275",
    "plays": 1990,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 5,
-   "hash": "707a9246dee98581",
+   "hash": "8bc64af2b29d5603",
    "plays": 1891,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 6,
-   "hash": "18a18959d29a3f20",
+   "hash": "31e17582662a9a6f",
    "plays": 1804,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 7,
-   "hash": "8a8be12580c76370",
+   "hash": "f28dda4b10599db5",
    "plays": 1709,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 8,
-   "hash": "acb0e506c52e6303",
+   "hash": "ee1ecf3c45ae8d0b",
    "plays": 1731,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 9,
-   "hash": "f68104beef411e95",
+   "hash": "fa949d33f9140876",
    "plays": 1842,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 10,
-   "hash": "9bb00dd081e08427",
+   "hash": "9b946fa826dc3980",
    "plays": 1719,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 11,
-   "hash": "bdcb5cf96f83d655",
+   "hash": "07a25595f6be53ea",
    "plays": 1601,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 12,
-   "hash": "34a9f9f1d5e4424c",
+   "hash": "fdae6b6337295ea3",
    "plays": 1952,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   },
   {
    "week": 13,
-   "hash": "8a6b0d75d5937e5c",
+   "hash": "ca41417c69e83c78",
    "plays": 1673,
-   "builtAt": "2026-12-08T15:10:16.041Z"
+   "builtAt": "2026-12-10T15:22:08.103Z"
   }
  ],
  "throughWeek": 13,
@@ -143,36 +143,36 @@
  "snapPatches": "15cdecc72eec8fb7",
  "sources": {
   "pbp": {
-   "fetchedAt": "2026-12-08T15:08:37.829Z",
-   "sha": "77505949c8bab7f35cd4cdba8f09e0e713bf7e61044c7ad8ad8af985de840486"
+   "fetchedAt": "2026-12-10T15:21:19.758Z",
+   "sha": "f8990a2bc08e0ab797ffa8c38c8e0f385f949dcd620384ffba1ed85afd5d8dd7"
   },
   "ftn": {
-   "fetchedAt": "2026-12-08T15:08:40.360Z",
-   "sha": "80d0b8945cb16336a524cd22ee372942a6e3b3141a400c36c74be5e647e0c5eb"
+   "fetchedAt": "2026-12-10T15:21:21.428Z",
+   "sha": "c3fe9783ff66ea02d5d97686d14f015e2595b7f0711fc7d7d1f9988263f2bba0"
   },
   "ngs": {
-   "fetchedAt": "2026-12-08T15:08:41.180Z",
-   "sha": "f0d7014cc009d4ff"
+   "fetchedAt": "2026-12-10T15:21:22.180Z",
+   "sha": "6872cca7df015a17"
   },
   "pfr": {
-   "fetchedAt": "2026-12-08T15:08:41.601Z",
-   "sha": "559ad738cffe721b"
+   "fetchedAt": "2026-12-10T15:21:22.634Z",
+   "sha": "c54abe70fa87d659"
   },
   "pfrRush": {
-   "fetchedAt": "2026-12-08T15:08:41.865Z",
-   "sha": "646c40e677abc3766e9638fa207b872776a1575b2f9f1d49fa8c120b522e22e9"
+   "fetchedAt": "2026-12-10T15:21:22.866Z",
+   "sha": "d5efe5f58fe13b6c76d95140e6a9f92c7d2338d7d32b3f6b5b6eede406efb9bd"
   },
   "pfrRec": {
-   "fetchedAt": "2026-12-08T15:08:42.182Z",
-   "sha": "f1298932f981276914d4e8696e496a22b38404c87aef81edf93754defd39ca24"
+   "fetchedAt": "2026-12-10T15:21:23.159Z",
+   "sha": "ba9960658cf22e4e4d44bac8be8cb53d75f0f9a5a8c826a81f0b0ca1a755d292"
   },
   "routes": {
-   "fetchedAt": "2026-12-08T15:08:42.400Z",
-   "sha": "4df02f34bfc4f271e0cf7909042f6797753eabe49eeb965856cdb70b94d42bbc"
+   "fetchedAt": "2026-12-10T15:21:23.515Z",
+   "sha": "5de8524b644b94be0775a6d795014f288cfdf14bbffe20e4e591c3ce78b71b7b"
   },
   "participation": null,
   "snaps": {
-   "fetchedAt": "2026-12-08T15:01:48.741Z",
+   "fetchedAt": "2026-12-10T15:17:21.694Z",
    "sha": "e565fd4689909e5951859a6419d2d9c66d46a2f22ab01d3e14c5dcb17ecf7510"
   }
  }
