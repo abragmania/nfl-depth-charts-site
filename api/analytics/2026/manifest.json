@@ -59,81 +59,81 @@
  "weeks": [
   {
    "week": 1,
-   "hash": "1e7d82d407cb7062",
+   "hash": "636443c83b66f84c",
    "plays": 1924,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 2,
-   "hash": "0002d82600fda95f",
+   "hash": "9830050a16b0270b",
    "plays": 1936,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 3,
-   "hash": "e1045cef440011a4",
+   "hash": "d89dc52a9c040d31",
    "plays": 2000,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 4,
-   "hash": "9897c8cbaf475275",
+   "hash": "fe067a7857ca7103",
    "plays": 1990,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 5,
-   "hash": "8bc64af2b29d5603",
+   "hash": "083566ce39af77f2",
    "plays": 1891,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 6,
-   "hash": "31e17582662a9a6f",
+   "hash": "059d0d1330d53f48",
    "plays": 1804,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 7,
-   "hash": "f28dda4b10599db5",
+   "hash": "87dd26f636801967",
    "plays": 1709,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 8,
-   "hash": "ee1ecf3c45ae8d0b",
+   "hash": "d58dc2c0a3b80da0",
    "plays": 1731,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 9,
-   "hash": "fa949d33f9140876",
+   "hash": "bb8294d4838b2887",
    "plays": 1842,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 10,
-   "hash": "9b946fa826dc3980",
+   "hash": "5fe60216f07a3e94",
    "plays": 1719,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 11,
-   "hash": "07a25595f6be53ea",
+   "hash": "8afc378c73c72d11",
    "plays": 1601,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 12,
-   "hash": "fdae6b6337295ea3",
+   "hash": "47690d0b8a0715de",
    "plays": 1952,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   },
   {
    "week": 13,
-   "hash": "ca41417c69e83c78",
+   "hash": "ba2fe7609208663b",
    "plays": 1673,
-   "builtAt": "2026-12-10T15:22:08.103Z"
+   "builtAt": "2026-12-11T12:03:35.925Z"
   }
  ],
  "throughWeek": 13,
@@ -143,36 +143,36 @@
  "snapPatches": "15cdecc72eec8fb7",
  "sources": {
   "pbp": {
-   "fetchedAt": "2026-12-10T15:21:19.758Z",
-   "sha": "f8990a2bc08e0ab797ffa8c38c8e0f385f949dcd620384ffba1ed85afd5d8dd7"
+   "fetchedAt": "2026-12-11T12:02:02.873Z",
+   "sha": "40bfe489c4c5b017cbb140d60d07d1bb6a4f6b0a0adf2ce369c982c44168dabb"
   },
   "ftn": {
-   "fetchedAt": "2026-12-10T15:21:21.428Z",
+   "fetchedAt": "2026-12-11T12:02:05.585Z",
    "sha": "c3fe9783ff66ea02d5d97686d14f015e2595b7f0711fc7d7d1f9988263f2bba0"
   },
   "ngs": {
-   "fetchedAt": "2026-12-10T15:21:22.180Z",
-   "sha": "6872cca7df015a17"
+   "fetchedAt": "2026-12-11T12:02:06.423Z",
+   "sha": "6b8a03a8eced9841"
   },
   "pfr": {
-   "fetchedAt": "2026-12-10T15:21:22.634Z",
+   "fetchedAt": "2026-12-11T12:02:06.803Z",
    "sha": "c54abe70fa87d659"
   },
   "pfrRush": {
-   "fetchedAt": "2026-12-10T15:21:22.866Z",
+   "fetchedAt": "2026-12-11T12:02:07.089Z",
    "sha": "d5efe5f58fe13b6c76d95140e6a9f92c7d2338d7d32b3f6b5b6eede406efb9bd"
   },
   "pfrRec": {
-   "fetchedAt": "2026-12-10T15:21:23.159Z",
+   "fetchedAt": "2026-12-11T12:02:07.321Z",
    "sha": "ba9960658cf22e4e4d44bac8be8cb53d75f0f9a5a8c826a81f0b0ca1a755d292"
   },
   "routes": {
-   "fetchedAt": "2026-12-10T15:21:23.515Z",
+   "fetchedAt": "2026-12-11T12:02:07.604Z",
    "sha": "5de8524b644b94be0775a6d795014f288cfdf14bbffe20e4e591c3ce78b71b7b"
   },
   "participation": null,
   "snaps": {
-   "fetchedAt": "2026-12-10T15:17:21.694Z",
+   "fetchedAt": "2026-12-11T12:00:59.580Z",
    "sha": "e565fd4689909e5951859a6419d2d9c66d46a2f22ab01d3e14c5dcb17ecf7510"
   }
  }
