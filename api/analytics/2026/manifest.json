@@ -1,0 +1,185 @@
+{
+ "season": 2026,
+ "format": 2,
+ "cols": [
+  "game_id",
+  "posteam",
+  "defteam",
+  "homeOff",
+  "qtr",
+  "down",
+  "ydstogo",
+  "yardline_100",
+  "type",
+  "passer",
+  "target",
+  "rusher",
+  "band",
+  "dir",
+  "air",
+  "yac",
+  "yards",
+  "complete",
+  "td",
+  "int",
+  "epa",
+  "success",
+  "cpoe",
+  "pa",
+  "screen",
+  "motion",
+  "rpo",
+  "blitzers",
+  "rushers",
+  "redzone",
+  "ezTarget",
+  "route",
+  "pressure",
+  "pi",
+  "fumbler",
+  "fumLost",
+  "sd",
+  "xpass",
+  "drive",
+  "firstDown",
+  "secs",
+  "noHuddle",
+  "shotgun",
+  "pers"
+ ],
+ "driveCols": [
+  "game_id",
+  "posteam",
+  "drive",
+  "result",
+  "pts",
+  "rz",
+  "plays"
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "hash": "63ab3428341bd4ac",
+   "plays": 1924,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 2,
+   "hash": "9324f2f052b4174a",
+   "plays": 1936,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 3,
+   "hash": "b94e7c104ce635ac",
+   "plays": 2000,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 4,
+   "hash": "bd23f786eb50f81f",
+   "plays": 1990,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 5,
+   "hash": "0ad8afdac5b59fe8",
+   "plays": 1891,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 6,
+   "hash": "e71405fd2d091b16",
+   "plays": 1804,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 7,
+   "hash": "4e4cdd707eea6cb8",
+   "plays": 1709,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 8,
+   "hash": "c5078067af568376",
+   "plays": 1731,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 9,
+   "hash": "1939e3d18c0a7238",
+   "plays": 1842,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 10,
+   "hash": "ade7bfc6b3e1121f",
+   "plays": 1719,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 11,
+   "hash": "b686139440a4fba5",
+   "plays": 1601,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 12,
+   "hash": "6d3aeb6931aff2b9",
+   "plays": 1952,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 13,
+   "hash": "f5d27faf438ddd2c",
+   "plays": 1673,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  },
+  {
+   "week": 14,
+   "hash": "60f23e7410244fdd",
+   "plays": 1873,
+   "builtAt": "2026-12-15T14:56:07.390Z"
+  }
+ ],
+ "throughWeek": 14,
+ "currentWeek": 15,
+ "heldUntil": "2026-12-22T10:00:00.000Z",
+ "hasMadden": true,
+ "snapPatches": "15cdecc72eec8fb7",
+ "sources": {
+  "pbp": {
+   "fetchedAt": "2026-12-15T14:55:52.746Z",
+   "sha": "3b8ea3ebe8635c04f70725a48f9f3b1a958bf1aa94e911d4fad5cf6d1e588e16"
+  },
+  "ftn": {
+   "fetchedAt": "2026-12-15T14:55:53.521Z",
+   "sha": "dcfd5d9f3a3abc42569a4b2002b43be3daebef56915ed230225e522d4a353b13"
+  },
+  "ngs": {
+   "fetchedAt": "2026-12-15T14:55:54.217Z",
+   "sha": "e4ba9333c68b4e3c"
+  },
+  "pfr": {
+   "fetchedAt": "2026-12-15T14:55:54.686Z",
+   "sha": "5d99cc7ca195a4e2"
+  },
+  "pfrRush": {
+   "fetchedAt": "2026-12-15T14:55:54.966Z",
+   "sha": "1cabb5418867e0179b80e8e351b28a385f22ea1b3f7f7141b54c595e2ef483ec"
+  },
+  "pfrRec": {
+   "fetchedAt": "2026-12-15T14:55:55.196Z",
+   "sha": "bbed35f601653687a03849e76d991ec324ee57e3d48d1c313e20618c726ed7c6"
+  },
+  "routes": {
+   "fetchedAt": "2026-12-15T14:55:55.471Z",
+   "sha": "083a5917865977ad246b08eaf66d6532c59370889d264e0c46bc488176bc1b91"
+  },
+  "participation": null,
+  "snaps": {
+   "fetchedAt": "2026-12-15T14:51:41.004Z",
+   "sha": "01fd9eb4df812dc8b6c021a9267cec80bb0571e6e19d0aaa235450d58e109775"
+  }
+ }
+}
