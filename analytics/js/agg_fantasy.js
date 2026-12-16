@@ -15,8 +15,8 @@
 // The bonuses are per game, never per window. dk = the sum of his games; dkG = dk / the aggregator row's own games;
 // dkTdShare = (4 passTd + 6 rushTd + 6 recTd) / dk, null when dk <= 0. Under a down or quarter filter dk is null
 // (the bonuses are whole-game), though nothing in the app sets those filters today.
-import { colIndex, clubGames, rushEvent } from "./agg.js?v=d9466d657c";
-import { gamesInWindow, playPredicate, isSituational } from "./filters.js?v=d9466d657c";
+import { colIndex, clubGames, rushEvent } from "./agg.js?v=d07e0c5947";
+import { gamesInWindow, playPredicate, isSituational } from "./filters.js?v=d07e0c5947";
 
 export const DK = Object.freeze({
   passYd: 0.04,
