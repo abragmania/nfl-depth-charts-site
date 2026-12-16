@@ -5,12 +5,12 @@
 // pocket passers sit quiet; the expanded row gives passing the dominant block and rushing its own block beside it.
 // Every figure comes from agg_qb.js (pure); this file draws, sorts and wires clicks. The chart helpers below
 // (signed weekly strips, the QB zone field, the team pill) are shared with the QB player page (qbplayer.js).
-import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, isSituational } from "../filters.js?v=d07e0c5947";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=d07e0c5947";
-import { clubGames } from "../agg.js?v=d07e0c5947";
-import { aggregateQb, qbReference, qbTier, qbZones, sortQbRows, QB_MIN_DB } from "../agg_qb.js?v=d07e0c5947";
-import { renderFilterBar } from "../filterbar.js?v=d07e0c5947";
-import { clubChip, clubAbbr } from "../clublogo.js?v=d07e0c5947";
+import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, isSituational } from "../filters.js?v=d9466d657c";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=d9466d657c";
+import { clubGames } from "../agg.js?v=d9466d657c";
+import { aggregateQb, qbReference, qbTier, qbZones, sortQbRows, QB_MIN_DB } from "../agg_qb.js?v=d9466d657c";
+import { renderFilterBar } from "../filterbar.js?v=d9466d657c";
+import { clubChip, clubAbbr } from "../clublogo.js?v=d9466d657c";
 import {
   statusChip,
   statusNameClass,
@@ -32,7 +32,7 @@ import {
   WK_COLS,
   L3_NOTE,
   wireView,
-} from "../table.js?v=d07e0c5947";
+} from "../table.js?v=d9466d657c";
 
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -666,7 +666,7 @@ export async function renderQb(ctx, query) {
   // demand: deciding.js reaches the allowed table, which imports this file, so a static import here would be a cycle.
   if (qbWantsDeciding(st)) {
     try {
-      (await import("../deciding.js?v=d07e0c5947")).decorateDeciding(agg.rows, "qb", {
+      (await import("../deciding.js?v=d9466d657c")).decorateDeciding(agg.rows, "qb", {
         blocks: data.blocks,
         players: data.players,
         st,

@@ -2,7 +2,7 @@
 // The crest is the dark-background variant (logoDark), loaded through cards.js's assetUrl so it resolves on the public
 // static site too. The abbreviation stays in the page as visually hidden text (sort, search, copy) and as the image's
 // alt and title; a crest that fails to load falls back to today's coloured chip (never a broken image or a blank).
-import { isPlated, crestSrc } from "../../js/clublogo.js?v=d07e0c5947";
+import { isPlated, crestSrc } from "../../js/clublogo.js?v=d9466d657c";
 
 const esc = (s) =>
   String(s ?? "").replace(
