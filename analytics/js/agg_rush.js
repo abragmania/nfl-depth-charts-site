@@ -65,9 +65,9 @@ import {
   snapGame,
   poolSnapShare,
   countsAsClubAttempt,
-} from "./agg.js?v=09eb36cab2";
-import { gamesInWindow, playPredicate, posAllowed, POSITIONS, isSituational } from "./filters.js?v=09eb36cab2";
-import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=09eb36cab2";
+} from "./agg.js?v=d07e0c5947";
+import { gamesInWindow, playPredicate, posAllowed, POSITIONS, isSituational } from "./filters.js?v=d07e0c5947";
+import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=d07e0c5947";
 
 const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(+v) ? null : +v);
 const truthy = (v) => v === true || v === 1 || v === "1" || v === "true";

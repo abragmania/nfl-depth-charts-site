@@ -7,20 +7,20 @@
 // into one Rankings page (an Offense | Defense switch on top, views/rankings.js) and renamed the picker's tab
 // Clubs, so TEAMS now reads Grid, Rankings, Clubs. The old links (#/usage, #/rushing, #/teams, #/team, #/offense,
 // #/defense) keep working as aliases so nothing already bookmarked breaks.
-import * as router from "./router.js?v=09eb36cab2";
-import "../../js/sitebar.js?v=09eb36cab2"; // side effect only: paints the shared site strip into #sitebar (D209 part 1)
-import { renderNav, sectionForPos } from "./nav.js?v=09eb36cab2";
-import { renderUsage } from "./views/usage.js?v=09eb36cab2";
-import { renderPlayer } from "./views/player.js?v=09eb36cab2";
-import { renderQb } from "./views/qb.js?v=09eb36cab2";
-import { renderQbPlayer } from "./views/qbplayer.js?v=09eb36cab2";
-import { renderRushing } from "./views/rushing.js?v=09eb36cab2";
-import { renderTeams, renderTeam } from "./views/team.js?v=09eb36cab2";
-import { renderTeamDefense } from "./views/team_def.js?v=09eb36cab2";
-import { renderGrid } from "./views/grid.js?v=09eb36cab2";
-import { renderRankings, legacyHash } from "./views/rankings.js?v=09eb36cab2";
-import { renderWeek } from "./views/week.js?v=09eb36cab2";
-import { loadSeason, loadSeasons } from "./data.js?v=09eb36cab2";
+import * as router from "./router.js?v=d07e0c5947";
+import "../../js/sitebar.js?v=d07e0c5947"; // side effect only: paints the shared site strip into #sitebar (D209 part 1)
+import { renderNav, sectionForPos } from "./nav.js?v=d07e0c5947";
+import { renderUsage } from "./views/usage.js?v=d07e0c5947";
+import { renderPlayer } from "./views/player.js?v=d07e0c5947";
+import { renderQb } from "./views/qb.js?v=d07e0c5947";
+import { renderQbPlayer } from "./views/qbplayer.js?v=d07e0c5947";
+import { renderRushing } from "./views/rushing.js?v=d07e0c5947";
+import { renderTeams, renderTeam } from "./views/team.js?v=d07e0c5947";
+import { renderTeamDefense } from "./views/team_def.js?v=d07e0c5947";
+import { renderGrid } from "./views/grid.js?v=d07e0c5947";
+import { renderRankings, legacyHash } from "./views/rankings.js?v=d07e0c5947";
+import { renderWeek } from "./views/week.js?v=d07e0c5947";
+import { loadSeason, loadSeasons } from "./data.js?v=d07e0c5947";
 import {
   fromQuery,
   seasonsOf,
@@ -30,7 +30,7 @@ import {
   setKnownSeasons,
   seasonsInTime,
   SEASONS_WAIT_MS,
-} from "./filters.js?v=09eb36cab2";
+} from "./filters.js?v=d07e0c5947";
 
 const root = document.getElementById("app");
 const nav = document.getElementById("an-nav");

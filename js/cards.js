@@ -21,7 +21,7 @@ import {
   fillingIn,
   depthVisibilityRank,
   slotRateOf,
-} from "./field.js?v=09eb36cab2";
+} from "./field.js?v=d07e0c5947";
 // Re-exported so zoom.js and matchup.js share this single definition rather than keeping their own
 // copies. D60's isScratch rides the same route.
 export { OUT_STATUS_CODES, isFullyOut, isScratch };

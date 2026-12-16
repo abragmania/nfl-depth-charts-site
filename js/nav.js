@@ -4,7 +4,7 @@
 // current page lit. One module, one markup, one wiring function, so a route can never drift from another
 // route's idea of "how do I get to Offense from here" — team.js, zoom.js and matchup.js all call this
 // instead of each carrying its own copy of the switcher/pills/breadcrumb (which is what D59 replaces).
-import { esc } from "./cards.js?v=09eb36cab2";
+import { esc } from "./cards.js?v=d07e0c5947";
 
 function switcherOptionsHtml(teams, abbr) {
   return teams

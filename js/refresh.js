@@ -8,8 +8,8 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=09eb36cab2";
-import { mountPullNow } from "./site_pull.js?v=09eb36cab2";
+import { isStatic, resolveUrl } from "./api.js?v=d07e0c5947";
+import { mountPullNow } from "./site_pull.js?v=d07e0c5947";
 
 const POLL_MS = 5000;
 const STALE_HOURS = 36; // matches server/api/refresh.js's isStale()
@@ -117,7 +117,7 @@ export async function trigger(buttonEl, { force = false } = {}) {
       method: "POST",
     });
     if (networkError) throw new Error("could not reach the server");
-    // G94: a 409 other than already_running (not_cycle_machine: this computer could not take over) is an error Adam sees.
+    // A 409 other than already_running refreshed nothing and is an error Adam sees.
     if (status === 409 && body?.error?.code !== "already_running") {
       notRefreshed = true;
       throw new Error(body?.error?.message || "this computer did not refresh");
@@ -137,7 +137,7 @@ export async function trigger(buttonEl, { force = false } = {}) {
   }
 }
 
-// G94: the button's own label says the press did nothing, for a few seconds, then reads as before (the reason is in its title).
+// The button's own label says the press did nothing, for a few seconds, then reads as before (the reason is in its title).
 const NOT_REFRESHED_MS = 8000;
 function flashLabel(buttonEl, text, ms) {
   if (!buttonEl) return;
@@ -300,8 +300,8 @@ export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
     const { ok: postOk, status, body, networkError } = await getJson("/api/refresh", { method: "POST" });
     if (networkError) throw new Error("could not reach the server");
     // 409 already_running = a run started between our status check and this POST (another tab, the scheduled task,
-    // a manual click) - not a failure, just poll that run instead, exactly like trigger() does. G94: any other 409
-    // (not_cycle_machine) refreshed nothing, so "Data updated" is never shown for it.
+    // a manual click) - not a failure, just poll that run instead, exactly like trigger() does. Any other 409
+    // refreshed nothing, so "Data updated" is never shown for it.
     if (status === 409 && body?.error?.code !== "already_running")
       throw new Error(body?.error?.message || "this computer did not refresh");
     if (!postOk && status !== 409) throw new Error(`auto-refresh failed to start (${status})`);
