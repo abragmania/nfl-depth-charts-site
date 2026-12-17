@@ -8,9 +8,9 @@
 // through its bottom edge, or along the seam under the banner), so no line runs across another part.
 // planLeaders is the pure layout (measured boxes in, lines and label positions out); tests/guide.test.mjs drives it.
 // GUIDE_CALLOUTS is also the claims table: each sentence names the rulings it rests on.
-import { renderColumn, esc, fitNames } from "./cards.js?v=d07e0c5947";
-import { layoutStyle } from "./field.js?v=d07e0c5947";
-import { registerView } from "./viewfit.js?v=d07e0c5947";
+import { renderColumn, esc, fitNames } from "./cards.js?v=d9466d657c";
+import { layoutStyle } from "./field.js?v=d9466d657c";
+import { registerView } from "./viewfit.js?v=d9466d657c";
 
 // ---- the sample: a right tackle column on a made-up club -----------------------------------------------------
 // The opening starter is on IR, so the first healthy man below him plays and takes line one with the green

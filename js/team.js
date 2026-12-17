@@ -1,5 +1,5 @@
-import { getTeams, getTeam, invalidateTeam } from "./api.js?v=d07e0c5947";
-import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=d07e0c5947";
+import { getTeams, getTeam, invalidateTeam } from "./api.js?v=d9466d657c";
+import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=d9466d657c";
 import {
   renderColumn,
   renderTray,
@@ -9,11 +9,11 @@ import {
   espnSchemeOf,
   unitTagsHtml,
   assetUrl,
-} from "./cards.js?v=d07e0c5947";
-import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=d07e0c5947";
-import { navStripHtml, wireNav } from "./nav.js?v=d07e0c5947";
-import { isPlated, crestSrc } from "./clublogo.js?v=d07e0c5947";
-import { fmtKickoffET } from "./gamesbar.js?v=d07e0c5947";
+} from "./cards.js?v=d9466d657c";
+import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=d9466d657c";
+import { navStripHtml, wireNav } from "./nav.js?v=d9466d657c";
+import { isPlated, crestSrc } from "./clublogo.js?v=d9466d657c";
+import { fmtKickoffET } from "./gamesbar.js?v=d9466d657c";
 
 const dash = "—";
 const STALE_HOURS = 36;

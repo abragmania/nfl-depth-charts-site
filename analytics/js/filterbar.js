@@ -9,8 +9,8 @@ import {
   splitKey,
   REG_SEASON_WEEKS,
   weekInScope,
-} from "./filters.js?v=d07e0c5947";
-import { loadSeasons } from "./data.js?v=d07e0c5947";
+} from "./filters.js?v=d9466d657c";
+import { loadSeasons } from "./data.js?v=d9466d657c";
 
 // D184: the seasons list for the picker, fetched once and cached. `ctx.seasons` can override it (tests, or a
 // caller that already has the list); otherwise the bar paints with what it has (falls back to the picked
