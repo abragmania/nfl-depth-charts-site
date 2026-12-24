@@ -1,10 +1,10 @@
 // Receivers (#/receivers; the old Usage page, D193): the pass-catchers' leaderboard (D177's first priority, with fantasy
 // in mind), WRs and TEs by default, backs on their chip; every filter, the sort, the minimum and the open row live in
 // the hash. The table itself (column order Production, Opportunity, Efficiency, then the ancillary group) is table.js.
-import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=369f2c8156";
-import { loadFor, loadTeams, loadStatusFeed } from "../data.js?v=369f2c8156";
-import { aggregateUsage, clubGames, usageReference, REF_POS, POOL_PER_GAME, POOL_FLOOR } from "../agg.js?v=369f2c8156";
-import { renderFilterBar } from "../filterbar.js?v=369f2c8156";
+import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=0a3361ed39";
+import { loadFor, loadTeams, loadStatusFeed } from "../data.js?v=0a3361ed39";
+import { aggregateUsage, clubGames, usageReference, REF_POS, POOL_PER_GAME, POOL_FLOOR } from "../agg.js?v=0a3361ed39";
+import { renderFilterBar } from "../filterbar.js?v=0a3361ed39";
 import {
   renderTable,
   anchor,
@@ -17,8 +17,8 @@ import {
   scrollToHl,
   receiversWantsDeciding,
   withViewSort,
-} from "../table.js?v=369f2c8156";
-import { decorateDeciding } from "../deciding.js?v=369f2c8156";
+} from "../table.js?v=0a3361ed39";
+import { decorateDeciding } from "../deciding.js?v=0a3361ed39";
 
 const esc = (s) =>
   String(s ?? "").replace(

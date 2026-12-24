@@ -17,7 +17,7 @@
 
 // D138: the list mode's second threshold is "too narrow to draw the field at the floor", which is the
 // design canvas times that floor — read from field.js rather than written down twice.
-import { LAYOUT_WIDTH } from "./field.js?v=369f2c8156";
+import { LAYOUT_WIDTH } from "./field.js?v=0a3361ed39";
 
 // ---- view registry ----------------------------------------------------------------------------
 

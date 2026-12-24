@@ -4,11 +4,11 @@
 // the same offenses' men usually get. Built for the Defense page, moved under the Team grid (Adam, 2026-09-25, D196's
 // last paragraph: placement, not a redesign), so the cells stay compact rather than the grid's 0-100 tiles. PURE: no
 // DOM; views/grid.js renders it and wires its switch and headers.
-import { TIER_NAMES, MIN_POOL, percentileCuts, tierFromCuts } from "../agg.js?v=369f2c8156";
-import { ALLOWED_FIGURES, POS_GROUPS } from "../agg_allowed.js?v=369f2c8156";
-import { rankWithTies, displayed } from "../agg_grid.js?v=369f2c8156";
-import { esc, NA, isNum, teamPill } from "./qb.js?v=369f2c8156";
-import { ordinal } from "./team.js?v=369f2c8156";
+import { TIER_NAMES, MIN_POOL, percentileCuts, tierFromCuts } from "../agg.js?v=0a3361ed39";
+import { ALLOWED_FIGURES, POS_GROUPS } from "../agg_allowed.js?v=0a3361ed39";
+import { rankWithTies, displayed } from "../agg_grid.js?v=0a3361ed39";
+import { esc, NA, isNum, teamPill } from "./qb.js?v=0a3361ed39";
+import { ordinal } from "./team.js?v=0a3361ed39";
 
 // The columns per position group (ALLOWED_FIGURES keys, in order) and their short heads; the group header names the
 // position. Every figure is per game except Yds/opp (yards / (targets + carries) over the window).

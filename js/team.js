@@ -1,5 +1,5 @@
-import { getTeams, getTeam, invalidateTeam } from "./api.js?v=369f2c8156";
-import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=369f2c8156";
+import { getTeams, getTeam, invalidateTeam } from "./api.js?v=0a3361ed39";
+import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=0a3361ed39";
 import {
   renderColumn,
   renderTray,
@@ -9,12 +9,12 @@ import {
   espnSchemeOf,
   unitTagsHtml,
   assetUrl,
-} from "./cards.js?v=369f2c8156";
-import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=369f2c8156";
-import { navStripHtml, wireNav } from "./nav.js?v=369f2c8156";
-import { isPlated, crestSrc } from "./clublogo.js?v=369f2c8156";
-import { fmtKickoffET } from "./gamesbar.js?v=369f2c8156";
-import { freshnessMark } from "./freshness.js?v=369f2c8156";
+} from "./cards.js?v=0a3361ed39";
+import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=0a3361ed39";
+import { navStripHtml, wireNav } from "./nav.js?v=0a3361ed39";
+import { isPlated, crestSrc } from "./clublogo.js?v=0a3361ed39";
+import { fmtKickoffET } from "./gamesbar.js?v=0a3361ed39";
+import { freshnessMark } from "./freshness.js?v=0a3361ed39";
 
 const dash = "—";
 
@@ -75,6 +75,10 @@ export function headerHtml(team, view, fromFixture = false, teams, withLegend = 
   if (view.chartSource === "espn")
     chips.push(
       `<span class="chip chip-warn" title="The club depth-chart page could not be read; showing ESPN's chart instead.">chart: ESPN (club page unavailable)</span>`,
+    );
+  if (view.openingNote)
+    chips.push(
+      `<span class="chip chip-warn" title="The club's opening chart was captured after its first game and no frozen opening chart exists, so the opening starters may already reflect Week 1.">openers: ${esc(view.openingNote)}</span>`,
     );
   chips.push(sampleChipHtml(fromFixture));
 
