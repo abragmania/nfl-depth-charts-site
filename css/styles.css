@@ -183,7 +183,12 @@ main.page-landing { padding:10px 20px 12px; }
 .refresh-btn:disabled { opacity:.6; cursor:default; }
 .refresh-btn.is-spinning { background:rgba(255,255,255,.12); }
 .asof-chip { font-size:12px; color:rgba(255,255,255,.85); background:rgba(0,0,0,.3); padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.asof-chip.green { background:#12492a; color:#b4efc4; }
 .asof-chip.amber { background:#7a4a00; color:#ffd98a; font-weight:700; }
+/* The site bar's mark, coloured by the same freshness rule as the team header chip. */
+.asof.green, .asof.amber { min-width:0; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.asof.green { background:#12492a; color:#b4efc4; }
+.asof.amber { background:#7a4a00; color:#ffd98a; font-weight:700; }
 .chip-row { display:flex; gap:6px; min-width:0; flex-wrap:nowrap; justify-content:flex-end; }
 .chip { font-size:11px; padding:3px 8px; border-radius:20px; white-space:nowrap; max-width:300px; overflow:hidden; text-overflow:ellipsis; }
 .chip-warn { background:#5a3b00; color:#ffcf70; border:1px solid #8a6200; }

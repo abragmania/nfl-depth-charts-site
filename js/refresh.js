@@ -8,11 +8,11 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=1066781ff1";
-import { mountPullNow } from "./site_pull.js?v=1066781ff1";
+import { isStatic, resolveUrl } from "./api.js?v=cdcb0a911b";
+import { mountPullNow } from "./site_pull.js?v=cdcb0a911b";
+import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=cdcb0a911b";
 
 const POLL_MS = 5000;
-const STALE_HOURS = 36; // matches server/api/refresh.js's isStale()
 
 // D53: "the app refreshes itself when opened if the data is older than 6 hours" - but never more than once
 // per page load (this flag) and never more than once per hour even across reloads (the localStorage
@@ -235,36 +235,41 @@ function cadenceLines(cadence) {
   return out;
 }
 
-// Fills el with "data as of <time>", amber past 36h, red if any source group's last attempt errored.
-// There is no red chip class in public/css/styles.css yet (only .asof-chip.amber) and this file may not
-// touch that stylesheet (owned by another builder this session), so the red state is applied as an inline
-// style rather than a class - flagged in the step-8 integration note as worth promoting to real CSS later.
+// Colours the site bar's mark and every team header chip by the shared rule (freshness.js).
+function paintMark(el, errored = false) {
+  const { cls, why } = freshnessMark();
+  for (const chip of [el, ...document.querySelectorAll(".asof-chip")]) {
+    if (!chip) continue;
+    chip.classList.toggle("green", cls === "green" && !errored);
+    chip.classList.toggle("amber", cls === "amber" && !errored);
+    if (chip !== el) chip.title = [chip.title.split("\n")[0], why].filter(Boolean).join("\n");
+  }
+}
+
+// Fills el with "data as of <time>": green while current, amber when an update is due (freshness.js), red if any
+// source group's last attempt errored. The red state is an inline style, there being no red chip class.
 export async function renderStatus(el) {
   if (!el) return;
   const { ok, body } = await getJson("/api/refresh/status");
   if (isStatic()) return renderPublishedStatus(el, ok ? body : null);
   if (!ok || !body) {
     el.textContent = "data as of —";
-    el.classList.remove("amber");
+    el.classList.remove("amber", "green");
     el.style.background = "";
     el.style.color = "";
     return;
   }
   const asOf = newestSuccess(body.sources);
-  const stale = body.stale ?? true;
+  setFreshness(statusInputs(body));
   const errored = hasRecentError(body.sources);
   // D65 chip when the server knows the cadence; the old single timestamp is the fallback for a cache that has
   // never been through a post-D65 cycle.
   el.textContent = cadenceChipText(body.cadence) ?? `data as of ${asOf ? new Date(asOf).toLocaleString() : "—"}`;
-  el.classList.toggle("amber", stale && !errored);
+  paintMark(el, errored);
   el.style.background = errored ? "#5a1414" : "";
   el.style.color = errored ? "#ffb3b3" : "";
   const lines = cadenceLines(body.cadence);
-  const headline = errored
-    ? "At least one data source failed on the last refresh."
-    : stale
-      ? "Data is more than 36 hours old."
-      : "";
+  const headline = errored ? "At least one data source failed on the last refresh." : freshnessMark().why;
   el.title = [headline, ...lines].filter(Boolean).join("\n");
   showPublishNote(body.publish ?? null);
 }
@@ -318,7 +323,20 @@ export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
 // D67: the published chip. "data as of" would be misleading on a copy that can never update itself - what a
 // visitor needs to know is when the snapshot was taken. The full football-week / injury-clock detail still
 // goes in the tooltip, so the same two facts are one hover away.
-function renderPublishedStatus(el, body) {
+// The mark is judged from source.json's data time and the week's end the published schedule carries.
+async function renderPublishedStatus(el, body) {
+  const [stamp, teams] = await Promise.all([
+    getJson(new URL("../source.json", import.meta.url).href),
+    getJson("/api/teams"),
+  ]);
+  if (body || stamp.body?.dataAsOf) {
+    const inputs = statusInputs(body);
+    setFreshness({
+      ...inputs,
+      dataAt: stamp.body?.dataAsOf ?? inputs.dataAt,
+      weekEndsAt: teams.body?.weekEndsAt ?? null,
+    });
+  }
   const at = body?.published ?? body?.lastRun?.finishedAt ?? null;
   el.textContent = at
     ? `published ${new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
@@ -326,10 +344,11 @@ function renderPublishedStatus(el, body) {
   // The header chip ships hidden (index.html) because the live app shows the same fact in the team header.
   // On the published copy it is the only place that says how old the whole snapshot is, so show it.
   el.hidden = false;
-  el.classList.remove("amber");
+  paintMark(el);
   el.style.background = "";
   el.style.color = "";
   el.title = [
+    freshnessMark().why,
     at ? `Published ${new Date(at).toLocaleString()}` : "",
     ...cadenceLines(body?.cadence),
     "This is a published copy; Pull now refreshes and republishes it on GitHub's servers.",
@@ -349,5 +368,11 @@ function hideRefreshControls() {
   (document.head || document.documentElement).appendChild(s);
 }
 if (isStatic()) hideRefreshControls();
+// A tab left open across a week's flip or a Wednesday re-judges its mark on the next navigation.
+if (typeof window.addEventListener === "function")
+  window.addEventListener("hashchange", () => {
+    const el = document.getElementById("asof");
+    if (el && !el.style.background) paintMark(el);
+  });
 
 window.NFLRefresh = { trigger, poll, renderStatus, autoRefreshIfStale, isStatic };

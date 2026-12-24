@@ -7,8 +7,8 @@
 //
 // The root <section> carries "an-def an-pl an-off": an-pl for the page spacing every analytics page shares, an-off
 // so a rule can address this page alone.
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=1066781ff1";
-import { loadFor, loadTeams } from "../data.js?v=1066781ff1";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=cdcb0a911b";
+import { loadFor, loadTeams } from "../data.js?v=cdcb0a911b";
 import {
   aggregateTeams,
   teamReference,
@@ -18,14 +18,14 @@ import {
   OFF_TIER,
   SOFT_KEYS,
   RANK_LOW_FIRST,
-} from "../agg_team.js?v=1066781ff1";
-import { TIER_NAMES } from "../agg.js?v=1066781ff1";
-import { renderFilterBar } from "../filterbar.js?v=1066781ff1";
-import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=1066781ff1";
-import { windowName } from "./qbplayer.js?v=1066781ff1";
-import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=1066781ff1";
-import { nameOf, headerOf } from "../names.js?v=1066781ff1";
-import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=1066781ff1";
+} from "../agg_team.js?v=cdcb0a911b";
+import { TIER_NAMES } from "../agg.js?v=cdcb0a911b";
+import { renderFilterBar } from "../filterbar.js?v=cdcb0a911b";
+import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=cdcb0a911b";
+import { windowName } from "./qbplayer.js?v=cdcb0a911b";
+import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=cdcb0a911b";
+import { nameOf, headerOf } from "../names.js?v=cdcb0a911b";
+import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=cdcb0a911b";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) : NA);
 // The headline "how good are they" measure, EPA/play, leads the table with a bar (signed, centred on zero); the

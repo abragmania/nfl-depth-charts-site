@@ -21,8 +21,8 @@ import {
   gamesInWindow,
   rankHref,
   defaultState,
-} from "../filters.js?v=1066781ff1";
-import { backLink } from "../router.js?v=1066781ff1";
+} from "../filters.js?v=cdcb0a911b";
+import { backLink } from "../router.js?v=cdcb0a911b";
 import {
   loadFor,
   loadTeams,
@@ -35,10 +35,10 @@ import {
   loadPlayerGameLog,
   clubCards,
   loadMadden,
-} from "../data.js?v=1066781ff1";
-import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=1066781ff1";
-import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=1066781ff1";
-import { teammateSplits } from "../agg_absence.js?v=1066781ff1";
+} from "../data.js?v=cdcb0a911b";
+import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=cdcb0a911b";
+import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=cdcb0a911b";
+import { teammateSplits } from "../agg_absence.js?v=cdcb0a911b";
 import {
   aggregateUsage,
   usageReference,
@@ -49,14 +49,14 @@ import {
   snapMethodNote,
   SNAP_SHARE_DEF,
   countsAsClubAttempt,
-} from "../agg.js?v=1066781ff1";
-import { renderFilterBar } from "../filterbar.js?v=1066781ff1";
-import { tierOf } from "../table.js?v=1066781ff1";
-import { tierNote } from "../agg.js?v=1066781ff1";
-import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=1066781ff1";
-import { weeklyStrips } from "../charts/bars.js?v=1066781ff1";
-import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=1066781ff1";
-import { ratingBars, routeList } from "../charts/hbars.js?v=1066781ff1";
+} from "../agg.js?v=cdcb0a911b";
+import { renderFilterBar } from "../filterbar.js?v=cdcb0a911b";
+import { tierOf } from "../table.js?v=cdcb0a911b";
+import { tierNote } from "../agg.js?v=cdcb0a911b";
+import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=cdcb0a911b";
+import { weeklyStrips } from "../charts/bars.js?v=cdcb0a911b";
+import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=cdcb0a911b";
+import { ratingBars, routeList } from "../charts/hbars.js?v=cdcb0a911b";
 import {
   headlineRow,
   fantasyBand,
@@ -68,10 +68,10 @@ import {
   latestWeekIn,
   trendStrip,
   thisWeekStrip,
-} from "./kit.js?v=1066781ff1";
+} from "./kit.js?v=cdcb0a911b";
 // D209 part (2): the depth-chart card block that opens every player page, drawn by the SAME code the
 // depth-chart panel uses (public/js/panel.js) — never a copy. See cardBlockHtml/loadCard below.
-import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=1066781ff1";
+import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=cdcb0a911b";
 
 const esc = (s) =>
   String(s ?? "").replace(

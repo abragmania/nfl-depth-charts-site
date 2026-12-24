@@ -1,5 +1,5 @@
-import { getTeams, getTeam, invalidateTeam } from "./api.js?v=1066781ff1";
-import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=1066781ff1";
+import { getTeams, getTeam, invalidateTeam } from "./api.js?v=cdcb0a911b";
+import { computeLayout, renderFieldSvg, renderLevelLabels, REDUCED_DEPTH_ROWS } from "./field.js?v=cdcb0a911b";
 import {
   renderColumn,
   renderTray,
@@ -9,14 +9,14 @@ import {
   espnSchemeOf,
   unitTagsHtml,
   assetUrl,
-} from "./cards.js?v=1066781ff1";
-import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=1066781ff1";
-import { navStripHtml, wireNav } from "./nav.js?v=1066781ff1";
-import { isPlated, crestSrc } from "./clublogo.js?v=1066781ff1";
-import { fmtKickoffET } from "./gamesbar.js?v=1066781ff1";
+} from "./cards.js?v=cdcb0a911b";
+import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE, HEADER_FOLD_WIDTH } from "./viewfit.js?v=cdcb0a911b";
+import { navStripHtml, wireNav } from "./nav.js?v=cdcb0a911b";
+import { isPlated, crestSrc } from "./clublogo.js?v=cdcb0a911b";
+import { fmtKickoffET } from "./gamesbar.js?v=cdcb0a911b";
+import { freshnessMark } from "./freshness.js?v=cdcb0a911b";
 
 const dash = "—";
-const STALE_HOURS = 36;
 
 const record = (r) => (r ? `${r.wins}-${r.losses}${r.ties ? "-" + r.ties : ""}` : dash);
 
@@ -29,13 +29,6 @@ function fmtAsOf(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return dash;
   return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-}
-
-function ageHours(iso) {
-  if (!iso) return Infinity;
-  const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return Infinity;
-  return (Date.now() - t) / 3_600_000;
 }
 
 // D50 (guarded — a compile builder is adding view.heat alongside this build; render nothing extra for
@@ -68,7 +61,8 @@ export function headerHtml(team, view, fromFixture = false, teams, withLegend = 
   const opp = view.header?.nextOpponent ?? team.nextOpponent;
   const oppTeam = opp ? teams.find((t) => t.abbr === opp.abbr) : null;
   const schemeText = view.scheme ? esc(view.schemeLabel || view.scheme) : "Scheme unknown";
-  const stale = ageHours(view.dataAsOf) > STALE_HOURS;
+  // Judged from when the data was fetched (freshness.js), not from view.dataAsOf, which is when the chart changed.
+  const mark = freshnessMark();
   // The compact header hides the "as of" chip to stay on one line, so the timestamp it
   // carries has to be somewhere that is always on the page — the Refresh button's own tooltip.
   const asOfFull = view.dataAsOf ? esc(new Date(view.dataAsOf).toLocaleString()) : dash;
@@ -107,7 +101,7 @@ export function headerHtml(team, view, fromFixture = false, teams, withLegend = 
     <div class="teamhead-controls">
       <div class="chip-row">${chips.join("")}</div>
       <button type="button" class="refresh-btn" title="Refresh now · data as of ${asOfFull}">Refresh now</button>
-      <span class="asof-chip ${stale ? "amber" : ""}" title="Data as of ${asOfFull}">as of ${view.dataAsOf ? esc(fmtAsOf(view.dataAsOf)) : dash}</span>
+      <span class="asof-chip ${mark.cls}" title="Data as of ${asOfFull}${mark.why ? `&#10;${esc(mark.why)}` : ""}">as of ${view.dataAsOf ? esc(fmtAsOf(view.dataAsOf)) : dash}</span>
     </div>
   </div>`;
 }
