@@ -4,7 +4,8 @@
 // and when two seasons are loaded a divider with the season names separates them. Each week is one clickable
 // column (data-key) whose native tooltip gives the week, the opponent and every strip's value.
 // Same rules and look as the expanded leaderboard row (table.js weeklyBars), sized up for a page.
-import { weekLabel, splitKey } from "../filters.js?v=3f25615d40";
+import { weekLabel, splitKey } from "../filters.js?v=05c1abc9de";
+import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
 
 const esc = (s) =>
   String(s ?? "").replace(
@@ -97,5 +98,5 @@ export function weeklyStrips(
       `<text class="an-wb-opp${dim}" x="${bx + bw / 2}" y="${H - 3}">${s.opp ? (s.home === false ? "@" : "") + esc(s.opp) : "bye"}</text>` +
       `<rect class="an-wb-hit${s.key === activeKey ? " on" : ""}" data-key="${esc(s.key)}" x="${bx - gap / 2}" y="${top0 - 6}" width="${bw + gap}" height="${H - top0 - 2}" rx="4"><title>${esc(tip)}</title></rect>`;
   });
-  return `<svg class="an-wbars an-wbars-lg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Week by week">${g}</svg>`;
+  return `<svg class="an-wbars an-wbars-lg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="Week by week">${g}</svg>`;
 }

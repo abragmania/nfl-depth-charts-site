@@ -47,22 +47,29 @@
 [data-band="CB"], [data-band="NB"] { --band-color: var(--band-CB); }
 [data-band="S"] { --band-color: var(--band-S); }
 * { box-sizing:border-box; }
-html,body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.4 "Segoe UI", system-ui, sans-serif; }
-.topbar { display:flex; align-items:center; gap:24px; padding:10px 28px; background:var(--panel); border-bottom:1px solid #22282f; position:sticky; top:0; z-index:5; }
-.brand { color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:.12em; font-size:18px; }
+/* Everything outside the field is sized in rem off this one root size, so it grows with the screen as the field
+   does (16px at 1920 wide). The field is scaled by its own fit (viewfit.js) and stays in px, at the type size
+   written for it, so the root never compounds with the fit. */
+html { font:clamp(14px, 0.8333vw, 22px)/1.4 "Segoe UI", system-ui, sans-serif; }
+@media (max-width:900px) { html { font-size:16px; } }
+html,body { margin:0; background:var(--bg); color:var(--ink); }
+body { font:.9375rem/1.4 "Segoe UI", system-ui, sans-serif; }
+.field-scale, .fit-inner, .guide-stage { font-size:15px; }
+.topbar { display:flex; align-items:center; gap:1.5rem; padding:.625rem 1.75rem; background:var(--panel); border-bottom:1px solid #22282f; position:sticky; top:0; z-index:5; }
+.brand { color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:.12em; font-size:1.125rem; }
 /* D209 part (1): the shared site strip (public/js/sitebar.js) — the site brand plus Depth Charts/Analytics
    tabs — painted into #sitebar, the topbar's first child. .sitebar-brand matches .brand's look exactly (this
    app's settled topbar look is the one the shared strip uses on both apps); the same two rules are duplicated
    in public/analytics/css/analytics.css's .an-top block, the same convention that file already uses for the
    tokens copied from this file's :root. */
-.sitebar-brand { color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:.12em; font-size:18px; white-space:nowrap; }
-#sitebar { display:flex; align-items:center; gap:18px; } /* 👁 D209: brand and tabs on ONE line (the tabs nav is itself flex and dropped under the brand) */
-.sitebar-tabs { display:flex; align-items:center; gap:4px; margin-left:6px; }
-.sitebar-tab { color:var(--muted); text-decoration:none; font-weight:600; font-size:13.5px; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+.sitebar-brand { color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:.12em; font-size:1.125rem; white-space:nowrap; }
+#sitebar { display:flex; align-items:center; gap:1.125rem; } /* 👁 D209: brand and tabs on ONE line (the tabs nav is itself flex and dropped under the brand) */
+.sitebar-tabs { display:flex; align-items:center; gap:.25rem; margin-left:.375rem; }
+.sitebar-tab { color:var(--muted); text-decoration:none; font-weight:600; font-size:.84375rem; padding:.375rem .75rem; border-radius:999px; white-space:nowrap; }
 .sitebar-tab:hover { color:var(--ink); background:rgba(255,255,255,.06); }
 .sitebar-tab.on { color:#0b0d10; background:var(--ink); }
-.search { margin-left:auto; width:260px; padding:8px 12px; border-radius:6px; border:1px solid #2a323b; background:#0f1317; color:var(--ink); }
-.asof { color:var(--muted); font-size:13px; min-width:110px; text-align:right; }
+.search { margin-left:auto; width:16.25rem; padding:.5rem .75rem; border-radius:.375rem; border:1px solid #2a323b; background:#0f1317; color:var(--ink); }
+.asof { color:var(--muted); font-size:.8125rem; min-width:6.875rem; text-align:right; }
 /* The trailing stamps (search box, How to read, as-of) sit at the strip's right end (D209 part 1: with the
    old "Analytics ↗" link gone, one of these three now has to carry the auto margin that used to push it, and
    search/guide-link/asof are always shown or hidden together in the two pairs this app has (landing: all
@@ -71,8 +78,8 @@ html,body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.4 "Seg
 .search[hidden] ~ #asof { margin-left:auto; }
 /* Ruling E: the team pages have to fit 1700x900 with no scrolling, so the page chrome is trimmed to the
    minimum that still looks deliberate. The landing grid keeps its old roomier padding (.page-landing). */
-main { padding:8px 14px 8px; width:100%; }
-main.page-landing { padding:10px 20px 12px; }
+main { padding:.5rem .875rem .5rem; width:100%; }
+main.page-landing { padding:.625rem 1.25rem .75rem; }
 
 /* D59 (Adam, 2026-09-14): "never stuck on a page." One shared strip (public/js/nav.js), rendered directly
    under the app bar on every team-context page (whole-team, offense/defense, position group, matchup) —
@@ -82,47 +89,47 @@ main.page-landing { padding:10px 20px 12px; }
    set inline per render) so it still reads as "this team" even before the colourful header below it has
    rendered. Reuses zoom.css's own .zoom-pill for the pills themselves — same visual language, one pill
    style app-wide — and styles.css's own .team-switcher for the dropdown, just sized to this row's height. */
-.nav-strip { display:flex; align-items:center; gap:10px; height:34px; padding:0 10px; margin:6px 0 0;
-  border-radius:8px; flex-wrap:nowrap; overflow:hidden;
+.nav-strip { display:flex; align-items:center; gap:.625rem; height:2.125rem; padding:0 .625rem; margin:.375rem 0 0;
+  border-radius:.5rem; flex-wrap:nowrap; overflow:hidden;
   background:color-mix(in srgb, var(--team-primary,#333) 18%, #12161b 82%);
   border:1px solid color-mix(in srgb, var(--team-primary,#333) 45%, #262d35 55%); }
-.nav-strip-all { flex:none; color:var(--ink); text-decoration:none; font-size:12px; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+.nav-strip-all { flex:none; color:var(--ink); text-decoration:none; font-size:.75rem; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
 .nav-strip-all:hover { color:#ffd54a; }
-.nav-strip .team-switcher { flex:none; max-width:220px; height:24px; padding:2px 6px; font-size:11.5px; }
-.nav-strip-pills { display:flex; gap:6px; flex:none; }
-.nav-strip-pills .zoom-pill { padding:3px 12px; font-size:11px; }
-.nav-strip-crumb { flex:none; color:var(--ink); font-size:12px; font-weight:700; white-space:nowrap; }
-.nav-strip-crumb .crumb-sep { color:var(--muted); margin-right:4px; }
-.nav-strip-matchlinks { flex:none; display:flex; gap:6px; font-size:11.5px; color:var(--muted); white-space:nowrap; }
-.nav-strip-matchlinks a { color:var(--ink); text-decoration:none; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid color-mix(in srgb, var(--team-secondary,#888) 45%, #3a424b 55%); background:rgba(255,255,255,.04); }
+.nav-strip .team-switcher { flex:none; max-width:13.75rem; height:1.5rem; padding:.125rem .375rem; font-size:.71875rem; }
+.nav-strip-pills { display:flex; gap:.375rem; flex:none; }
+.nav-strip-pills .zoom-pill { padding:.1875rem .75rem; font-size:.6875rem; }
+.nav-strip-crumb { flex:none; color:var(--ink); font-size:.75rem; font-weight:700; white-space:nowrap; }
+.nav-strip-crumb .crumb-sep { color:var(--muted); margin-right:.25rem; }
+.nav-strip-matchlinks { flex:none; display:flex; gap:.375rem; font-size:.71875rem; color:var(--muted); white-space:nowrap; }
+.nav-strip-matchlinks a { color:var(--ink); text-decoration:none; font-weight:700; padding:.1875rem .625rem; border-radius:999px; border:1px solid color-mix(in srgb, var(--team-secondary,#888) 45%, #3a424b 55%); background:rgba(255,255,255,.04); }
 .nav-strip-matchlinks a:hover { background:rgba(255,255,255,.12); }
 @media (max-width:1400px) {
-  .nav-strip { gap:6px; padding:0 8px; }
-  .nav-strip .team-switcher { max-width:120px; }
-  .nav-strip-pills .zoom-pill { padding:3px 9px; }
+  .nav-strip { gap:.375rem; padding:0 .5rem; }
+  .nav-strip .team-switcher { max-width:7.5rem; }
+  .nav-strip-pills .zoom-pill { padding:.1875rem .5625rem; }
   .nav-strip-matchlinks { display:none; }
 }
 
 /* landing grid: 8 division rows x 4 tiles, stretching to the full window width (Adam: no wasted real
    estate) and to whatever height the window leaves, so all eight divisions fit 1700x900 with no scrolling.
    The tile keeps its shape, its crest and everything it said; it is simply sized (and stretched) to fit. */
-.divisions { display:grid; gap:8px; grid-auto-rows:1fr; align-content:stretch;
-  min-height:calc(100vh - var(--landing-chrome, 140px)); }
-.division { display:grid; grid-template-columns:112px repeat(4, minmax(0,1fr)); gap:10px; align-items:stretch; }
-.division h2 { margin:0; align-self:center; font-size:11.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; }
-.tile { position:relative; display:flex; align-items:center; gap:12px; min-height:78px; padding:8px 12px; border-radius:10px; text-decoration:none; color:#fff;
+.divisions { display:grid; gap:.5rem; grid-auto-rows:1fr; align-content:stretch;
+  min-height:calc(100vh - var(--landing-chrome, 9.625rem)); }
+.division { display:grid; grid-template-columns:7rem repeat(4, minmax(0,1fr)); gap:.625rem; align-items:stretch; }
+.division h2 { margin:0; align-self:center; font-size:.71875rem; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; }
+.tile { position:relative; display:flex; align-items:center; gap:.75rem; min-height:4.875rem; padding:.5rem .75rem; border-radius:.625rem; text-decoration:none; color:#fff;
   background:linear-gradient(135deg, var(--team-primary) 0 55%, var(--team-secondary) 140%); border:1px solid rgba(255,255,255,.08);
   box-shadow:0 2px 8px rgba(0,0,0,.45); transition:transform .12s ease, box-shadow .12s ease, opacity .15s; }
-.tile:hover, .tile:focus-visible { transform:translateY(-3px); box-shadow:0 10px 22px rgba(0,0,0,.6); outline:none; }
+.tile:hover, .tile:focus-visible { transform:translateY(-.1875rem); box-shadow:0 10px 22px rgba(0,0,0,.6); outline:none; }
 .tile.dim { opacity:.18; }
 /* An opaque disc the full size of the logo box, not a soft radial that fades out before the crest's own
    edge — a solid dark mark (a dark-on-dark wordmark) needs light behind the WHOLE crest, not just its
    centre, or it vanishes into its own team-colour tile. Every crest sits on light this way, no team needing
    a special case. */
-.tile img { width:60px; height:60px; padding:5px; object-fit:contain; flex:none; border-radius:50%;
+.tile img { width:3.75rem; height:3.75rem; padding:.3125rem; object-fit:contain; flex:none; border-radius:50%;
   background:radial-gradient(circle at 50% 45%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.82) 62%, rgba(255,255,255,.45) 88%, rgba(255,255,255,0) 100%);
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)); }
-.tile .logo-fallback { width:60px; height:60px; display:grid; place-items:center; font-weight:900; font-size:20px; background:rgba(0,0,0,.3); border-radius:50%; flex:none; }
+.tile .logo-fallback { width:3.75rem; height:3.75rem; display:grid; place-items:center; font-weight:900; font-size:1.25rem; background:rgba(0,0,0,.3); border-radius:50%; flex:none; }
 .tile .txt { display:flex; flex-direction:column; min-width:0; }
 /* A pale team colour (New Orleans' gold, say) is a light wash, and white-on-light fails. landing.js measures
    the relative luminance and adds .tile-light. The ink has to be set on the text elements themselves, not
@@ -130,10 +137,10 @@ main.page-landing { padding:10px 20px 12px; }
    children that inherit from it. */
 .tile.tile-light, .tile.tile-light .abbr, .tile.tile-light .nick, .tile.tile-light .rec { color:#14181d; }
 .tile.tile-light .abbr, .tile.tile-light .nick, .tile.tile-light .rec { text-shadow:0 1px 2px rgba(255,255,255,.5); }
-.tile .abbr { font-size:20px; font-weight:900; letter-spacing:.04em; line-height:1.05; text-shadow:0 2px 4px rgba(0,0,0,.6); }
-.tile .nick { font-size:12px; opacity:.92; text-shadow:0 1px 3px rgba(0,0,0,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.tile .rec { margin-top:2px; font-variant-numeric:tabular-nums; font-size:11.5px; opacity:.85; min-width:4ch; }
-@media (max-width:1400px) { .division { grid-template-columns:92px repeat(4, minmax(0,1fr)); } .tile img, .tile .logo-fallback { width:52px; height:52px; } .tile .abbr { font-size:18px; } }
+.tile .abbr { font-size:1.25rem; font-weight:900; letter-spacing:.04em; line-height:1.05; text-shadow:0 2px 4px rgba(0,0,0,.6); }
+.tile .nick { font-size:.75rem; opacity:.92; text-shadow:0 1px 3px rgba(0,0,0,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tile .rec { margin-top:.125rem; font-variant-numeric:tabular-nums; font-size:.71875rem; opacity:.85; min-width:4ch; }
+@media (max-width:1400px) { .division { grid-template-columns:5.75rem repeat(4, minmax(0,1fr)); } .tile img, .tile .logo-fallback { width:3.25rem; height:3.25rem; } .tile .abbr { font-size:1.125rem; } }
 
 /* team page header.
    RULING E (Adam, 2026-09-13): "it does not fit on my monitor yet and I have a big monitor." The header
@@ -149,9 +156,9 @@ main.page-landing { padding:10px 20px 12px; }
    whatever the club is called and however long its next fixture reads. All the compact state adds is the
    fold itself (the key becomes its chip, viewfit.js's HEADER_FOLD_WIDTH decides from the WINDOW) and 2px
    less padding. */
-.teamhead { display:flex; align-items:center; gap:14px; padding:5px 14px; border-radius:10px; color:#fff; flex-wrap:nowrap;
+.teamhead { display:flex; align-items:center; gap:.875rem; padding:.3125rem .875rem; border-radius:.625rem; color:#fff; flex-wrap:nowrap;
   background:linear-gradient(110deg, var(--team-primary) 0 60%, var(--team-secondary) 160%); }
-.teamhead img { width:38px; height:38px; object-fit:contain; flex:none; }
+.teamhead img { width:2.375rem; height:2.375rem; object-fit:contain; flex:none; }
 /* D134 step 1 on the whole-team page: with the key folded into its chip the banner is back to the height
    of its own crest, and the padding tightens a shade. Everything the header says stays on it. */
 /* The compact header never wraps: it gives ground instead. Letting the status chip, Refresh and "as of"
@@ -159,58 +166,58 @@ main.page-landing { padding:10px 20px 12px; }
    "as of" chip goes (its timestamp is on the Refresh button's tooltip, team.js's headerHtml), the meta line
    stays on one row, and the club name truncates last. No overflow:hidden anywhere — the collapsed key's
    popover is an absolutely-positioned child of this box and would be clipped by it. */
-.teamhead-compact { padding:3px 14px; }
+.teamhead-compact { padding:.1875rem .875rem; }
 .teamhead-compact .asof-chip { display:none; }
-.teamhead h1 { margin:0; font-size:19px; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.teamhead h1 { margin:0; font-size:1.1875rem; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; }
 /* The details line may not wrap (D107), so it must be able to cut off instead — with no overflow rule it
    paints straight over the Legend chip and Refresh on a 1000-1200 px window. The popover
    caveat above is about .teamhead itself; these two boxes hold no popover. */
-.teamhead-main { flex:0 1 auto; min-width:0; display:flex; align-items:center; gap:14px; flex-wrap:nowrap; overflow:hidden; }
-.teamhead .meta { display:flex; gap:14px; align-items:center; color:rgba(255,255,255,.88); font-size:12.5px; flex-wrap:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.teamhead-main { flex:0 1 auto; min-width:0; display:flex; align-items:center; gap:.875rem; flex-wrap:nowrap; overflow:hidden; }
+.teamhead .meta { display:flex; gap:.875rem; align-items:center; color:rgba(255,255,255,.88); font-size:.78125rem; flex-wrap:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .teamhead .meta > * { white-space:nowrap; flex:none; }
-.opp { display:inline-flex; align-items:center; gap:5px; }
-.opp-logo { width:17px !important; height:17px !important; }
+.opp { display:inline-flex; align-items:center; gap:.3125rem; }
+.opp-logo { width:1.0625rem !important; height:1.0625rem !important; }
 /* The faint crests (CAR, NYJ, BAL) on a light circle so they read on the dark page (public/js/clublogo.js). */
-.club-plate { background:#e9edf1; border-radius:50%; padding:2px; box-sizing:border-box; object-fit:contain; }
+.club-plate { background:#e9edf1; border-radius:50%; padding:.125rem; box-sizing:border-box; object-fit:contain; }
 /* Ruling E: these must stay on the header's single line. min-width:0 plus the ellipsis on .chip below
    lets the widest element (the heat summary chip) give ground instead of pushing the whole control
    group onto a second row - which is what happened on HOU, whose two chips cost the defensive side
    view the 42px it needed to fit a 900px window. */
-.teamhead-controls { margin-left:auto; min-width:0; display:flex; flex-direction:row; align-items:center; gap:8px; flex-wrap:nowrap; justify-content:flex-end; }
-.team-switcher { padding:4px 8px; border-radius:6px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.35); color:#fff; font-size:12px; max-width:160px; flex:0 1 auto; }
-.refresh-btn { padding:4px 11px; border-radius:20px; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.12); color:#fff; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.teamhead-controls { margin-left:auto; min-width:0; display:flex; flex-direction:row; align-items:center; gap:.5rem; flex-wrap:nowrap; justify-content:flex-end; }
+.team-switcher { padding:.25rem .5rem; border-radius:.375rem; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.35); color:#fff; font-size:.75rem; max-width:10rem; flex:0 1 auto; }
+.refresh-btn { padding:.25rem .6875rem; border-radius:1.25rem; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.12); color:#fff; font-size:.71875rem; font-weight:700; cursor:pointer; white-space:nowrap; }
 .refresh-btn:hover { background:rgba(255,255,255,.22); }
 .refresh-btn:disabled { opacity:.6; cursor:default; }
 .refresh-btn.is-spinning { background:rgba(255,255,255,.12); }
-.asof-chip { font-size:12px; color:rgba(255,255,255,.85); background:rgba(0,0,0,.3); padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.asof-chip { font-size:.75rem; color:rgba(255,255,255,.85); background:rgba(0,0,0,.3); padding:.25rem .625rem; border-radius:1.25rem; white-space:nowrap; }
 .asof-chip.green { background:#12492a; color:#b4efc4; }
 .asof-chip.amber { background:#7a4a00; color:#ffd98a; font-weight:700; }
 /* The site bar's mark, coloured by the same freshness rule as the team header chip. */
-.asof.green, .asof.amber { min-width:0; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.asof.green, .asof.amber { min-width:0; padding:.25rem .625rem; border-radius:1.25rem; white-space:nowrap; }
 .asof.green { background:#12492a; color:#b4efc4; }
 .asof.amber { background:#7a4a00; color:#ffd98a; font-weight:700; }
-.chip-row { display:flex; gap:6px; min-width:0; flex-wrap:nowrap; justify-content:flex-end; }
-.chip { font-size:11px; padding:3px 8px; border-radius:20px; white-space:nowrap; max-width:300px; overflow:hidden; text-overflow:ellipsis; }
+.chip-row { display:flex; gap:.375rem; min-width:0; flex-wrap:nowrap; justify-content:flex-end; }
+.chip { font-size:.6875rem; padding:.1875rem .5rem; border-radius:1.25rem; white-space:nowrap; max-width:18.75rem; overflow:hidden; text-overflow:ellipsis; }
 .chip-warn { background:#5a3b00; color:#ffcf70; border:1px solid #8a6200; }
 .chip-sample { background:#3a2f5c; color:#d9c9ff; border:1px solid #5c4a94; }
 /* The injury sentence gets the room its longest real case needs (Green Bay's, about 450px) before it gives ground;
    on a narrow window it still shrinks with an ellipsis like every chip, its full detail on hover. */
-.chip-heat { background:#5c1f16; color:#ffb199; border:1px solid #8a3222; font-weight:700; max-width:480px; }
-.chip-wk1 { background:#12405c; color:#8fd4ff; margin-left:4px; }
-.chip-ghost { background:transparent; color:var(--muted); border:1px dashed #3a424c; margin-left:4px; }
+.chip-heat { background:#5c1f16; color:#ffb199; border:1px solid #8a3222; font-weight:700; max-width:30rem; }
+.chip-wk1 { background:#12405c; color:#8fd4ff; margin-left:.25rem; }
+.chip-ghost { background:transparent; color:var(--muted); border:1px dashed #3a424c; margin-left:.25rem; }
 
-.placeholder { margin-top:26px; padding:40px; border:1px dashed #2a323b; border-radius:12px; color:var(--muted); text-align:center; }
-.notfound { padding:60px; text-align:center; color:var(--muted); }
+.placeholder { margin-top:1.625rem; padding:2.5rem; border:1px dashed #2a323b; border-radius:.75rem; color:var(--muted); text-align:center; }
+.notfound { padding:3.75rem; text-align:center; color:var(--muted); }
 a.back { color:var(--muted); }
 
 /* ---- field-style depth chart (build step 4) ---- */
-.team-body { display:flex; gap:12px; margin-top:8px; align-items:flex-start; }
+.team-body { display:flex; gap:.75rem; margin-top:.5rem; align-items:flex-start; }
 /* Ruling E: team.js now scales the field on BOTH axes (k = min(widthFit, heightFit)) so the whole canvas
    always fits the window without scrolling — there is no MIN_FIELD_SCALE floor to overflow past any
    more, so neither axis needs a scrollbar. The compact overview rows stay legible down to about 0.6. */
 .field-outer { flex:1 1 auto; min-width:0; position:relative; overflow:hidden; border-radius:10px; border:1px solid #22282f;
   animation: field-in .18s ease-out; }
-.player-panel { flex:0 0 440px; }
+.player-panel { flex:0 0 27.5rem; }
 /* D95 (Adam, 2026-09-16): "the field colour background is ugly, and you can't really see the team logo."
    The old repeating-linear-gradient turf banded every 22px in two fairly saturated greens, which read as
    a loud, busy stripe pattern competing with the cards. Replaced with one calm, low-saturation dark-green
@@ -338,16 +345,16 @@ a.back { color:var(--muted); }
 
 /* Ruling E: one line, never two — it wraps only on a genuinely narrow window, and its height is part of
    the budget team.js subtracts from the window before it scales the field. */
-.legend { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:6px; padding:2px 2px; color:var(--muted); font-size:10.5px; line-height:1.2; }
+.legend { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin-top:.375rem; padding:.125rem .125rem; color:var(--muted); font-size:.65625rem; line-height:1.2; }
 .legend b { color:#c3cad2; font-weight:700; }
-.legend .sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+.legend .sw { display:inline-block; width:.625rem; height:.625rem; border-radius:.1875rem; margin-right:.25rem; vertical-align:-1px; }
 .legend .sw-out { background:#e0524d; }
 .legend .sw-active { background:#3bb273; }
 .legend .sw-q { background:#f2c14e; }
 .legend .sw-d { background:#f2924e; }
 .legend .sw-susp { background:#9b5de5; }
 .legend .sw-inactive { background:#8a94a0; }
-.legend .tier-strip { display:inline-flex; height:10px; width:56px; border-radius:3px; overflow:hidden; vertical-align:-1px; margin-right:4px; }
+.legend .tier-strip { display:inline-flex; height:.625rem; width:3.5rem; border-radius:.1875rem; overflow:hidden; vertical-align:-1px; margin-right:.25rem; }
 .legend .tier-strip span { flex:1; }
 
 /* D111 (Adam, 2026-09-16) — the same key, printed INSIDE the page header instead of on a line of its own
@@ -387,10 +394,10 @@ a.back { color:var(--muted); }
    flex basis is its ~600px of content against this block's 200px), so the club NAME ellipsises long before
    an item of the key is clipped. `.legend-collapsed` sets overflow back to visible, which it must: the
    folded key's popover is an absolutely-positioned child of this box. */
-.legend-banner { margin:0; flex:1 1 200px; min-width:0; justify-content:flex-end; justify-content:safe flex-end;
+.legend-banner { margin:0; flex:1 1 12.5rem; min-width:0; justify-content:flex-end; justify-content:safe flex-end;
   flex-wrap:nowrap; overflow:hidden;
-  gap:3px 9px; font-size:9.5px; line-height:1.15; color:rgba(255,255,255,.88);
-  background:rgba(0,0,0,.26); border-radius:8px; padding:3px 9px; }
+  gap:.1875rem .5625rem; font-size:.59375rem; line-height:1.15; color:rgba(255,255,255,.88);
+  background:rgba(0,0,0,.26); border-radius:.5rem; padding:.1875rem .5625rem; }
 /* THE RULE THAT MAKES THE "ONE LINE" ABOVE ACTUALLY TRUE (D146 (1)). `flex-wrap:nowrap` stops the ITEMS
    moving to a second flex line; it does nothing about an item wrapping its own TEXT, and an item two lines
    tall is a banner two lines tall — the exact club-dependent header height D107 forbids, and how an earlier
@@ -402,12 +409,12 @@ a.back { color:var(--muted); }
    which is what `flex-wrap:wrap` on `.legend-collapsed .legend-items` is for. */
 .legend-banner .legend-items > span { white-space:nowrap; }
 .legend-banner b { color:#fff; }
-.legend-banner .sw { width:8px; height:8px; border-radius:2px; margin-right:3px; }
-.legend-banner .tier-strip { height:8px; width:44px; margin-right:3px; }
-.matchup-vs.has-legend { gap:4px; }
-.legend-matchup { margin:0; max-width:430px; justify-content:center; gap:2px 9px; font-size:9px; line-height:1.15; padding:0; }
-.legend-matchup .sw { width:8px; height:8px; border-radius:2px; margin-right:3px; }
-.legend-matchup .tier-strip { height:8px; width:42px; margin-right:3px; }
+.legend-banner .sw { width:.5rem; height:.5rem; border-radius:.125rem; margin-right:.1875rem; }
+.legend-banner .tier-strip { height:.5rem; width:2.75rem; margin-right:.1875rem; }
+.matchup-vs.has-legend { gap:.25rem; }
+.legend-matchup { margin:0; max-width:26.875rem; justify-content:center; gap:.125rem .5625rem; font-size:.5625rem; line-height:1.15; padding:0; }
+.legend-matchup .sw { width:.5rem; height:.5rem; border-radius:.125rem; margin-right:.1875rem; }
+.legend-matchup .tier-strip { height:.5rem; width:2.625rem; margin-right:.1875rem; }
 
 /* D134 (Adam, 2026-09-17): on a window too short to draw the field readably the key must not wrap to a
    second or third line — at 1536x800 it was taking four, and every one of them came out of the field. It
@@ -416,12 +423,12 @@ a.back { color:var(--muted); }
    children of `.legend` and the banner renders pixel-for-pixel as it did. */
 .legend-items { display:contents; }
 .legend-chip { display:none; font:inherit; font-weight:700; color:inherit; cursor:default;
-  background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.22); border-radius:20px; padding:2px 10px; }
+  background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.22); border-radius:1.25rem; padding:.125rem .625rem; }
 .legend-collapsed { position:relative; flex:0 0 auto; background:none; padding:0; overflow:visible; }
 .legend-collapsed .legend-chip { display:inline-block; }
-.legend-collapsed .legend-items { display:flex; flex-wrap:wrap; gap:3px 9px; align-items:center;
-  position:absolute; right:0; top:calc(100% + 6px); z-index:6; width:max-content; max-width:min(560px, 80vw);
-  padding:7px 10px; border-radius:8px; background:#12161b; border:1px solid #2a323b;
+.legend-collapsed .legend-items { display:flex; flex-wrap:wrap; gap:.1875rem .5625rem; align-items:center;
+  position:absolute; right:0; top:calc(100% + .375rem); z-index:6; width:max-content; max-width:min(35rem, 80vw);
+  padding:.4375rem .625rem; border-radius:.5rem; background:#12161b; border:1px solid #2a323b;
   box-shadow:0 8px 20px rgba(0,0,0,.55); color:var(--ink);
   opacity:0; visibility:hidden; transition:opacity .12s ease; }
 .legend-collapsed:hover .legend-items, .legend-collapsed:focus-within .legend-items { opacity:1; visibility:visible; }
@@ -429,7 +436,7 @@ a.back { color:var(--muted); }
 .legend-collapsed.legend-dismissed .legend-items { opacity:0; visibility:hidden; }
 .legend-collapsed .legend-items b { color:#fff; }
 /* Inside the status item ("Q ▪D ▪OUT IR …") each swatch starts its own word group, so it is set off from the code before it. */
-.legend-collapsed .legend-items > span > .sw:not(:first-child) { margin-left:6px; }
+.legend-collapsed .legend-items > span > .sw:not(:first-child) { margin-left:.375rem; }
 
 /* Adam (2026-09-11): "levels of guys visually" — DL on the line, EDGE its own layer (D14), LBs next,
    then DBs, each with generous vertical separation (field.js's LEVEL_GAP_EXTRA) and one faint label at
@@ -588,7 +595,7 @@ a.back { color:var(--muted); }
 /* D91: the player panel's grade box (public/css/panel.css's .panel-grade) is a centred vertical stack, not
    a row, so the base rule's row-only margin-left is wrong here; sized a step up from the base 9.5px to
    match the box's bigger num/rank/delta scale. */
-.panel-grade .snaps { font-size:12px; margin-left:0; margin-top:4px; color:inherit; opacity:.9; } /* the tile's own ink, not the row grey: it sat ghost-pale under the SNAP % label on gold and green tiles */
+.panel-grade .snaps { font-size:.75rem; margin-left:0; margin-top:.25rem; color:inherit; opacity:.9; } /* the tile's own ink, not the row grey: it sat ghost-pale under the SNAP % label on gold and green tiles */
 /* D102: the same "gloss chip" seam the rating-pill uses (a hairline light top edge, a soft dark foot) so
    the starter's solid tier pill reads as a moulded chip rather than a flat sticker cut-out. */
 .prow-one .prow-ovr { font-size:11px; padding:1px 5px; min-width:21px; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 1px rgba(0,0,0,.15); }
@@ -985,17 +992,17 @@ a.back { color:var(--muted); }
    .matchup-vs-controls, the same row as the Swap sides button, so picking a new opponent never adds a
    row to the header — D58 still holds. Sized and coloured to match .matchup-swap (matchup.css) since the
    two controls read as one pair of pills on that line. */
-.matchup-vs-controls { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
-.matchup-opp-picker { display:flex; align-items:center; gap:6px; white-space:nowrap; }
-.matchup-opp-picker label { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
-.matchup-opp-picker select { font-size:12px; font-weight:700; color:var(--ink); background:#1c2128; border:1px solid #2a323b;
-  border-radius:16px; padding:4px 10px; max-width:16rem; }
+.matchup-vs-controls { display:flex; align-items:center; justify-content:center; gap:.625rem; flex-wrap:wrap; }
+.matchup-opp-picker { display:flex; align-items:center; gap:.375rem; white-space:nowrap; }
+.matchup-opp-picker label { font-size:.65625rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.matchup-opp-picker select { font-size:.75rem; font-weight:700; color:var(--ink); background:#1c2128; border:1px solid #2a323b;
+  border-radius:1rem; padding:.25rem .625rem; max-width:16rem; }
 .matchup-opp-picker select:hover { border-color:#4a5560; }
 /* D100: the "not this week's opponent" note keeps the scheduled default visible even while a hand-picked
    matchup is on screen — muted and small so it never competes with the title or the two team names. */
-.matchup-opp-note { font-size:10.5px; font-style:italic; color:var(--muted); white-space:nowrap; }
+.matchup-opp-note { font-size:.65625rem; font-style:italic; color:var(--muted); white-space:nowrap; }
 @media (max-width:1400px) {
-  .matchup-opp-picker label, .matchup-opp-picker select, .matchup-opp-note { font-size:10px; }
+  .matchup-opp-picker label, .matchup-opp-picker select, .matchup-opp-note { font-size:.625rem; }
 }
 
 /* D113: the matchup half banners are real 32px strips OUTSIDE the scaled `.field-scale` canvas (matchup.js
@@ -1006,18 +1013,18 @@ a.back { color:var(--muted); }
 .matchup-field-wrap { display:flex; flex-direction:column; flex:1 1 auto; min-width:0; border-radius:10px;
   overflow:hidden; border:1px solid #22282f; }
 .matchup-field-wrap .field-outer { border-radius:0; border:none; }
-.matchup-half-banner { flex:0 0 32px; height:32px; display:flex; align-items:center; justify-content:center;
-  gap:8px; padding:0 18px; overflow:hidden; position:relative;
+.matchup-half-banner { flex:0 0 2rem; height:2rem; display:flex; align-items:center; justify-content:center;
+  gap:.5rem; padding:0 1.125rem; overflow:hidden; position:relative;
   background:var(--banner-primary); color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6); }
 .matchup-half-banner-top { box-shadow:inset 0 4px 0 0 var(--banner-secondary); }
 .matchup-half-banner-bottom { box-shadow:inset 0 -4px 0 0 var(--banner-secondary); }
 .matchup-half-banner-light { color:#14181d; text-shadow:0 1px 2px rgba(255,255,255,.5); }
-.matchup-half-banner-crest { height:24px; width:24px; flex:none; object-fit:contain; border-radius:50%;
+.matchup-half-banner-crest { height:1.5rem; width:1.5rem; flex:none; object-fit:contain; border-radius:50%;
   background:radial-gradient(circle at 50% 45%, rgba(255,255,255,.6) 0%, rgba(255,255,255,.22) 55%, rgba(255,255,255,0) 75%);
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
-.matchup-half-banner-text { font-size:15px; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+.matchup-half-banner-text { font-size:.9375rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.matchup-half-banner-dot { opacity:.65; margin:0 2px; }
+.matchup-half-banner-dot { opacity:.65; margin:0 .125rem; }
 
 /* ---- D134 step 1 on the matchup page: the compact header -------------------------------------------
    Adam, 2026-09-17: on a window too short to draw the field readably (a backup's name was about 5px here)
@@ -1026,8 +1033,8 @@ a.back { color:var(--muted); }
    offense and which on defense" moves into the chip beside each club's own name, and the club names and
    crests stay exactly where they were, just smaller. One class on `.matchup` drives all of it, so entering
    or leaving the state re-renders nothing (D114: the field must not shake). */
-.matchup-unit-chip { display:none; font-size:10px; font-weight:800; letter-spacing:.08em; white-space:nowrap;
-  padding:2px 7px; border-radius:20px; background:rgba(0,0,0,.34); border:1px solid rgba(255,255,255,.25); }
+.matchup-unit-chip { display:none; font-size:.625rem; font-weight:800; letter-spacing:.08em; white-space:nowrap;
+  padding:.125rem .4375rem; border-radius:1.25rem; background:rgba(0,0,0,.34); border:1px solid rgba(255,255,255,.25); }
 .matchup-team-light .matchup-unit-chip { background:rgba(255,255,255,.4); border-color:rgba(0,0,0,.22); }
 .matchup.is-compact .matchup-unit-chip { display:inline-block; flex:none; }
 .matchup.is-compact .matchup-half-banner { display:none; }
@@ -1042,12 +1049,12 @@ a.back { color:var(--muted); }
    so under about 1210px the centre block dropped to a second line and the header went 57px -> 111px -> 165px
    (the field's top 160 -> 214 -> 268) — a narrower window drawing a smaller field, which is the same flaw
    the fold width exists to remove. The blocks now SHRINK instead, down to their ellipsised names. */
-.matchup.is-compact .matchup-head { padding:5px 12px; gap:12px; flex-wrap:nowrap; }
-.matchup.is-compact .matchup-team { padding:4px 10px; gap:10px; flex:1 1 0; min-width:0; }
-.matchup.is-compact .matchup-logo { width:34px; height:34px; padding:3px; }
-.matchup.is-compact .matchup-team-info { display:flex; align-items:baseline; gap:10px; min-width:0; }
+.matchup.is-compact .matchup-head { padding:.3125rem .75rem; gap:.75rem; flex-wrap:nowrap; }
+.matchup.is-compact .matchup-team { padding:.25rem .625rem; gap:.625rem; flex:1 1 0; min-width:0; }
+.matchup.is-compact .matchup-logo { width:2.125rem; height:2.125rem; padding:.1875rem; }
+.matchup.is-compact .matchup-team-info { display:flex; align-items:baseline; gap:.625rem; min-width:0; }
 .matchup.is-compact .matchup-team-b .matchup-team-info { flex-direction:row-reverse; }
-.matchup.is-compact .matchup-team-name { font-size:15px; display:inline-flex; align-items:center; gap:8px; min-width:0; flex:none; }
+.matchup.is-compact .matchup-team-name { font-size:.9375rem; display:inline-flex; align-items:center; gap:.5rem; min-width:0; flex:none; }
 .matchup.is-compact .matchup-team-sub { margin-top:0; flex:none; white-space:nowrap; }
 /* D155 (Adam, 2026-09-18, "yes"): the injury sentence USED to be dropped here — it was the tallest item in
    the block, and dropping it is what made the folded header 57px instead of 112px. With the folded header now

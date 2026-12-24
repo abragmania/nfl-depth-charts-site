@@ -21,8 +21,8 @@ import {
   gamesInWindow,
   rankHref,
   defaultState,
-} from "../filters.js?v=3f25615d40";
-import { backLink } from "../router.js?v=3f25615d40";
+} from "../filters.js?v=05c1abc9de";
+import { backLink } from "../router.js?v=05c1abc9de";
 import {
   loadFor,
   loadTeams,
@@ -36,10 +36,10 @@ import {
   clubCards,
   loadMadden,
   pendingWords,
-} from "../data.js?v=3f25615d40";
-import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=3f25615d40";
-import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=3f25615d40";
-import { teammateSplits } from "../agg_absence.js?v=3f25615d40";
+} from "../data.js?v=05c1abc9de";
+import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=05c1abc9de";
+import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=05c1abc9de";
+import { teammateSplits } from "../agg_absence.js?v=05c1abc9de";
 import {
   aggregateUsage,
   usageReference,
@@ -55,14 +55,14 @@ import {
   routeWeekEstText,
   routeTotalEstText,
   routeMark,
-} from "../agg.js?v=3f25615d40";
-import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
-import { tierOf } from "../table.js?v=3f25615d40";
-import { tierNote } from "../agg.js?v=3f25615d40";
-import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=3f25615d40";
-import { weeklyStrips } from "../charts/bars.js?v=3f25615d40";
-import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=3f25615d40";
-import { ratingBars, routeList } from "../charts/hbars.js?v=3f25615d40";
+} from "../agg.js?v=05c1abc9de";
+import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
+import { tierOf } from "../table.js?v=05c1abc9de";
+import { tierNote } from "../agg.js?v=05c1abc9de";
+import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=05c1abc9de";
+import { weeklyStrips } from "../charts/bars.js?v=05c1abc9de";
+import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=05c1abc9de";
+import { ratingBars, routeList } from "../charts/hbars.js?v=05c1abc9de";
 import {
   headlineRow,
   fantasyBand,
@@ -74,10 +74,11 @@ import {
   latestWeekIn,
   trendStrip,
   thisWeekStrip,
-} from "./kit.js?v=3f25615d40";
+} from "./kit.js?v=05c1abc9de";
 // D209 part (2): the depth-chart card block that opens every player page, drawn by the SAME code the
 // depth-chart panel uses (public/js/panel.js) — never a copy. See cardBlockHtml/loadCard below.
-import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=3f25615d40";
+import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=05c1abc9de";
+import { remPx } from "../../../js/rempx.js?v=05c1abc9de";
 
 const esc = (s) =>
   String(s ?? "").replace(
@@ -900,10 +901,10 @@ export async function renderPlayer(ctx, params, query) {
   const activeKey = st.window === "range" && st.from && st.from === st.to ? st.from : null;
   const sub = `${seasonLabel(st)} · ${v.weeks.length ? (v.weeks.length === 1 ? weekLabel(v.weeks[0], st.season) : `${weekLabel(v.weeks[0], st.season)} to ${weekLabel(v.weeks[v.weeks.length - 1], st.season)}`) : "no games"}${st.window === "last3" ? " (his club's last 3 games)" : ""} · league reference: ${v.recut.opportunityRefText}`;
   // The band's chart fits the page column (the kit caps each week's column, so it never stretches): the root's
-  // content width (its gutters taken off, capped at the D190 column) less the band's own padding and border.
+  // content width (its gutters taken off) less the band's own padding and border, in chart (design) pixels.
   const cs = typeof getComputedStyle === "function" ? getComputedStyle(root) : null;
   const gutters = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
-  const bandW = Math.max(600, Math.min((root.clientWidth || 1400) - gutters, 1760) - 32);
+  const bandW = Math.max(600, ((root.clientWidth || 1400) - gutters) / remPx(1) - 32);
   const layoutKey = `${gsis}|${toQuery({ ...st, open: "" })}|${root.clientWidth}|${ui.pastOpen}`;
   // D209 🔵 fix round (item 1): a redraw of the SAME player (a filter change, a week click, the PI toggle, the
   // game-log fold — draw() can run here once or twice a render, both from this one call) must not rebuild his
@@ -1395,7 +1396,7 @@ export function pageBody(
   // efficiency set); new ones come from his Running backs row.
   const weekly = weeklyHtml(v, st, wn, activeKey, recFit);
   const clubHtml = clubTargetsHtml(club, { qs: clubQs, wn });
-  const zones = `<div class="an-pl-rczones"${zoneMin ? ` style="min-width:min(100%, ${zoneMin}px)"` : ""}><div class="an-dh">Target zones <span class="an-dsub">${v.zoned} targets with a depth and direction · ${esc(wn)}</span></div><div data-zones>${zoneHtml(v, st, wn)}</div>${clubUnder ? clubHtml : ""}</div>`;
+  const zones = `<div class="an-pl-rczones"${zoneMin ? ` style="min-width:min(100%, ${zoneMin / 16}rem)"` : ""}><div class="an-dh">Target zones <span class="an-dsub">${v.zoned} targets with a depth and direction · ${esc(wn)}</span></div><div data-zones>${zoneHtml(v, st, wn)}</div>${clubUnder ? clubHtml : ""}</div>`;
   const routesHtml =
     v.routes && v.routes.length
       ? `<div class="an-pl-rcroutes" data-band="${BAND(pos)}"><div class="an-dh">Routes · ${esc((v.routeSeasons || []).join(" + "))} <span class="an-dsub">${v.routes.reduce((s, x) => s + x.n, 0)} targets with a route label (nflverse participation)</span></div>${routeList(v.routes)}</div>`
@@ -1883,7 +1884,7 @@ export function layoutFrom({ bandW, logW, chartWeeks, recBodyW, zoneW, rushBodyW
   return out;
 }
 function measureLayout(root, v, bandW) {
-  const w = (sel, prop = "clientWidth") => root.querySelector(sel)?.[prop] || 0;
+  const w = (sel, prop = "clientWidth") => (root.querySelector(sel)?.[prop] || 0) / remPx(1); // chart pixels
   const band = root.querySelector(".an-rc-fanband");
   return layoutFrom({
     bandW,

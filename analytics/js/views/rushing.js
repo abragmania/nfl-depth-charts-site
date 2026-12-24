@@ -4,9 +4,10 @@
 // direction was dropped by Adam. The columns read Production, Opportunity, Efficiency, then the ancillary groups (the
 // COLS note below). Every figure comes from agg_rush.js (pure); this file draws, sorts and wires clicks.
 // The weekly strips and the team pill are qb.js's, shared.
-import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=3f25615d40";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=3f25615d40";
-import { clubAbbr } from "../clublogo.js?v=3f25615d40";
+import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=05c1abc9de";
+import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=05c1abc9de";
+import { clubAbbr } from "../clublogo.js?v=05c1abc9de";
 import {
   clubGames,
   tierNote,
@@ -17,7 +18,7 @@ import {
   snapMethodNote,
   routeTotalEstText,
   routeMark,
-} from "../agg.js?v=3f25615d40";
+} from "../agg.js?v=05c1abc9de";
 import {
   aggregateRush,
   rushReference,
@@ -30,11 +31,11 @@ import {
   RUSH_TIER_KEYS,
   BIN_LABELS,
   GOAL_LINE,
-} from "../agg_rush.js?v=3f25615d40";
-import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
-import { decorateDeciding } from "../deciding.js?v=3f25615d40";
-import { involvementSignals, signalHtml } from "../agg_signal.js?v=3f25615d40";
-import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=3f25615d40";
+} from "../agg_rush.js?v=05c1abc9de";
+import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
+import { decorateDeciding } from "../deciding.js?v=05c1abc9de";
+import { involvementSignals, signalHtml } from "../agg_signal.js?v=05c1abc9de";
+import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=05c1abc9de";
 import {
   DK_TIPS,
   CATCH_TIP,
@@ -64,7 +65,7 @@ import {
   hlOf,
   withHl,
   scrollToHl,
-} from "../table.js?v=3f25615d40";
+} from "../table.js?v=05c1abc9de";
 
 // 👁 fix round, finding 4: qb.js's fix()/int() print JS's native ASCII hyphen for a negative value ("-2", "-0.12"),
 // while epaCar/epaTgt/epaOpp/ryoeAtt on this same table already use signed() and print the true minus ("−0.90").
@@ -79,8 +80,7 @@ const intM = (v) => int(v).replace(/^-/, "−");
 // the rushing detail tinted gold and the receiving detail purple, never tier-coloured and never barred. Every column
 // keeps its key, value, format, tooltip and sort; the old Volume, Scoring zone, Big plays and Involvement headers and
 // D191's "Efficiency (opp)" are gone (D191's Opp/g and Opp % now sit in Opportunity, the rest in the gold group).
-// Lead's call (7b): the raw Opp and Car counts are dropped from the gold group so the open table fits the 1760 column
-// at 2560; Opp/g carries Opp, and sort=opp links still sort (the rank header sorts by carries). Car came back as a
+// Lead's call (7b): the raw Opp and Car counts are dropped from the gold group so the open table stays narrow; Opp/g carries Opp, and sort=opp links still sort (the rank header sorts by carries). Car came back as a
 // column on 2026-09-27 (Adam).
 const COLS = [
   { k: "dkG", h: "DK/g", t: DK_TIPS.dkG, f: (v) => fixM(v, 1), grp: "p" },
@@ -307,7 +307,7 @@ export function carrySpark(series, st, lgCarG) {
   const ref = isNum(lgCarG)
     ? `<line class="an-sp-ref" x1="0" x2="${W}" y1="${y(lgCarG).toFixed(1)}" y2="${y(lgCarG).toFixed(1)}"/>`
     : "";
-  return `<svg class="an-spark an-rush-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Weekly carries">${ref}<path d="${d}"/>${pts}</svg>`;
+  return `<svg class="an-spark an-rush-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="Weekly carries">${ref}<path d="${d}"/>${pts}</svg>`;
 }
 
 // His carries by gain as one stacked bar, the position pool's split as a thin bar under it (D177 perspective).

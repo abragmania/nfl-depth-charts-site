@@ -24,8 +24,9 @@
 // single caller would be more invasive than just drawing the (much simpler, single-row) chart this band needs.
 // charts/bars.js is untouched by this file as of this draft.
 
-import { displayed } from "../agg_grid.js?v=3f25615d40";
-import { snapMethodNote } from "../agg.js?v=3f25615d40";
+import { displayed } from "../agg_grid.js?v=05c1abc9de";
+import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
+import { snapMethodNote } from "../agg.js?v=05c1abc9de";
 
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -275,7 +276,7 @@ function fanChartSvg(
     ].join("\n");
     g += `<rect class="an-wb-hit" data-key="${esc(w.key)}" x="${bx - gap / 2}" y="${top0 - 6}" width="${bw + gap}" height="${H - top0 - 2}" rx="4"><title>${esc(tip)}</title></rect>`;
   });
-  return `<svg class="an-wbars an-wbars-lg an-rc-fansvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)} by week">${g}</svg>`;
+  return `<svg class="an-wbars an-wbars-lg an-rc-fansvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="${esc(label)} by week">${g}</svg>`;
 }
 
 // ---- the game log table: one row per game, a totals row, season headers + per-season/grand totals when the ----

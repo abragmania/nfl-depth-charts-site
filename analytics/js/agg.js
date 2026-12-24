@@ -55,8 +55,8 @@
 //                  (pfrDrops, pfrTgt carry the two sums); null when PFR lists him in none (its file may be empty).
 //   dk, dkG, dkTdShare = agg_fantasy.js (DraftKings, D194), dkG over this row's g.
 // PFR is a weekly table, so dropPer100 goes blank under a down or quarter filter, as routes do.
-import { gamesInWindow, playPredicate, posAllowed, isSituational, splitKey } from "./filters.js?v=3f25615d40";
-import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=3f25615d40";
+import { gamesInWindow, playPredicate, posAllowed, isSituational, splitKey } from "./filters.js?v=05c1abc9de";
+import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=05c1abc9de";
 
 // ROUTE ESTIMATES (D241): for some receivers the routes source gives one average over several weeks (a span), and the
 // compile spreads that total over the span's weeks; such a week's routes row carries `span`, the weeks it was spread

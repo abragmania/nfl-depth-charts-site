@@ -18,16 +18,17 @@ import {
   snapMethodNote,
   routeTotalEstText,
   routeMark,
-} from "./agg.js?v=3f25615d40";
-import { weekLabel, POSITIONS, seasonsOf } from "./filters.js?v=3f25615d40";
-import { rzI5Shares } from "./agg_player.js?v=3f25615d40";
+} from "./agg.js?v=05c1abc9de";
+import { weekLabel, POSITIONS, seasonsOf } from "./filters.js?v=05c1abc9de";
+import { svgSize } from "../../js/rempx.js?v=05c1abc9de";
+import { rzI5Shares } from "./agg_player.js?v=05c1abc9de";
 // D196: the injury badge and red-name rule, kit.js's own copy (built the same round by the player-page builder,
 // which owns kit.js/analytics_recut.css) - re-exported here so the Receivers/QB/Running backs tables draw the
 // exact same badge, in the exact same CSS (.an-stchip/.an-st-*, already in analytics_recut.css), as the player
 // pages, rather than keeping a second parallel implementation.
-import { statusChip, statusNameClass } from "./views/kit.js?v=3f25615d40";
-import { involvementSignals, signalHtml } from "./agg_signal.js?v=3f25615d40";
-import { clubChip, clubAbbr } from "./clublogo.js?v=3f25615d40";
+import { statusChip, statusNameClass } from "./views/kit.js?v=05c1abc9de";
+import { involvementSignals, signalHtml } from "./agg_signal.js?v=05c1abc9de";
+import { clubChip, clubAbbr } from "./clublogo.js?v=05c1abc9de";
 export { statusChip, statusNameClass };
 
 const esc = (s) =>
@@ -137,7 +138,7 @@ export function shareSample(k, r, st) {
 }
 export const shareCountHtml = (count) =>
   count
-    ? `<small class="an-rzn" style="margin-left:3px;font-size:.72em;font-weight:400;opacity:.6">${count}</small>`
+    ? `<small class="an-rzn" style="margin-left:.1875rem;font-size:.72em;font-weight:400;opacity:.6">${count}</small>`
     : "";
 // D224 increment D: the target-depth mix bar (four parts, shallow to deep: behind the line, short, intermediate, deep)
 // and its hover, shared by the Receivers table and the club offense page's Target Share card. `depth` is agg.js's
@@ -615,7 +616,7 @@ export function sparkline(series, st, avg = null) {
   const ref = hasAvg
     ? `<line class="an-sp-ref" x1="0" x2="${W}" y1="${y(+avg).toFixed(1)}" y2="${y(+avg).toFixed(1)}"/>`
     : "";
-  return `<svg class="an-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Weekly target share">${ref}<path d="${d}"/>${hit}</svg>`;
+  return `<svg class="an-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="Weekly target share">${ref}<path d="${d}"/>${hit}</svg>`;
 }
 
 // Small multiples: one strip per measure, a bar per week, each strip on its own scale, value on top.
@@ -668,7 +669,7 @@ function weeklyBars(row, st, P, windowName) {
   row.series.forEach((s, i) => {
     g += `<text class="an-wb-wk" x="${lw + i * (bw + gap) + bw / 2}" y="${H - 1}">${esc(weekLabel(s.key, st.season))}</text>`;
   });
-  return `<svg class="an-wbars" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Weekly shares">${g}</svg>`;
+  return `<svg class="an-wbars" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="Weekly shares">${g}</svg>`;
 }
 
 // D179 zone lines: deep 20+, intermediate 10-19, short 1-9, behind the line 0 or less; left, middle, right.

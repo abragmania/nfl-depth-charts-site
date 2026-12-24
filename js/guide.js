@@ -8,9 +8,10 @@
 // through its bottom edge, or along the seam under the banner), so no line runs across another part.
 // planLeaders is the pure layout (measured boxes in, lines and label positions out); tests/guide.test.mjs drives it.
 // GUIDE_CALLOUTS is also the claims table: each sentence names the rulings it rests on.
-import { renderColumn, esc, fitNames } from "./cards.js?v=3f25615d40";
-import { layoutStyle } from "./field.js?v=3f25615d40";
-import { registerView } from "./viewfit.js?v=3f25615d40";
+import { renderColumn, esc, fitNames } from "./cards.js?v=05c1abc9de";
+import { layoutStyle } from "./field.js?v=05c1abc9de";
+import { registerView } from "./viewfit.js?v=05c1abc9de";
+import { remPx } from "./rempx.js?v=05c1abc9de";
 
 // ---- the sample: a right tackle column on a made-up club -----------------------------------------------------
 // The opening starter is on IR, so the first healthy man below him plays and takes line one with the green
@@ -182,8 +183,7 @@ export const LEADER = {
 const cy = (r) => (r.t + r.b) / 2,
   cx = (r) => (r.l + r.r) / 2;
 
-export function planLeaders({ card, seamY, parts }) {
-  const L = LEADER;
+export function planLeaders({ card, seamY, parts, spacing: L = LEADER }) {
   const out = parts.map((p) => {
     const left = p.side === "left";
     let dot,
@@ -273,6 +273,10 @@ export function crossings(lines) {
 // ---- drawing ----------------------------------------------------------------------------------------------------------
 const SVGNS = "http://www.w3.org/2000/svg";
 function drawLeaders(fig) {
+  // The sample card is field px; its zoom and the label spacing grow with the root like the text around them.
+  fig.querySelector(".guide-stage").style.zoom = remPx(2.1);
+  const spacing = Object.fromEntries(Object.entries(LEADER).map(([k, v]) => [k, remPx(v)]));
+  const margin = remPx(12);
   const fr = fig.getBoundingClientRect();
   if (!fr.width) return;
   const rel = (el) => {
@@ -284,7 +288,7 @@ function drawLeaders(fig) {
     line = col.querySelector(".prow-one .prow-line");
   const labelEls = [...fig.querySelectorAll(".guide-label")];
   labelEls.forEach((el) => {
-    el.style.width = `${LEADER.LABEL_W}px`;
+    el.style.width = `${spacing.LABEL_W}px`;
   });
   const parts = GUIDE_CALLOUTS.map((c, i) => ({
     side: c.side,
@@ -292,15 +296,15 @@ function drawLeaders(fig) {
     rect: rel(col.querySelector(c.sel)),
     h: labelEls[i].offsetHeight,
   }));
-  const plan = planLeaders({ card: rel(col), seamY: (rel(banner).b + rel(line).t) / 2, parts });
+  const plan = planLeaders({ card: rel(col), seamY: (rel(banner).b + rel(line).t) / 2, parts, spacing });
   // Room for labels that reach above or below the card: the figure grows its own padding, then draws again.
   const top = Math.min(...plan.map((p) => p.label.t)),
     bottom = Math.max(...plan.map((p) => p.label.t + p.label.h));
   const padT = parseFloat(fig.style.paddingTop) || 0,
     padB = parseFloat(fig.style.paddingBottom) || 0;
-  if (top < 12 || bottom > fr.height - 12) {
-    fig.style.paddingTop = `${padT + Math.max(0, 12 - top)}px`;
-    fig.style.paddingBottom = `${padB + Math.max(0, bottom - fr.height + 12)}px`;
+  if (top < margin - 0.5 || bottom > fr.height - margin + 0.5) {
+    fig.style.paddingTop = `${padT + Math.max(0, margin - top)}px`;
+    fig.style.paddingBottom = `${padB + Math.max(0, bottom - fr.height + margin)}px`;
     return requestAnimationFrame(() => drawLeaders(fig));
   }
   plan.forEach((p, i) => Object.assign(labelEls[i].style, { left: `${p.label.l}px`, top: `${p.label.t}px` }));

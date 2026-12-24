@@ -5,12 +5,13 @@
 // pocket passers sit quiet; the expanded row gives passing the dominant block and rushing its own block beside it.
 // Every figure comes from agg_qb.js (pure); this file draws, sorts and wires clicks. The chart helpers below
 // (signed weekly strips, the QB zone field, the team pill) are shared with the QB player page (qbplayer.js).
-import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, isSituational } from "../filters.js?v=3f25615d40";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=3f25615d40";
-import { clubGames } from "../agg.js?v=3f25615d40";
-import { aggregateQb, qbReference, qbTier, qbZones, sortQbRows, QB_MIN_DB } from "../agg_qb.js?v=3f25615d40";
-import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
-import { clubChip, clubAbbr } from "../clublogo.js?v=3f25615d40";
+import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, isSituational } from "../filters.js?v=05c1abc9de";
+import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=05c1abc9de";
+import { clubGames } from "../agg.js?v=05c1abc9de";
+import { aggregateQb, qbReference, qbTier, qbZones, sortQbRows, QB_MIN_DB } from "../agg_qb.js?v=05c1abc9de";
+import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
+import { clubChip, clubAbbr } from "../clublogo.js?v=05c1abc9de";
 import {
   statusChip,
   statusNameClass,
@@ -32,7 +33,7 @@ import {
   WK_COLS,
   L3_NOTE,
   wireView,
-} from "../table.js?v=3f25615d40";
+} from "../table.js?v=05c1abc9de";
 
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -141,7 +142,7 @@ export function qbStrips(
         : "") +
       `<rect class="${hit ? "an-wb-hit" : "an-qb-tip"}${s.key === activeKey ? " on" : ""}"${hit ? ` data-key="${esc(s.key)}"` : ""} x="${bx - gap / 2}" y="${top0 - 6}" width="${bw + gap}" height="${H - top0 - 2}" rx="4"><title>${esc(tip)}</title></rect>`;
   });
-  return `<svg class="an-wbars${big ? " an-wbars-lg" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Week by week">${g}</svg>`;
+  return `<svg class="an-wbars${big ? " an-wbars-lg" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="Week by week">${g}</svg>`;
 }
 
 // ---- the QB zone field ------------------------------------------------------------------------------------
@@ -407,7 +408,7 @@ function epaSpark(series, st) {
       );
     })
     .join("");
-  return `<svg class="an-spark an-qb-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Weekly EPA per dropback"><line class="an-sp-ref" x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}"/><path d="${d}"/>${pts}</svg>`;
+  return `<svg class="an-spark an-qb-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="Weekly EPA per dropback"><line class="an-sp-ref" x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}"/><path d="${d}"/>${pts}</svg>`;
 }
 
 // The rushing block's headline: carries per game, rush EPA per game, scramble rate, each against the QB league line
@@ -666,7 +667,7 @@ export async function renderQb(ctx, query) {
   // demand: deciding.js reaches the allowed table, which imports this file, so a static import here would be a cycle.
   if (qbWantsDeciding(st)) {
     try {
-      (await import("../deciding.js?v=3f25615d40")).decorateDeciding(agg.rows, "qb", {
+      (await import("../deciding.js?v=05c1abc9de")).decorateDeciding(agg.rows, "qb", {
         blocks: data.blocks,
         players: data.players,
         st,

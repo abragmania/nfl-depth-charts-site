@@ -5,30 +5,30 @@
 // Talks to GET /api/history/{abbr}/{playerKey} through api.js's getHistory() helper, so the published static
 // copy (D67) reads the pre-rendered file instead. This block's own styles live in this file, injected once
 // under the .hist- prefix; styles.css carries none of them.
-import { getHistory, getTeams } from "./api.js?v=3f25615d40";
+import { getHistory, getTeams } from "./api.js?v=05c1abc9de";
 // D209 (2026-09-28): a crest path from /api/teams is bare and site-root-relative; clublogo.js (through cards.js's
 // assetUrl) anchors it to the site root, so the same call is right on the depth-chart app and on the analytics player page.
-import { isPlated, crestSrc } from "./clublogo.js?v=3f25615d40";
+import { isPlated, crestSrc } from "./clublogo.js?v=05c1abc9de";
 
 const CSS = `
-.hist { margin-top: 14px; font-size: 13px; }
-.hist-posline { display:flex; align-items:baseline; gap:8px; margin: 0 0 8px; }
-.hist-posline .hist-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted,#8a94a0); }
+.hist { margin-top: .875rem; font-size: .8125rem; }
+.hist-posline { display:flex; align-items:baseline; gap:.5rem; margin: 0 0 .5rem; }
+.hist-posline .hist-k { font-size:.6875rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted,#8a94a0); }
 .hist-posline .hist-v { font-weight:600; }
 .hist-posline.changed .hist-v { color:#ffd54a; }
 .hist-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-.hist-table th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted,#8a94a0); font-weight:600; padding:4px 6px; border-bottom:1px solid #2a323b; }
-.hist-table td { padding:4px 6px; border-bottom:1px solid #1e242b; white-space:nowrap; vertical-align:middle; }
+.hist-table th { text-align:left; font-size:.6875rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted,#8a94a0); font-weight:600; padding:.25rem .375rem; border-bottom:1px solid #2a323b; }
+.hist-table td { padding:.25rem .375rem; border-bottom:1px solid #1e242b; white-space:nowrap; vertical-align:middle; }
 /* D151: the old STATS column is now SNAP % — one number per season, in the table's own tabular figures. */
 .hist-table td.hist-snap { color:#c6ccd3; font-weight:600; }
 .hist-table tr.empty td { color:#4d5761; }
-.hist-table tr.hist-collapsed td { text-align:center; font-style:italic; padding:8px 6px; }
-.hist-team { display:inline-flex; align-items:center; gap:4px; }
-.hist-team img { width:20px; height:20px; object-fit:contain; }
-.hist-team img.club-plate { width:20px; height:20px; padding:2px; box-sizing:border-box; background:#e9edf1; border-radius:50%; }
-.hist-team .hist-oldcode { font-size:10px; color:var(--muted,#8a94a0); }
-.hist-teamleg { display:inline-flex; align-items:center; gap:6px; }
-.hist-teamsep { color:var(--muted,#8a94a0); font-size:11px; }
+.hist-table tr.hist-collapsed td { text-align:center; font-style:italic; padding:.5rem .375rem; }
+.hist-team { display:inline-flex; align-items:center; gap:.25rem; }
+.hist-team img { width:1.25rem; height:1.25rem; object-fit:contain; }
+.hist-team img.club-plate { width:1.25rem; height:1.25rem; padding:.125rem; box-sizing:border-box; background:#e9edf1; border-radius:50%; }
+.hist-team .hist-oldcode { font-size:.625rem; color:var(--muted,#8a94a0); }
+.hist-teamleg { display:inline-flex; align-items:center; gap:.375rem; }
+.hist-teamsep { color:var(--muted,#8a94a0); font-size:.6875rem; }
 /* PFF-inspired (Adam, 2026-09-11): "tables (matchup, panel history) with tier-coloured number cells
    rather than plain text" — colour, not a filled background, so the table stays easy to scan; values
    come from styles.css :root's shared --tier-* scale (this file's own <style> tag can still reference
@@ -40,30 +40,30 @@ const CSS = `
 .hist-ovr.tier-avg { color:var(--tier-avg,#c9d15a); }
 .hist-ovr.tier-weak { color:var(--tier-weak,#e8792e); }
 .hist-ovr.tier-flat { color:var(--tier-flat,#e0524d); }
-.hist-ovr .hist-star { color:#6b7480; font-weight:400; font-size:11px; margin-left:1px; }
+.hist-ovr .hist-star { color:#6b7480; font-weight:400; font-size:.6875rem; margin-left:1px; }
 /* D87: "launch → now" on the current season's row — the arrow stays muted so the two ratings, each in its own
    tier colour, are what the eye lands on. */
-.hist-ovrpair { display:inline-flex; align-items:baseline; gap:3px; }
-.hist-arrow { color:var(--muted,#8a94a0); font-size:11px; font-weight:400; }
-.hist-arrow.hist-same { margin-left:4px; font-size:12px; } /* D176: the current season's "unchanged since launch" mark */
-.hist-ovr.hist-now { font-size:12px; }
-.hist-tag { display:inline-block; font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; padding:1px 5px; border-radius:8px; margin-left:5px; background:#2a323b; color:#c6ccd3; }
+.hist-ovrpair { display:inline-flex; align-items:baseline; gap:.1875rem; }
+.hist-arrow { color:var(--muted,#8a94a0); font-size:.6875rem; font-weight:400; }
+.hist-arrow.hist-same { margin-left:.25rem; font-size:.75rem; } /* D176: the current season's "unchanged since launch" mark */
+.hist-ovr.hist-now { font-size:.75rem; }
+.hist-tag { display:inline-block; font-size:.59375rem; text-transform:uppercase; letter-spacing:.06em; padding:1px .3125rem; border-radius:.5rem; margin-left:.3125rem; background:#2a323b; color:#c6ccd3; }
 .hist-tag.launch { background:#3a3320; color:#ffd54a; }
 .hist-pos.changed { color:#ffd54a; font-weight:600; }
-.hist-note { margin-top:6px; font-size:11px; color:var(--muted,#8a94a0); }
+.hist-note { margin-top:.375rem; font-size:.6875rem; color:var(--muted,#8a94a0); }
 /* PFF-inspired (Adam, 2026-09-11): "a compact season-by-season strip (year -> OVR, tier-coloured, launch
    tagged) above the full history table" — a quick-scan row of chips before the detailed table below it. */
-.hist-strip { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 12px; }
-.hist-strip-chip { display:flex; flex-direction:column; align-items:center; min-width:34px; padding:3px 6px 4px; border-radius:7px; background:#1a1f25; }
-.hist-strip-yr { font-size:9px; color:var(--muted,#8a94a0); letter-spacing:.02em; }
-.hist-strip-ovr { font-size:13px; font-weight:800; line-height:1.3; }
-.hist-strip-l { font-size:8px; vertical-align:top; margin-left:1px; opacity:.85; }
+.hist-strip { display:flex; flex-wrap:wrap; gap:.3125rem; margin:0 0 .75rem; }
+.hist-strip-chip { display:flex; flex-direction:column; align-items:center; min-width:2.125rem; padding:.1875rem .375rem .25rem; border-radius:.4375rem; background:#1a1f25; }
+.hist-strip-yr { font-size:.5625rem; color:var(--muted,#8a94a0); letter-spacing:.02em; }
+.hist-strip-ovr { font-size:.8125rem; font-weight:800; line-height:1.3; }
+.hist-strip-l { font-size:.5rem; vertical-align:top; margin-left:1px; opacity:.85; }
 .hist-strip-chip.tier-elite .hist-strip-ovr { color:var(--tier-elite,#34d399); }
 .hist-strip-chip.tier-strong .hist-strip-ovr { color:var(--tier-strong,#22a06b); }
 .hist-strip-chip.tier-avg .hist-strip-ovr { color:var(--tier-avg,#c9d15a); }
 .hist-strip-chip.tier-weak .hist-strip-ovr { color:var(--tier-weak,#e8792e); }
 .hist-strip-chip.tier-flat .hist-strip-ovr { color:var(--tier-flat,#e0524d); }
-.hist-state { padding:10px 0; color:var(--muted,#8a94a0); font-size:13px; }
+.hist-state { padding:.625rem 0; color:var(--muted,#8a94a0); font-size:.8125rem; }
 .hist-state.error { color:#ff8a80; }
 `;
 

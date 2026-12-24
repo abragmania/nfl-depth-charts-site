@@ -8,9 +8,9 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=3f25615d40";
-import { mountPullNow } from "./site_pull.js?v=3f25615d40";
-import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=3f25615d40";
+import { isStatic, resolveUrl } from "./api.js?v=05c1abc9de";
+import { mountPullNow } from "./site_pull.js?v=05c1abc9de";
+import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=05c1abc9de";
 
 const POLL_MS = 5000;
 
@@ -46,8 +46,8 @@ function showAutoRefreshToast(text) {
   if (!autoRefreshToastEl) {
     autoRefreshToastEl = document.createElement("div");
     autoRefreshToastEl.style.cssText =
-      "position:fixed;bottom:16px;right:16px;z-index:9999;font-size:12px;" +
-      "color:rgba(255,255,255,.85);background:rgba(0,0,0,.75);padding:6px 14px;border-radius:20px;" +
+      "position:fixed;bottom:1rem;right:1rem;z-index:9999;font-size:.75rem;" +
+      "color:rgba(255,255,255,.85);background:rgba(0,0,0,.75);padding:.375rem .875rem;border-radius:1.25rem;" +
       "box-shadow:0 2px 8px rgba(0,0,0,.4);transition:opacity .3s;pointer-events:none;";
     document.body.appendChild(autoRefreshToastEl);
   }
@@ -179,7 +179,7 @@ function showPublishNote(pub) {
     if (!note) {
       note = document.createElement("span");
       note.className = "refresh-publish-note";
-      note.style.cssText = "margin-left:8px;font-size:11px;opacity:.8;white-space:nowrap;";
+      note.style.cssText = "margin-left:.5rem;font-size:.6875rem;opacity:.8;white-space:nowrap;";
       btn.insertAdjacentElement("afterend", note);
     }
     note.textContent = text;

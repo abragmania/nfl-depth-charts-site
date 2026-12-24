@@ -352,13 +352,13 @@ export function createSitePull({
 
 // ---------- the page: a Pull now button beside the published-time chip (#asof), its line and its key controls ----------
 // Inline styles: the stylesheets are not this file's; the button takes the chip's muted colour and size (styles.css .asof).
-const BOX_CSS = "display:flex;align-items:center;gap:8px;margin-left:-14px;min-width:0;";
+const BOX_CSS = "display:flex;align-items:center;gap:.5rem;margin-left:-.875rem;min-width:0;";
 const BTN_CSS =
-  "font:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid #2a323b;border-radius:999px;padding:3px 11px;cursor:pointer;white-space:nowrap;";
+  "font:inherit;font-size:.78125rem;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid #2a323b;border-radius:999px;padding:.1875rem .6875rem;cursor:pointer;white-space:nowrap;";
 const LINE_CSS =
-  "color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px;";
+  "color:var(--muted);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26.25rem;";
 const LINK_CSS =
-  "font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;white-space:nowrap;";
+  "font:inherit;font-size:.75rem;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;white-space:nowrap;";
 
 /** Puts Pull now after `anchor` once (a second call does nothing). doc: the document. */
 export function mountPullNow(anchor, { doc = globalThis.document } = {}) {
@@ -375,7 +375,7 @@ export function mountPullNow(anchor, { doc = globalThis.document } = {}) {
   line.style.cssText = LINE_CSS;
   line.hidden = true;
   const links = doc.createElement("span");
-  links.style.cssText = "display:flex;gap:8px;";
+  links.style.cssText = "display:flex;gap:.5rem;";
   box.append(btn, line, links);
   anchor.insertAdjacentElement("afterend", box);
   const pull = createSitePull({ ask: askPanel(doc) });
@@ -424,8 +424,8 @@ export function askPanel(doc = globalThis.document) {
       const box = doc.createElement("div");
       box.id = "pull-now-ask";
       box.style.cssText =
-        "position:fixed;top:56px;right:28px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:380px;padding:12px 14px;" +
-        "background:var(--panel);border:1px solid #2a323b;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.45);color:var(--ink);font-size:13px;";
+        "position:fixed;top:3.5rem;right:1.75rem;z-index:50;display:flex;flex-direction:column;gap:.5rem;max-width:23.75rem;padding:.75rem .875rem;" +
+        "background:var(--panel);border:1px solid #2a323b;border-radius:.5rem;box-shadow:0 6px 20px rgba(0,0,0,.45);color:var(--ink);font-size:.8125rem;";
       const p = doc.createElement("div");
       p.textContent = text;
       const input = doc.createElement("input");
@@ -434,9 +434,9 @@ export function askPanel(doc = globalThis.document) {
       input.placeholder = "github_pat_…";
       input.setAttribute("aria-label", "GitHub key");
       input.style.cssText =
-        "padding:6px 9px;border-radius:6px;border:1px solid #2a323b;background:#0f1317;color:var(--ink);font:inherit;";
+        "padding:.375rem .5625rem;border-radius:.375rem;border:1px solid #2a323b;background:#0f1317;color:var(--ink);font:inherit;";
       const row = doc.createElement("div");
-      row.style.cssText = "display:flex;gap:8px;justify-content:flex-end;";
+      row.style.cssText = "display:flex;gap:.5rem;justify-content:flex-end;";
       const save = doc.createElement("button"),
         cancel = doc.createElement("button");
       save.type = cancel.type = "button";

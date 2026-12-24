@@ -7,8 +7,9 @@
 //
 // The root <section> carries "an-def an-pl an-off": an-pl for the page spacing every analytics page shares, an-off
 // so a rule can address this page alone.
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=3f25615d40";
-import { loadFor, loadTeams } from "../data.js?v=3f25615d40";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=05c1abc9de";
+import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
+import { loadFor, loadTeams } from "../data.js?v=05c1abc9de";
 import {
   aggregateTeams,
   teamReference,
@@ -18,14 +19,14 @@ import {
   OFF_TIER,
   SOFT_KEYS,
   RANK_LOW_FIRST,
-} from "../agg_team.js?v=3f25615d40";
-import { TIER_NAMES } from "../agg.js?v=3f25615d40";
-import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
-import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=3f25615d40";
-import { windowName } from "./qbplayer.js?v=3f25615d40";
-import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=3f25615d40";
-import { nameOf, headerOf } from "../names.js?v=3f25615d40";
-import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=3f25615d40";
+} from "../agg_team.js?v=05c1abc9de";
+import { TIER_NAMES } from "../agg.js?v=05c1abc9de";
+import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
+import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=05c1abc9de";
+import { windowName } from "./qbplayer.js?v=05c1abc9de";
+import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=05c1abc9de";
+import { nameOf, headerOf } from "../names.js?v=05c1abc9de";
+import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=05c1abc9de";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) : NA);
 // The headline "how good are they" measure, EPA/play, leads the table with a bar (signed, centred on zero); the
@@ -227,7 +228,7 @@ function offSpark(series) {
   const mid = H / 2,
     span = 0.5;
   return (
-    `<svg class="an-def-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="EPA per play by week"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>` +
+    `<svg class="an-def-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="EPA per play by week"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>` +
     series
       .map((s, i) => {
         const x = 1 + i * (bw + 2);

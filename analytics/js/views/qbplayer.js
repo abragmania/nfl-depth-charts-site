@@ -18,10 +18,11 @@
 // Interactivity (D177): a weekly column (strips or the fantasy chart) sets the window to that week and back; a zone
 // cell lists the plays behind it; the header has a Back button (router.js backLink: the page he came from, else
 // Quarterbacks) and links to his depth-chart card (new tab) and his team page.
-import { fromQuery, seasonsOf, weekLabel, splitKey, gamesInWindow, rankHref, isSituational } from "../filters.js?v=3f25615d40";
-import { backLink } from "../router.js?v=3f25615d40";
-import { loadFor, loadTeams, displayName, loadStatusFeed, loadMadden } from "../data.js?v=3f25615d40";
-import { clubGames, snapMethodNote, SNAP_SHARE_DEF } from "../agg.js?v=3f25615d40";
+import { fromQuery, seasonsOf, weekLabel, splitKey, gamesInWindow, rankHref, isSituational } from "../filters.js?v=05c1abc9de";
+import { remPx } from "../../../js/rempx.js?v=05c1abc9de";
+import { backLink } from "../router.js?v=05c1abc9de";
+import { loadFor, loadTeams, displayName, loadStatusFeed, loadMadden } from "../data.js?v=05c1abc9de";
+import { clubGames, snapMethodNote, SNAP_SHARE_DEF } from "../agg.js?v=05c1abc9de";
 import {
   qbTrend,
   aggregateQb,
@@ -35,11 +36,11 @@ import {
   qbPoolStat,
   qbGameCuts,
   QB_MIN_DB,
-} from "../agg_qb.js?v=3f25615d40";
-import { fantasyByPlayer } from "../agg_fantasy.js?v=3f25615d40";
-import { median, ratingTier, maddenSeasonLabel, iterationLabel } from "../agg_player.js?v=3f25615d40";
-import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
-import { ratingBars } from "../charts/hbars.js?v=3f25615d40";
+} from "../agg_qb.js?v=05c1abc9de";
+import { fantasyByPlayer } from "../agg_fantasy.js?v=05c1abc9de";
+import { median, ratingTier, maddenSeasonLabel, iterationLabel } from "../agg_player.js?v=05c1abc9de";
+import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
+import { ratingBars } from "../charts/hbars.js?v=05c1abc9de";
 import {
   headlineRow,
   fantasyBand,
@@ -49,7 +50,7 @@ import {
   playerHead,
   currentStatus,
   latestWeekIn,
-} from "./kit.js?v=3f25615d40";
+} from "./kit.js?v=05c1abc9de";
 import {
   esc,
   isNum,
@@ -62,7 +63,7 @@ import {
   qbQuery,
   minDbOf,
   pfrNote,
-} from "./qb.js?v=3f25615d40";
+} from "./qb.js?v=05c1abc9de";
 // D209 part (2): the depth-chart card block every player page opens with — shared with player.js (the same
 // pass-catcher file) rather than duplicated, since both live in this app and the card logic itself only
 // exists once, in public/js/panel.js.
@@ -74,7 +75,7 @@ import {
   currentTeamOf,
   weekStripHtml,
   depthChartHref,
-} from "./player.js?v=3f25615d40";
+} from "./player.js?v=05c1abc9de";
 
 // PURE: the passing attributes as rating bars against the QB median ({ status, title, ovr, bars, peers }).
 export function maddenQb(madden, gsis, season) {
@@ -896,10 +897,8 @@ export async function renderQbPlayer(ctx, params, query) {
   const rcs = getComputedStyle(root);
   const bandW = Math.max(
     600,
-    Math.min(
-      (root.clientWidth || 1400) - (parseFloat(rcs.paddingLeft) || 0) - (parseFloat(rcs.paddingRight) || 0),
-      1760,
-    ) - 32,
+    ((root.clientWidth || 1400) - (parseFloat(rcs.paddingLeft) || 0) - (parseFloat(rcs.paddingRight) || 0)) / remPx(1) -
+      32,
   );
   const layoutKey = `${gsis}|${qs}|${root.clientWidth}|${ui.pastOpen}`;
   let lay = ui.layout?.key === layoutKey ? ui.layout.lay : {};
@@ -1071,7 +1070,7 @@ export async function renderQbPlayer(ctx, params, query) {
   };
   const cardAlreadyMounted = reusesCard({ gsis: ui.cardGsis, el: ui.cardEl }, gsis); // before either draw() below
   draw();
-  const q = (sel, prop = "clientWidth") => root.querySelector(sel)?.[prop] || 0;
+  const q = (sel, prop = "clientWidth") => (root.querySelector(sel)?.[prop] || 0) / remPx(1); // chart pixels
   const measured = qbLayoutFrom({
     bandW,
     logW: q(".an-rc-fanband .an-rc-gl", "offsetWidth"),

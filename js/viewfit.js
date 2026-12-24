@@ -17,7 +17,8 @@
 
 // D138: the list mode's second threshold is "too narrow to draw the field at the floor", which is the
 // design canvas times that floor — read from field.js rather than written down twice.
-import { LAYOUT_WIDTH } from "./field.js?v=3f25615d40";
+import { LAYOUT_WIDTH } from "./field.js?v=05c1abc9de";
+import { remPx } from "./rempx.js?v=05c1abc9de";
 
 // ---- view registry ----------------------------------------------------------------------------
 
@@ -151,7 +152,7 @@ export function capToWidthFit(widthFit, heightFit) {
 // skips SAFETY_MARGIN (see its own comment) and their numbers are exactly what they were before D114.
 export function heightBudget(innerHeight, fieldTop, reserveBelow = 0) {
   const extra = reserveBelow > 0 ? reserveBelow + SAFETY_MARGIN : 0;
-  return Math.max(innerHeight - fieldTop - (BOTTOM_RESERVE + extra), 240);
+  return Math.max(innerHeight - fieldTop - (remPx(BOTTOM_RESERVE) + extra), 240);
 }
 
 // ---- D134: the too-short-window cascade --------------------------------------------------------
@@ -383,7 +384,7 @@ function availableBox(el, main, panel, reserveBelow) {
     main.clientWidth -
       parseFloat(cs.paddingLeft || 0) -
       parseFloat(cs.paddingRight || 0) -
-      (panel && !panel.hidden ? panel.offsetWidth + 12 : 0),
+      (panel && !panel.hidden ? panel.offsetWidth + remPx(12) : 0),
     320,
   );
   const extra = typeof reserveBelow === "function" ? reserveBelow() || 0 : reserveBelow || 0;
@@ -607,7 +608,8 @@ export function mountScaledField({
   function syncChrome() {
     // clientWidth, not innerWidth: the header is laid out in the width CSS has, which is 17 px less than the
     // window whenever a scrollbar is up — the same trap the cascade notes for itself below.
-    widthFolded = headerFoldsAt(document.documentElement.clientWidth, foldWidth, widthFolded);
+    // foldWidth is a header measured at a 16px root; the header grows with the root, so the width it needs does too.
+    widthFolded = headerFoldsAt(document.documentElement.clientWidth, remPx(foldWidth), widthFolded);
     const want = step !== "none" || widthFolded;
     if (want === chromeCompact) return;
     chromeCompact = want;
@@ -1000,7 +1002,7 @@ export function fitToViewport(root, { fill = false, maxGrow = MAX_FILL_GROW } = 
   // the field as well. Nothing has rendered one since D59, so it only ever added 0 here — but the same dead
   // lookup in the canvas fitter above was costing every club 26px, so both are gone.)
   const availableHeight = () =>
-    Math.max(window.innerHeight - outer.getBoundingClientRect().top - FLOW_BOTTOM_RESERVE, 200);
+    Math.max(window.innerHeight - outer.getBoundingClientRect().top - remPx(FLOW_BOTTOM_RESERVE), 200);
 
   // The write below is unconditional — no cache-and-skip-if-unmoved shortcut. BOTH apply functions below
   // CLEAR the transform and the outer height before they measure (that is how they get an unscaled natural

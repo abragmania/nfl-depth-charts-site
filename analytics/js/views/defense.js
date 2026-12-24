@@ -4,15 +4,16 @@
 // allowed = better where that applies (agg_team.js DEF_TIER). Every figure comes from agg_team.js (pure).
 // D196's by-position table (what each defense allows to QBs, RBs, WRs and TEs) lives under the Team grid
 // (views/allowed_table.js, Adam's placement); this page is the one Overall table, and an old view=pos link shows it.
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=3f25615d40";
-import { loadFor, loadTeams } from "../data.js?v=3f25615d40";
-import { aggregateTeams, teamReference, teamTier, teamZones, sortTeamRows, DEF_TIER, SOFT_KEYS } from "../agg_team.js?v=3f25615d40";
-import { TIER_NAMES } from "../agg.js?v=3f25615d40";
-import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
-import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=3f25615d40";
-import { windowName } from "./qbplayer.js?v=3f25615d40";
-import { nameOf, headerOf } from "../names.js?v=3f25615d40";
-import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=3f25615d40";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=05c1abc9de";
+import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
+import { loadFor, loadTeams } from "../data.js?v=05c1abc9de";
+import { aggregateTeams, teamReference, teamTier, teamZones, sortTeamRows, DEF_TIER, SOFT_KEYS } from "../agg_team.js?v=05c1abc9de";
+import { TIER_NAMES } from "../agg.js?v=05c1abc9de";
+import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
+import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=05c1abc9de";
+import { windowName } from "./qbplayer.js?v=05c1abc9de";
+import { nameOf, headerOf } from "../names.js?v=05c1abc9de";
+import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=05c1abc9de";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) : NA);
 // D192 (Adam, 2026-09-24): the headline "how good are they" measure, EPA/play allowed, leads the table with a bar
@@ -120,7 +121,7 @@ function defSpark(series) {
   const mid = H / 2,
     span = 0.5;
   return (
-    `<svg class="an-def-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="EPA per play allowed by week"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>` +
+    `<svg class="an-def-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${svgSize(W)}" role="img" aria-label="EPA per play allowed by week"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>` +
     series
       .map((s, i) => {
         const x = 1 + i * (bw + 2);
