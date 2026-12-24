@@ -8,16 +8,26 @@
 //    beside it (a dashed "lg avg 18%" line on bars, "· lg 18.4" beside a stat), so good or bad reads at a glance.
 // 2. TOTALS: anything broken down by week also prints its window total. A share totals by weighting (his
 //    targets / the club attempts over the window), never as a mean of the weekly percentages.
-import { sortRows, tierFromCuts, tierNote, TIER_NAMES, USAGE_TIER_KEYS, MIN_POOL, snapMethodNote } from "./agg.js?v=0a3361ed39";
-import { weekLabel, POSITIONS, seasonsOf } from "./filters.js?v=0a3361ed39";
-import { rzI5Shares } from "./agg_player.js?v=0a3361ed39";
+import {
+  sortRows,
+  tierFromCuts,
+  tierNote,
+  TIER_NAMES,
+  USAGE_TIER_KEYS,
+  MIN_POOL,
+  snapMethodNote,
+  routeTotalEstText,
+  routeMark,
+} from "./agg.js?v=3f25615d40";
+import { weekLabel, POSITIONS, seasonsOf } from "./filters.js?v=3f25615d40";
+import { rzI5Shares } from "./agg_player.js?v=3f25615d40";
 // D196: the injury badge and red-name rule, kit.js's own copy (built the same round by the player-page builder,
 // which owns kit.js/analytics_recut.css) - re-exported here so the Receivers/QB/Running backs tables draw the
 // exact same badge, in the exact same CSS (.an-stchip/.an-st-*, already in analytics_recut.css), as the player
 // pages, rather than keeping a second parallel implementation.
-import { statusChip, statusNameClass } from "./views/kit.js?v=0a3361ed39";
-import { involvementSignals, signalHtml } from "./agg_signal.js?v=0a3361ed39";
-import { clubChip, clubAbbr } from "./clublogo.js?v=0a3361ed39";
+import { statusChip, statusNameClass } from "./views/kit.js?v=3f25615d40";
+import { involvementSignals, signalHtml } from "./agg_signal.js?v=3f25615d40";
+import { clubChip, clubAbbr } from "./clublogo.js?v=3f25615d40";
 export { statusChip, statusNameClass };
 
 const esc = (s) =>
@@ -806,9 +816,12 @@ export function tableHtml(allRows, st, query, view = {}, status = {}) {
           : c.k === "snapL3"
             ? snapMethodNote(r.snapL3Method)
             : "";
+    // D241: a Routes total that takes in only part of an averaged span reads "~N" and says why.
+    const est =
+      c.k === "routes" && v !== null && v !== undefined && r.routesEst?.length ? routeTotalEstText(r.routesEst) : "";
     const ss = shareSample(c.k, r, st),
-      title = [note, ss.title, c.base ? l3Title(r) : "", snapNote].filter(Boolean).join(". ");
-    return `<td class="num ${c.cls}${tier ? " t-" + tier : ""}${bar ? " has-bar" : ""}"${title ? ` title="${esc(title)}"` : ""}>${bar}<span>${c.f(v)}${shareCountHtml(ss.count)}</span></td>`;
+      title = [note, ss.title, c.base ? l3Title(r) : "", snapNote, est].filter(Boolean).join(". ");
+    return `<td class="num ${c.cls}${tier ? " t-" + tier : ""}${bar ? " has-bar" : ""}"${title ? ` title="${esc(title)}"` : ""}>${bar}<span>${routeMark(c.f(v), !!est)}${shareCountHtml(ss.count)}</span></td>`;
   };
   const body = rows
     .map((r, i) => {

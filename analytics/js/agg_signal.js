@@ -51,7 +51,11 @@ export const signalPool = (kind, pos) => SIGNAL_KINDS[kind]?.pool[String(pos || 
 function components(kind, pool) {
   if (kind === "rb") return [(r) => r.snapPct, (r) => r.rushShare, (r) => r.oppG];
   const anyShare = pool.some((r) => fin(r.routePct));
-  const route = anyShare ? (r) => r.routePct : (r) => (fin(r.routes) && r.g > 0 ? r.routes / r.g : null);
+  // Routes per game divides by the games his routes cover (routeG: the weeks the routes table lists him), never by
+  // every game he played: a week published before its routes, or one under 8 routes, is in neither side.
+  const route = anyShare
+    ? (r) => r.routePct
+    : (r) => (fin(r.routes) && fin(r.routeG) && r.routeG > 0 ? r.routes / r.routeG : null);
   return [route, (r) => r.tgtShare, (r) => r.snapPct];
 }
 

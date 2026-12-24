@@ -3,8 +3,8 @@
 // /api/analytics routes; static mode (the published site, <meta name="nfl-static" content="1">) reads the
 // flat files the publish step writes, through the same staticPathFor() the depth charts use (public/js/api.js).
 // This app is served one folder down (/analytics/), so every static path gets a "../" in front.
-import { isStatic, staticPathFor, getPlayer, getHistory, getGameLog } from "../../js/api.js?v=0a3361ed39";
-import { weekKey, splitKey, weekInScope } from "./filters.js?v=0a3361ed39";
+import { isStatic, staticPathFor, getPlayer, getHistory, getGameLog } from "../../js/api.js?v=3f25615d40";
+import { weekKey, splitKey, weekInScope } from "./filters.js?v=3f25615d40";
 
 // Mirrors the analytics contract's static layout, used only if api.js's staticPathFor() does not (yet) map
 // an analytics URL: /api/analytics/{s}/manifest -> api/analytics/{s}/manifest.json, .../players -> players.json,
@@ -314,6 +314,60 @@ export function loadTeams(now = Date.now()) {
   return teamsPromise;
 }
 
+// PURE. What a compiled week still lacks, from its season's manifest (the current season's routesMissing and
+// pfrMissing, server/analytics/compile.js pendingSources): { routes: true when the week has no routes yet, pfrClubs:
+// the clubs whose PFR passer rows are not in yet }, or null when nothing is pending (a finished season never is).
+export function weekPending(manifest, week) {
+  const routes = Array.isArray(manifest?.routesMissing) && manifest.routesMissing.includes(week);
+  const hit = Array.isArray(manifest?.pfrMissing) ? manifest.pfrMissing.find((x) => x?.week === week) : null;
+  const pfrClubs = Array.isArray(hit?.clubs) ? [...hit.clubs] : [];
+  return routes || pfrClubs.length ? { routes, pfrClubs } : null;
+}
+// PURE. The words for a pending week, on the shared badge and in a blank weekly cell: "routes and pressure not in yet",
+// or just the half that is missing; "" when nothing is.
+export function pendingWords(p) {
+  if (!p) return "";
+  const pfr = (p.pfrClubs || []).length > 0;
+  return p.routes && pfr
+    ? "routes and pressure not in yet"
+    : p.routes
+      ? "routes not in yet"
+      : pfr
+        ? "pressure not in yet"
+        : "";
+}
+// PURE. The badge's short note over a season's manifest ("" when nothing is pending) and its hover, which names each
+// pending week and, for pressure, the clubs still missing PFR's passer rows.
+export function pendingNote(manifest, label = (w) => `W${w}`) {
+  const weeks = [
+    ...new Set([
+      ...(Array.isArray(manifest?.routesMissing) ? manifest.routesMissing : []),
+      ...(Array.isArray(manifest?.pfrMissing) ? manifest.pfrMissing.map((x) => x?.week) : []),
+    ]),
+  ]
+    .filter(Number.isInteger)
+    .sort((a, b) => a - b);
+  if (!weeks.length) return { text: "", title: "" };
+  const per = weeks.map((w) => {
+    const p = weekPending(manifest, w);
+    return { w, p, words: pendingWords(p) };
+  });
+  const same = per.every((x) => x.words === per[0].words);
+  const text = same
+    ? `${per.map((x) => label(x.w)).join(", ")} ${per[0].words}`
+    : `${per.map((x) => label(x.w)).join(", ")} data not all in yet`;
+  const title = per
+    .map(
+      (x) =>
+        `${label(x.w)}: ${x.words}${x.p.pfrClubs.length ? ` (PFR has no passer rows yet for ${x.p.pfrClubs.length === 32 ? "any club" : x.p.pfrClubs.join(", ")})` : ""}`,
+    )
+    .join("; ");
+  return {
+    text,
+    title: `${title}. Those weeks' route and pressure cells stay blank (unknown, not zero) until the data comes in.`,
+  };
+}
+
 // D182: whether a season's madden.json is worth asking for: not when its manifest says hasMadden false (only the
 // current season has EA data); a manifest from before the flag (format 1) is asked, as before. PURE.
 export const maddenOnFile = (manifest) => manifest?.hasMadden !== false;
@@ -400,7 +454,13 @@ export async function loadFor(seasonList, st) {
   const byKey = new Map();
   for (const g of ok)
     for (const w of g.manifest.weeks || [])
-      byKey.set(weekKey(g.s, w.week), { season: g.s, w, cols: g.manifest.cols, driveCols: g.manifest.driveCols });
+      byKey.set(weekKey(g.s, w.week), {
+        season: g.s,
+        w,
+        cols: g.manifest.cols,
+        driveCols: g.manifest.driveCols,
+        pending: weekPending(g.manifest, w.week),
+      });
   const keys = [...byKey.keys()].sort();
   const need = weeksNeeded(keys, st);
   const files = await Promise.all(
@@ -435,6 +495,8 @@ export function weekBlock(k, x, f) {
     snapTeams: f.snapTeams || null,
     driveCols: f.driveCols || x.driveCols || null,
     drives: f.drives || [],
+    // What the week still lacks (weekPending above): its blank route and pressure cells say so.
+    pending: x.pending || null,
   };
 }
 

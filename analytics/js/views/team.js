@@ -4,9 +4,9 @@
 // league line (D181 totals); the pass zone field compares each cell with every attempt in the league; the target and
 // carry distributions list the club's pass catchers and ball carriers, each a way into his player page (D177
 // interactivity). Every figure comes from agg_team.js (pure); this file draws and wires clicks.
-import { backLink } from "../router.js?v=0a3361ed39";
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=0a3361ed39";
-import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=0a3361ed39";
+import { backLink } from "../router.js?v=3f25615d40";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=3f25615d40";
+import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=3f25615d40";
 import {
   aggregateTeams,
   teamReference,
@@ -19,10 +19,10 @@ import {
   DEF_TIER,
   SOFT_KEYS,
   RANK_LOW_FIRST,
-} from "../agg_team.js?v=0a3361ed39";
-import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=0a3361ed39";
-import { absences, isMissing } from "../agg_absence.js?v=0a3361ed39";
-import { renderFilterBar } from "../filterbar.js?v=0a3361ed39";
+} from "../agg_team.js?v=3f25615d40";
+import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=3f25615d40";
+import { absences, isMissing } from "../agg_absence.js?v=3f25615d40";
+import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
 import {
   esc,
   NA,
@@ -38,13 +38,22 @@ import {
   QB_ZONE_MODES,
   pfrNote,
   seasonLabel,
-} from "./qb.js?v=0a3361ed39";
-import { windowName } from "./qbplayer.js?v=0a3361ed39";
-import { lostCardHtml } from "./lost.js?v=0a3361ed39";
-import { lineBlock } from "./kit.js?v=0a3361ed39";
-import { depthBarHtml } from "../table.js?v=0a3361ed39";
-import { snapMethodNote } from "../agg.js?v=0a3361ed39";
-import { nameOf } from "../names.js?v=0a3361ed39";
+} from "./qb.js?v=3f25615d40";
+import { windowName } from "./qbplayer.js?v=3f25615d40";
+import { lostCardHtml } from "./lost.js?v=3f25615d40";
+import { lineBlock } from "./kit.js?v=3f25615d40";
+import { depthBarHtml } from "../table.js?v=3f25615d40";
+import { snapMethodNote, routeMark, routeTotalEstText } from "../agg.js?v=3f25615d40";
+
+// D241, PURE: a target row's window Routes figure for the club pages' Target distribution ("~N" when the window takes
+// in only part of an averaged span; "–" with none), and the hover's routes clause with the estimate's reason.
+export const routesCellText = (r) =>
+  isNum(r?.routes) ? routeMark(String(Math.round(r.routes)), r.routesEst?.length > 0) : "–";
+export const routesHoverText = (r) =>
+  isNum(r?.routes)
+    ? `; ${routesCellText(r)} routes (heatradar)${r.routesEst?.length ? ` (${routeTotalEstText(r.routesEst)})` : ""}`
+    : "";
+import { nameOf } from "../names.js?v=3f25615d40";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) + "%" : NA);
 // A missing figure on a kit.js lineBlock tile. lineBlock escapes every value, so the NA placeholder (HTML markup, for
@@ -966,12 +975,12 @@ export async function renderTeam(ctx, params, query) {
     main: P(r.tgtShare),
     cells: [
       r.tgt,
-      isNum(r.routes) ? Math.round(r.routes) : "–",
+      routesCellText(r),
       isNum(r.snapPct) ? `${Math.round(r.snapPct * 100)}%` : "–",
       rzFig(r),
       depthBarHtml(r.depth, r.adot),
     ],
-    title: `${displayName(r.gsis, data.players)}: ${r.tgt} targets in ${r.g} game${r.g === 1 ? "" : "s"}, ${isNum(r.tgtShare) ? (r.tgtShare * 100).toFixed(1) + "%" : "–"} of the club's attempts in his games (${isNum(r.clubShare) ? Math.round(r.clubShare * 100) + "%" : "–"} of every club target in the window)${isNum(r.lgShare) ? `; ${r.pos} league average ${(r.lgShare * 100).toFixed(1)}%` : ""}${isNum(r.routes) ? `; ${Math.round(r.routes)} routes (heatradar)` : ""}${isNum(r.snapPct) ? `; ${Math.round(r.snapPct * 100)}% of snaps${r.snapMethod === "source-mean" ? ` (${snapMethodNote(r.snapMethod)})` : ""}` : ""}`,
+    title: `${displayName(r.gsis, data.players)}: ${r.tgt} targets in ${r.g} game${r.g === 1 ? "" : "s"}, ${isNum(r.tgtShare) ? (r.tgtShare * 100).toFixed(1) + "%" : "–"} of the club's attempts in his games (${isNum(r.clubShare) ? Math.round(r.clubShare * 100) + "%" : "–"} of every club target in the window)${isNum(r.lgShare) ? `; ${r.pos} league average ${(r.lgShare * 100).toFixed(1)}%` : ""}${routesHoverText(r)}${isNum(r.snapPct) ? `; ${Math.round(r.snapPct * 100)}% of snaps${r.snapMethod === "source-mean" ? ` (${snapMethodNote(r.snapMethod)})` : ""}` : ""}`,
   }));
   const carItems = cars.map((r) => ({
     gsis: r.gsis,

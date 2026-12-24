@@ -69,9 +69,18 @@
 // the depth chart's fill-in (status.fillIn: a gsis, an object with one, or a name) first when he is in the list, then
 // by the largest of his rises. `fillIn` on the
 // missing man carries the fill-in's before/since shares whether or not he rose.
-import { clubGames, colIndex, rushEvent, frac, snapGame, poolSnapShare, countsAsClubAttempt } from "./agg.js?v=0a3361ed39";
-import { gamesInWindow, splitKey, weekInScope } from "./filters.js?v=0a3361ed39";
-import { fantasyByPlayer } from "./agg_fantasy.js?v=0a3361ed39";
+import {
+  clubGames,
+  colIndex,
+  rushEvent,
+  frac,
+  snapGame,
+  poolSnapShare,
+  countsAsClubAttempt,
+  partialSpans,
+} from "./agg.js?v=3f25615d40";
+import { gamesInWindow, splitKey, weekInScope } from "./filters.js?v=3f25615d40";
+import { fantasyByPlayer } from "./agg_fantasy.js?v=3f25615d40";
 
 export const SKILL_POS = new Set(["QB", "RB", "FB", "WR", "TE"]);
 export const DEF_POS = new Set([
@@ -630,7 +639,14 @@ export function teammateSplits(blocks, players, st, gsis) {
     const rt = b.routes?.[gsis];
     const n = num(rt?.routes);
     if (n === null || players?.[gsis]?.teams?.[b.key] !== team) continue;
-    routeBy.set(`${b.key}|${team}`, { n, pct: frac(rt.routePct) });
+    const { season, week } = splitKey(b.key);
+    routeBy.set(`${b.key}|${team}`, {
+      n,
+      pct: frac(rt.routePct),
+      span: Array.isArray(rt.span) ? rt.span : null,
+      season,
+      week,
+    });
   }
   const side = (games) => {
     const x = shares(idx, gsis, games);
@@ -641,12 +657,14 @@ export function teammateSplits(blocks, players, st, gsis) {
       routeGames = 0,
       pctOk = true,
       dk = 0;
+    const routed = [];
     for (const g of games) {
       const G = idx.per.get(g.gk);
       att += G.att + G.piTgt;
       runs += G.runs; // tgtShare's denominator (D178)
       const r = routeBy.get(g.gk);
       if (r) {
+        routed.push(r);
         routeGames++;
         routes += r.n;
         if (r.pct) dropbacks += r.n / r.pct;
@@ -667,6 +685,9 @@ export function teammateSplits(blocks, players, st, gsis) {
       dropbacks: routeGames && pctOk ? dropbacks : null,
       routeGames,
       routePct: routeGames && pctOk ? ratio(routes, dropbacks) : null,
+      // D241: the averaged spans these games hold only part of (present only when there is one): the routes total is
+      // then an estimate (agg.js partialSpans).
+      ...(partialSpans(routed).length ? { routesEst: partialSpans(routed) } : {}),
       dk: Math.round(dk * 100) / 100,
       dkG: ratio(dk, games.length),
     };

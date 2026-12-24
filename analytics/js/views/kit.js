@@ -24,8 +24,8 @@
 // single caller would be more invasive than just drawing the (much simpler, single-row) chart this band needs.
 // charts/bars.js is untouched by this file as of this draft.
 
-import { displayed } from "../agg_grid.js?v=0a3361ed39";
-import { snapMethodNote } from "../agg.js?v=0a3361ed39";
+import { displayed } from "../agg_grid.js?v=3f25615d40";
+import { snapMethodNote } from "../agg.js?v=3f25615d40";
 
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -282,7 +282,9 @@ function fanChartSvg(
 // window spans more than one season. `rows` is one ordered list mixing three row shapes (a page builds this once
 // and hands the whole thing to both the chart and the table, since the chart reads its own fields off the same
 // week rows and ignores the rest):
-//   { type: "week", key, wk, opp, season, pts, shares, note, cells, heat }  - cells.length === columns.length
+//   { type: "week", key, wk, opp, season, pts, shares, note, cells, heat, titles? }
+//                                                                          - cells.length === columns.length;
+//                                                                            titles[i], when set, is cell i's hover
 //   { type: "season", label }                                              - a small season header ("2025")
 //   { type: "total", cells, titles? }                                      - a totals row (untinted, never heat);
 //                                                                            titles[i], when set, is cell i's hover
@@ -350,7 +352,7 @@ function glTable(rows, columns, { current = null, pastOpen = false } = {}) {
         .map((v, i) => {
           const col = columns[i] || {};
           const tier = col.cuts ? tierFromCuts(Number(r.heat?.[col.key]), col.cuts) : null;
-          return `<td${glCellClass(col, tier)}>${esc(v)}</td>`;
+          return `<td${glCellClass(col, tier)}${titleAttr(r.titles?.[i])}>${esc(v)}</td>`;
         })
         .join("")}</tr>`;
     })

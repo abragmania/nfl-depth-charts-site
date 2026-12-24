@@ -4,10 +4,20 @@
 // direction was dropped by Adam. The columns read Production, Opportunity, Efficiency, then the ancillary groups (the
 // COLS note below). Every figure comes from agg_rush.js (pure); this file draws, sorts and wires clicks.
 // The weekly strips and the team pill are qb.js's, shared.
-import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=0a3361ed39";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=0a3361ed39";
-import { clubAbbr } from "../clublogo.js?v=0a3361ed39";
-import { clubGames, tierNote, TIER_NAMES, MIN_POOL, POOL_PER_GAME, POOL_FLOOR, snapMethodNote } from "../agg.js?v=0a3361ed39";
+import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=3f25615d40";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=3f25615d40";
+import { clubAbbr } from "../clublogo.js?v=3f25615d40";
+import {
+  clubGames,
+  tierNote,
+  TIER_NAMES,
+  MIN_POOL,
+  POOL_PER_GAME,
+  POOL_FLOOR,
+  snapMethodNote,
+  routeTotalEstText,
+  routeMark,
+} from "../agg.js?v=3f25615d40";
 import {
   aggregateRush,
   rushReference,
@@ -20,11 +30,11 @@ import {
   RUSH_TIER_KEYS,
   BIN_LABELS,
   GOAL_LINE,
-} from "../agg_rush.js?v=0a3361ed39";
-import { renderFilterBar } from "../filterbar.js?v=0a3361ed39";
-import { decorateDeciding } from "../deciding.js?v=0a3361ed39";
-import { involvementSignals, signalHtml } from "../agg_signal.js?v=0a3361ed39";
-import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=0a3361ed39";
+} from "../agg_rush.js?v=3f25615d40";
+import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
+import { decorateDeciding } from "../deciding.js?v=3f25615d40";
+import { involvementSignals, signalHtml } from "../agg_signal.js?v=3f25615d40";
+import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=3f25615d40";
 import {
   DK_TIPS,
   CATCH_TIP,
@@ -54,7 +64,7 @@ import {
   hlOf,
   withHl,
   scrollToHl,
-} from "../table.js?v=0a3361ed39";
+} from "../table.js?v=3f25615d40";
 
 // 👁 fix round, finding 4: qb.js's fix()/int() print JS's native ASCII hyphen for a negative value ("-2", "-0.12"),
 // while epaCar/epaTgt/epaOpp/ryoeAtt on this same table already use signed() and print the true minus ("−0.90").
@@ -366,7 +376,7 @@ function detailHtml(r, st, q, P, wn) {
     <div class="an-dcol"><div class="an-dh">Involvement</div><div class="an-dtiles">
       ${tile("Snap %", pct(r.snapPct, 0), "snapPct", pct(L.snapPct, 0), isNum(r.snapPct) ? snapMethodNote(r.snapMethod) : "")}${tile("Rush %", pct(r.rushShare), "rushShare", pct(L.rushShare))}
       ${tile("Tgt %", pct(r.tgtShare), "tgtShare", pct(L.tgtShare))}${tile("Targets", intM(r.tgt), "", fixM(L.tgt, 1))}
-      ${tile("Routes", intM(r.routes), "", fixM(L.routes, 0), "heatradar, charted")}${tile("Car/g", fixM(r.carG, 1), "carG", fixM(L.carG, 1))}
+      ${tile("Routes", routeMark(intM(r.routes), isNum(r.routes) && r.routesEst?.length > 0), "", fixM(L.routes, 0), isNum(r.routes) && r.routesEst?.length ? `heatradar, charted. ${routeTotalEstText(r.routesEst)}` : "heatradar, charted")}${tile("Car/g", fixM(r.carG, 1), "carG", fixM(L.carG, 1))}
       <div class="an-dlinks"><a href="#/player/${encodeURIComponent(r.gsis)}${q ? "?" + q : ""}">Player page →</a><a href="${depth}">Depth chart →</a></div>
     </div></div></div>`;
 }
@@ -427,7 +437,10 @@ export function rushTableHtml(allRows, st, query, view = {}, status = {}) {
           ? snapMethodNote(r.snapL3Method)
           : "";
     if (snapNote) title = [title, snapNote].filter(Boolean).join(". ");
-    return `<td class="num ${c.cls}${tier ? " t-" + tier : ""}${bar ? " has-bar" : ""}"${title ? ` title="${esc(title)}"` : ""}>${bar}<span>${c.f(v)}${shareCountHtml(ss.count)}</span></td>`;
+    // D241: a Routes total that takes in only part of an averaged span reads "~N" and says why.
+    const est = c.k === "routes" && isNum(v) && r.routesEst?.length ? routeTotalEstText(r.routesEst) : "";
+    if (est) title = [title, est].filter(Boolean).join(". ");
+    return `<td class="num ${c.cls}${tier ? " t-" + tier : ""}${bar ? " has-bar" : ""}"${title ? ` title="${esc(title)}"` : ""}>${bar}<span>${routeMark(c.f(v), !!est)}${shareCountHtml(ss.count)}</span></td>`;
   };
   const body = rows
     .map((r, i) => {

@@ -24,10 +24,10 @@ import {
   poolSnapShare,
   frac,
   countsAsClubAttempt,
-} from "./agg.js?v=0a3361ed39";
-import { gamesInWindow, splitKey, isSituational } from "./filters.js?v=0a3361ed39";
-import { aggregateRush, rushReference, rushPooled } from "./agg_rush.js?v=0a3361ed39";
-import { fantasyByPlayer } from "./agg_fantasy.js?v=0a3361ed39";
+} from "./agg.js?v=3f25615d40";
+import { gamesInWindow, splitKey, isSituational } from "./filters.js?v=3f25615d40";
+import { aggregateRush, rushReference, rushPooled } from "./agg_rush.js?v=3f25615d40";
+import { fantasyByPlayer } from "./agg_fantasy.js?v=3f25615d40";
 
 const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(+v) ? null : +v);
 const truthy = (v) => v === true || v === 1 || v === "1" || v === "true";
@@ -178,6 +178,8 @@ export function playerView(blocks, players, stIn, gsis) {
   const clubAir = new Map(); // gk -> air yards on those attempts (agg.js's teamAir rule)
   const myWeek = new Map(); // key -> { car, ryds, gk }
   const myRoutes = new Map(); // key -> his charted routes that week
+  const mySpans = new Map(); // key -> the weeks of the D241 span that week's count was spread over
+  const pendingByKey = new Map(); // key -> what the week still lacks (data.js weekPending)
   const my = { ryds: 0, rz: 0, rtd: 0 }; // his window rushing counts the per-player accumulator does not keep
   // D39: route labels are read from whichever season's plays carry them (the participation data), never one fixed year.
   let hasRoutes = false;
@@ -309,9 +311,13 @@ export function playerView(blocks, players, stIn, gsis) {
       const gk = `${b.key}|${team}`;
       if (team && winSet.has(gk) && (num(s?.off) ?? 0) > 0) G(id).games.add(gk);
     }
-    // His charted routes that week (increment 7a's game log: the Routes and YPRR columns); absent = not charted.
+    // His charted routes that week (increment 7a's game log: the Routes and YPRR columns); absent = not charted. The
+    // span (D241) rides along for the estimate mark, and the week's pending note for a blank cell.
     const rt = num(b.routes?.[gsis]?.routes);
     if (rt !== null) myRoutes.set(b.key, rt);
+    const sp = b.routes?.[gsis]?.span;
+    if (rt !== null && Array.isArray(sp)) mySpans.set(b.key, sp);
+    if (b.pending) pendingByKey.set(b.key, b.pending);
   }
 
   // ---- NGS (tracking only, D178): weekly values, weighted by his targets (separation, cushion) or catches
@@ -472,6 +478,10 @@ export function playerView(blocks, players, stIn, gsis) {
         // not charted), and his club's pass attempts (pass-interference targets included while the PI-targets switch is
         // on, D178) and designed runs in that game (null when his club had no game that week).
         routes: myRoutes.has(s.key) ? myRoutes.get(s.key) : null,
+        // The D241 span his count that week was spread over (null when measured), and what the week still lacks
+        // (routes or PFR not in yet; null when complete), for the game log's marks.
+        routesSpan: mySpans.get(s.key) ?? null,
+        pending: pendingByKey.get(s.key) ?? null,
         att: g ? clubAtt.get(`${s.key}|${team}`) || 0 : null,
         runs: g ? runs : null,
         // and his club's air yards that game on those same attempts, so a season's AY % totals as air over air (D181).

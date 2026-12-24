@@ -7,20 +7,20 @@
 // into one Rankings page (an Offense | Defense switch on top, views/rankings.js) and renamed the picker's tab
 // Clubs, so TEAMS now reads Grid, Rankings, Clubs. The old links (#/usage, #/rushing, #/teams, #/team, #/offense,
 // #/defense) keep working as aliases so nothing already bookmarked breaks.
-import * as router from "./router.js?v=0a3361ed39";
-import "../../js/sitebar.js?v=0a3361ed39"; // side effect only: paints the shared site strip into #sitebar (D209 part 1)
-import { renderNav, sectionForPos } from "./nav.js?v=0a3361ed39";
-import { renderUsage } from "./views/usage.js?v=0a3361ed39";
-import { renderPlayer } from "./views/player.js?v=0a3361ed39";
-import { renderQb } from "./views/qb.js?v=0a3361ed39";
-import { renderQbPlayer } from "./views/qbplayer.js?v=0a3361ed39";
-import { renderRushing } from "./views/rushing.js?v=0a3361ed39";
-import { renderTeams, renderTeam } from "./views/team.js?v=0a3361ed39";
-import { renderTeamDefense } from "./views/team_def.js?v=0a3361ed39";
-import { renderGrid } from "./views/grid.js?v=0a3361ed39";
-import { renderRankings, legacyHash } from "./views/rankings.js?v=0a3361ed39";
-import { renderWeek } from "./views/week.js?v=0a3361ed39";
-import { loadSeason, loadSeasons } from "./data.js?v=0a3361ed39";
+import * as router from "./router.js?v=3f25615d40";
+import "../../js/sitebar.js?v=3f25615d40"; // side effect only: paints the shared site strip into #sitebar (D209 part 1)
+import { renderNav, sectionForPos } from "./nav.js?v=3f25615d40";
+import { renderUsage } from "./views/usage.js?v=3f25615d40";
+import { renderPlayer } from "./views/player.js?v=3f25615d40";
+import { renderQb } from "./views/qb.js?v=3f25615d40";
+import { renderQbPlayer } from "./views/qbplayer.js?v=3f25615d40";
+import { renderRushing } from "./views/rushing.js?v=3f25615d40";
+import { renderTeams, renderTeam } from "./views/team.js?v=3f25615d40";
+import { renderTeamDefense } from "./views/team_def.js?v=3f25615d40";
+import { renderGrid } from "./views/grid.js?v=3f25615d40";
+import { renderRankings, legacyHash } from "./views/rankings.js?v=3f25615d40";
+import { renderWeek } from "./views/week.js?v=3f25615d40";
+import { loadSeason, loadSeasons, pendingNote } from "./data.js?v=3f25615d40";
 import {
   fromQuery,
   seasonsOf,
@@ -30,7 +30,7 @@ import {
   setKnownSeasons,
   seasonsInTime,
   SEASONS_WAIT_MS,
-} from "./filters.js?v=0a3361ed39";
+} from "./filters.js?v=3f25615d40";
 
 const root = document.getElementById("app");
 const nav = document.getElementById("an-nav");
@@ -73,7 +73,11 @@ async function paintAsof(query, isCurrent) {
       t && !isNaN(t)
         ? ` · built ${t.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`
         : "";
-    asof.textContent = `Through ${label}${built}`;
+    // The one shared spot for a week published before its routes or PFR pressure: a few words on the badge, the
+    // details (weeks, clubs) in its hover; the blank weekly cells carry the same words.
+    const pend = pendingNote(manifest, (w) => weekLabel(weekKey(st.season, w), st.season));
+    asof.textContent = `Through ${label}${built}${pend.text ? ` · ${pend.text}` : ""}`;
+    asof.title = pend.title;
     asof.hidden = false;
   } catch {
     if (isCurrent()) asof.hidden = true;

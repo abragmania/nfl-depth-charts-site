@@ -65,9 +65,9 @@ import {
   snapGame,
   poolSnapShare,
   countsAsClubAttempt,
-} from "./agg.js?v=0a3361ed39";
-import { gamesInWindow, playPredicate, posAllowed, POSITIONS, isSituational } from "./filters.js?v=0a3361ed39";
-import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=0a3361ed39";
+} from "./agg.js?v=3f25615d40";
+import { gamesInWindow, playPredicate, posAllowed, POSITIONS, isSituational } from "./filters.js?v=3f25615d40";
+import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=3f25615d40";
 
 const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(+v) ? null : +v);
 const truthy = (v) => v === true || v === 1 || v === "1" || v === "true";
@@ -401,6 +401,8 @@ export function aggregateRush(blocks, players, st) {
       snapPct: sp ? sp.share : null,
       snapMethod: sp?.method ?? null,
       routes: u?.routes ?? null,
+      // agg.js partialSpans: the Routes total is an estimate when this is non-empty.
+      routesEst: u?.routesEst ?? null,
       tgt,
       tgtShare: u?.tgtShare ?? null,
       clubAtt: att,

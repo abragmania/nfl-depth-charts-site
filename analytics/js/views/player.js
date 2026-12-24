@@ -21,8 +21,8 @@ import {
   gamesInWindow,
   rankHref,
   defaultState,
-} from "../filters.js?v=0a3361ed39";
-import { backLink } from "../router.js?v=0a3361ed39";
+} from "../filters.js?v=3f25615d40";
+import { backLink } from "../router.js?v=3f25615d40";
 import {
   loadFor,
   loadTeams,
@@ -35,10 +35,11 @@ import {
   loadPlayerGameLog,
   clubCards,
   loadMadden,
-} from "../data.js?v=0a3361ed39";
-import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=0a3361ed39";
-import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=0a3361ed39";
-import { teammateSplits } from "../agg_absence.js?v=0a3361ed39";
+  pendingWords,
+} from "../data.js?v=3f25615d40";
+import { playerView, maddenBlocking, maddenSeasonLabel, pageState, lastTeam, trendFigures } from "../agg_player.js?v=3f25615d40";
+import { weekState, seasonBlocks, weekAllowedCells, clubTargetCounts, weekStrip, VS_USUAL_TEXT } from "../agg_week.js?v=3f25615d40";
+import { teammateSplits } from "../agg_absence.js?v=3f25615d40";
 import {
   aggregateUsage,
   usageReference,
@@ -49,14 +50,19 @@ import {
   snapMethodNote,
   SNAP_SHARE_DEF,
   countsAsClubAttempt,
-} from "../agg.js?v=0a3361ed39";
-import { renderFilterBar } from "../filterbar.js?v=0a3361ed39";
-import { tierOf } from "../table.js?v=0a3361ed39";
-import { tierNote } from "../agg.js?v=0a3361ed39";
-import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=0a3361ed39";
-import { weeklyStrips } from "../charts/bars.js?v=0a3361ed39";
-import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=0a3361ed39";
-import { ratingBars, routeList } from "../charts/hbars.js?v=0a3361ed39";
+  partialSpans,
+  routeWeekEstimated,
+  routeWeekEstText,
+  routeTotalEstText,
+  routeMark,
+} from "../agg.js?v=3f25615d40";
+import { renderFilterBar } from "../filterbar.js?v=3f25615d40";
+import { tierOf } from "../table.js?v=3f25615d40";
+import { tierNote } from "../agg.js?v=3f25615d40";
+import { rushTier, RUSH_MIN_CAR } from "../agg_rush.js?v=3f25615d40";
+import { weeklyStrips } from "../charts/bars.js?v=3f25615d40";
+import { zoneField, zoneLegend, ZONE_MODES, zoneName } from "../charts/zonefield.js?v=3f25615d40";
+import { ratingBars, routeList } from "../charts/hbars.js?v=3f25615d40";
 import {
   headlineRow,
   fantasyBand,
@@ -68,10 +74,10 @@ import {
   latestWeekIn,
   trendStrip,
   thisWeekStrip,
-} from "./kit.js?v=0a3361ed39";
+} from "./kit.js?v=3f25615d40";
 // D209 part (2): the depth-chart card block that opens every player page, drawn by the SAME code the
 // depth-chart panel uses (public/js/panel.js) — never a copy. See cardBlockHtml/loadCard below.
-import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=0a3361ed39";
+import { cardBodyHtml, mountCardData } from "../../../js/panel.js?v=3f25615d40";
 
 const esc = (s) =>
   String(s ?? "").replace(
@@ -448,9 +454,18 @@ export function gameLogRows(v, st, kind = v?.recut?.kind) {
       routes: s.routes,
       yprr: isNum(s.routes) && s.routes > 0 ? (line.recYds ?? 0) / s.routes : null,
       dk: pts,
+      routesSpan: s.routesSpan ?? null,
     };
     const heat = {};
     for (const c of Object.keys(heatKeys)) if (isNum(f[c])) heat[c] = f[c];
+    // D241: a count spread from the routes source's average over several weeks reads "~30" and says so; a week
+    // published before its routes leaves the cells blank and says that instead.
+    const est = isNum(s.routes) && routeWeekEstimated(s.routesSpan);
+    const routeTitle = est
+      ? routeWeekEstText(s.routesSpan)
+      : played && !isNum(s.routes) && s.pending?.routes
+        ? `${wk}: ${pendingWords(s.pending)}`
+        : "";
     return {
       type: "week",
       key: s.key,
@@ -460,7 +475,8 @@ export function gameLogRows(v, st, kind = v?.recut?.kind) {
       pts,
       note,
       shares: kind === "back" ? [oppShare, s.v] : [s.v, s.ay],
-      cells: cols.map(([k]) => fmtLog(k, f[k])),
+      cells: cols.map(([k]) => (k === "routes" ? routeMark(fmtLog(k, f[k]), est) : fmtLog(k, f[k]))),
+      ...(routeTitle ? { titles: cols.map(([k]) => (k === "routes" || k === "yprr" ? routeTitle : "")) } : {}),
       heat,
       _f: f,
       _played: played,
@@ -508,10 +524,17 @@ export function gameLogRows(v, st, kind = v?.recut?.kind) {
     };
     // D150: the Snap % cell says when it is the source's mean rather than pooled.
     const snapNote = isNum(f.snap) ? snapMethodNote(snapPool?.method) : "";
+    // D241: the Routes total is an estimate only when these weeks hold part of an averaged span, never the whole of one.
+    const parts = partialSpans(
+      charted.map((r) => ({ season: r.season, week: splitKey(r.key).week, span: r._f.routesSpan })),
+    );
+    const estNote = isNum(f.routes) && parts.length ? routeTotalEstText(parts) : "";
     return {
       type: "total",
-      cells: cols.map(([k]) => fmtLog(k, f[k])),
-      ...(snapNote ? { titles: cols.map(([k]) => (k === "snap" ? snapNote : "")) } : {}),
+      cells: cols.map(([k]) => (k === "routes" ? routeMark(fmtLog(k, f[k]), !!estNote) : fmtLog(k, f[k]))),
+      ...(snapNote || estNote
+        ? { titles: cols.map(([k]) => (k === "snap" ? snapNote : k === "routes" ? estNote : "")) }
+        : {}),
     };
   };
   const dkSeason = (season) =>
@@ -719,7 +742,7 @@ export function withWithoutHtml(
       (x) => pct(x.routePct),
       (x) =>
         x.routeGames
-          ? `His ${x.routes} routes / the club dropbacks each charted week implies, ${plural(x.routeGames, "charted game")} (heatradar.app)`
+          ? `His ${routeMark(String(x.routes), x.routesEst?.length > 0)} routes / the club dropbacks each charted week implies, ${plural(x.routeGames, "charted game")} (heatradar.app)${x.routesEst?.length ? `. ${routeTotalEstText(x.routesEst)}` : ""}`
           : noRoutes,
     ],
     ...(back
@@ -1450,9 +1473,13 @@ export function pageBody(
     },
     routes: {
       label: "Routes",
-      value: tInt(r.routes),
+      // D241: the window's total is an estimate only when it takes in part of an averaged span.
+      value: routeMark(tInt(r.routes), isNum(r.routes) && r.routesEst?.length > 0),
       lg: tFix(L.routes, 0),
-      title: "Routes run (heatradar.app, charted)",
+      title:
+        isNum(r.routes) && r.routesEst?.length
+          ? `Routes run (heatradar.app, charted). ${routeTotalEstText(r.routesEst)}`
+          : "Routes run (heatradar.app, charted)",
     },
     ez: {
       label: "EZ targets",

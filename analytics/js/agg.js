@@ -55,8 +55,36 @@
 //                  (pfrDrops, pfrTgt carry the two sums); null when PFR lists him in none (its file may be empty).
 //   dk, dkG, dkTdShare = agg_fantasy.js (DraftKings, D194), dkG over this row's g.
 // PFR is a weekly table, so dropPer100 goes blank under a down or quarter filter, as routes do.
-import { gamesInWindow, playPredicate, posAllowed, isSituational } from "./filters.js?v=0a3361ed39";
-import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=0a3361ed39";
+import { gamesInWindow, playPredicate, posAllowed, isSituational, splitKey } from "./filters.js?v=3f25615d40";
+import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=3f25615d40";
+
+// ROUTE ESTIMATES (D241): for some receivers the routes source gives one average over several weeks (a span), and the
+// compile spreads that total over the span's weeks; such a week's routes row carries `span`, the weeks it was spread
+// over. A one-week span is the week's own count. A weekly count from a longer span is an estimate (it reads "~30");
+// a total over a window is an estimate only when the window takes in some of a span's weeks and leaves others out,
+// because over the whole span the total is exact.
+// PURE. entries: his routes rows in the window [{season, week, span}] -> [{season, weeks}] of each span (two weeks or
+// more) the window holds only part of; [] when every span is whole or there is none.
+export function partialSpans(entries) {
+  const by = new Map();
+  for (const e of entries || []) {
+    if (!Array.isArray(e?.span) || e.span.length < 2) continue;
+    const k = `${e.season}:${e.span.join(",")}`;
+    const x = by.get(k) ?? by.set(k, { season: e.season, weeks: [...e.span], seen: new Set() }).get(k);
+    x.seen.add(e.week);
+  }
+  return [...by.values()]
+    .filter((x) => x.weeks.some((w) => !x.seen.has(w)))
+    .map(({ season, weeks }) => ({ season, weeks }));
+}
+// Whether one week's count is an estimate, and the hovers for a weekly count and for a window total.
+export const routeWeekEstimated = (span) => Array.isArray(span) && span.length > 1;
+export const routeWeekEstText = (span) =>
+  `Estimated: the routes source gave only one average over weeks ${span.join(", ")}, so this week's count is that total spread over those weeks by his snaps and his club's dropbacks; over all those weeks together the total is exact`;
+export const routeTotalEstText = (parts) =>
+  `Estimated: this total takes in only part of ${parts.map((p) => `weeks ${p.weeks.join(", ")} of ${p.season}`).join(" and ")}, which the routes source gave as one average; over all those weeks the total is exact`;
+// The figure with its mark: "~30" when estimated.
+export const routeMark = (text, est) => (est ? `~${text}` : text);
 
 export const colIndex = (cols) => Object.fromEntries((cols || []).map((c, i) => [c, i]));
 
@@ -331,7 +359,9 @@ export function aggregateUsage(blocks, players, st) {
       if (!team || n === null) continue;
       const gk = `${b.key}|${team}`;
       if (!gameOk(gk)) continue;
-      P(id).routes.set(gk, { n, pct: frac(rt.routePct) });
+      // span: the weeks a D241 estimate was spread over (null for a measured count), for the estimate mark.
+      const { season, week } = splitKey(b.key);
+      P(id).routes.set(gk, { n, pct: frac(rt.routePct), span: Array.isArray(rt.span) ? rt.span : null, season, week });
     }
     // PFR receiving (re-cut decision 3): his drops that week, joined to his club's game like the routes table.
     for (const [id, x] of Object.entries(b.pfr?.rec || {})) {
@@ -452,6 +482,12 @@ export function aggregateUsage(blocks, players, st) {
       td: p.td,
       epaTgt: p.epaN ? p.epa / p.epaN : null,
       routes,
+      // The games his route figures cover (the weeks the routes table lists him), the divisor of any per-game route
+      // figure: a week published before its routes, or one under 8 routes, is in none of them.
+      routeG: routes === null ? null : p.routes.size,
+      // D241 spans the window takes only part of ([] when the total is exact; null with no routes): the total is an
+      // estimate then (partialSpans).
+      routesEst: routes === null ? null : partialSpans([...p.routes.values()]),
       routePct,
       tprr,
       yprr,
