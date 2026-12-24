@@ -1,13 +1,13 @@
-import * as router from "./router.js?v=cdcb0a911b";
-import { renderLanding } from "./landing.js?v=cdcb0a911b";
-import { renderTeam } from "./team.js?v=cdcb0a911b";
-import { renderZoomSide, renderZoomGroup } from "./zoom.js?v=cdcb0a911b";
-import { renderMatchup } from "./matchup.js?v=cdcb0a911b";
-import { renderGuide } from "./guide.js?v=cdcb0a911b";
-import { openPanel } from "./panel.js?v=cdcb0a911b";
-import { esc } from "./cards.js?v=cdcb0a911b";
-import { disposeCurrentView } from "./viewfit.js?v=cdcb0a911b";
-import "./refresh.js?v=cdcb0a911b"; // side effect only: defines window.NFLRefresh
+import * as router from "./router.js?v=369f2c8156";
+import { renderLanding } from "./landing.js?v=369f2c8156";
+import { renderTeam } from "./team.js?v=369f2c8156";
+import { renderZoomSide, renderZoomGroup } from "./zoom.js?v=369f2c8156";
+import { renderMatchup } from "./matchup.js?v=369f2c8156";
+import { renderGuide } from "./guide.js?v=369f2c8156";
+import { openPanel } from "./panel.js?v=369f2c8156";
+import { esc } from "./cards.js?v=369f2c8156";
+import { disposeCurrentView } from "./viewfit.js?v=369f2c8156";
+import "./refresh.js?v=369f2c8156"; // side effect only: defines window.NFLRefresh
 
 const root = document.getElementById("app");
 const search = document.getElementById("search");
@@ -132,7 +132,7 @@ router.on(
 router.start(() => {
   root.innerHTML = `<div class="notfound">Page not found. <a class="back" href="#/">Back to all teams</a></div>`;
 });
-window.NFLRefresh?.autoRefreshIfStale(); // D53: refresh on open if data is older than 6h (public/js/refresh.js)
+window.NFLRefresh?.autoRefreshIfStale(); // refresh on open if data is more than 2 hours old (rule R248; public/js/refresh.js)
 
 // League-wide "data as of" in the app bar, independent of whichever team page is open. Runs once at
 // startup and again whenever a refresh cycle finishes anywhere in the app.

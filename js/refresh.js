@@ -8,13 +8,13 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=cdcb0a911b";
-import { mountPullNow } from "./site_pull.js?v=cdcb0a911b";
-import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=cdcb0a911b";
+import { isStatic, resolveUrl } from "./api.js?v=369f2c8156";
+import { mountPullNow } from "./site_pull.js?v=369f2c8156";
+import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=369f2c8156";
 
 const POLL_MS = 5000;
 
-// D53: "the app refreshes itself when opened if the data is older than 6 hours" - but never more than once
+// The app refreshes itself when opened if the data is more than 2 hours old (rule R248) - but never more than once
 // per page load (this flag) and never more than once per hour even across reloads (the localStorage
 // timestamp below), so hammering F5 or leaving a tab open can't spin up cycle after cycle.
 let autoRefreshAttemptedThisLoad = false;
@@ -281,8 +281,8 @@ export async function renderStatus(el) {
 // re-renders identically regardless of which path started the cycle.
 // D65: the question "should this page ask for a refresh at all" is answered here, but WHAT that refresh fetches
 // is the server's decision, per source. So opening the app after two hours (D171; was six) reads the injury
-// feeds and leaves the football sources alone until the NFL week has moved on. The desktop's 2-hour scheduled
-// task does the same without anyone opening the app.
+// feeds and leaves the football sources alone until the NFL week has moved on. No computer task refreshes on a
+// timer: this, a press, and the weekly cloud run are the only starts (rule R248).
 export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
   if (isStatic()) return; // D67: the published copy never contacts a football source
   if (autoRefreshAttemptedThisLoad) return; // never more than once per page load

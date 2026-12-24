@@ -5,9 +5,9 @@
 // the win/full aggregation and the header are copied from team.js rather than shared beyond teamSideSeg/teamPageState/
 // distList/the zone helpers (team.js's own render loop is entangled with its "lost" module state and its offense-only
 // tiles, so pulling more of it out would cost more than the duplication it would save).
-import { backLink } from "../router.js?v=cdcb0a911b";
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=cdcb0a911b";
-import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=cdcb0a911b";
+import { backLink } from "../router.js?v=369f2c8156";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=369f2c8156";
+import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=369f2c8156";
 import {
   aggregateTeams,
   teamReference,
@@ -17,16 +17,16 @@ import {
   defTargets,
   defCarries,
   SOFT_KEYS,
-} from "../agg_team.js?v=cdcb0a911b";
-import { gridRows } from "../agg_grid.js?v=cdcb0a911b";
-import { absences, isMissing } from "../agg_absence.js?v=cdcb0a911b";
-import { renderFilterBar } from "../filterbar.js?v=cdcb0a911b";
-import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=cdcb0a911b";
-import { windowName } from "./qbplayer.js?v=cdcb0a911b";
-import { lostCardHtml } from "./lost.js?v=cdcb0a911b";
-import { lineBlock } from "./kit.js?v=cdcb0a911b";
-import { nameOf } from "../names.js?v=cdcb0a911b";
-import { snapMethodNote } from "../agg.js?v=cdcb0a911b";
+} from "../agg_team.js?v=369f2c8156";
+import { gridRows } from "../agg_grid.js?v=369f2c8156";
+import { absences, isMissing } from "../agg_absence.js?v=369f2c8156";
+import { renderFilterBar } from "../filterbar.js?v=369f2c8156";
+import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=369f2c8156";
+import { windowName } from "./qbplayer.js?v=369f2c8156";
+import { lostCardHtml } from "./lost.js?v=369f2c8156";
+import { lineBlock } from "./kit.js?v=369f2c8156";
+import { nameOf } from "../names.js?v=369f2c8156";
+import { snapMethodNote } from "../agg.js?v=369f2c8156";
 import {
   teamPageState,
   teamSideSeg,
@@ -44,7 +44,7 @@ import {
   gridTileHref,
   lineStripHtml,
   lineStripSpec,
-} from "./team.js?v=cdcb0a911b";
+} from "./team.js?v=369f2c8156";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) + "%" : NA);
 // A missing figure on a kit.js lineBlock tile: lineBlock escapes every value, so the NA markup would print as text.

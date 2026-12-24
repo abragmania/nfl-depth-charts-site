@@ -4,9 +4,9 @@
 // league line (D181 totals); the pass zone field compares each cell with every attempt in the league; the target and
 // carry distributions list the club's pass catchers and ball carriers, each a way into his player page (D177
 // interactivity). Every figure comes from agg_team.js (pure); this file draws and wires clicks.
-import { backLink } from "../router.js?v=cdcb0a911b";
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=cdcb0a911b";
-import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=cdcb0a911b";
+import { backLink } from "../router.js?v=369f2c8156";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=369f2c8156";
+import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=369f2c8156";
 import {
   aggregateTeams,
   teamReference,
@@ -19,10 +19,10 @@ import {
   DEF_TIER,
   SOFT_KEYS,
   RANK_LOW_FIRST,
-} from "../agg_team.js?v=cdcb0a911b";
-import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=cdcb0a911b";
-import { absences, isMissing } from "../agg_absence.js?v=cdcb0a911b";
-import { renderFilterBar } from "../filterbar.js?v=cdcb0a911b";
+} from "../agg_team.js?v=369f2c8156";
+import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=369f2c8156";
+import { absences, isMissing } from "../agg_absence.js?v=369f2c8156";
+import { renderFilterBar } from "../filterbar.js?v=369f2c8156";
 import {
   esc,
   NA,
@@ -38,13 +38,13 @@ import {
   QB_ZONE_MODES,
   pfrNote,
   seasonLabel,
-} from "./qb.js?v=cdcb0a911b";
-import { windowName } from "./qbplayer.js?v=cdcb0a911b";
-import { lostCardHtml } from "./lost.js?v=cdcb0a911b";
-import { lineBlock } from "./kit.js?v=cdcb0a911b";
-import { depthBarHtml } from "../table.js?v=cdcb0a911b";
-import { snapMethodNote } from "../agg.js?v=cdcb0a911b";
-import { nameOf } from "../names.js?v=cdcb0a911b";
+} from "./qb.js?v=369f2c8156";
+import { windowName } from "./qbplayer.js?v=369f2c8156";
+import { lostCardHtml } from "./lost.js?v=369f2c8156";
+import { lineBlock } from "./kit.js?v=369f2c8156";
+import { depthBarHtml } from "../table.js?v=369f2c8156";
+import { snapMethodNote } from "../agg.js?v=369f2c8156";
+import { nameOf } from "../names.js?v=369f2c8156";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) + "%" : NA);
 // A missing figure on a kit.js lineBlock tile. lineBlock escapes every value, so the NA placeholder (HTML markup, for
