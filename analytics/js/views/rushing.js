@@ -4,10 +4,10 @@
 // direction was dropped by Adam. The columns read Production, Opportunity, Efficiency, then the ancillary groups (the
 // COLS note below). Every figure comes from agg_rush.js (pure); this file draws, sorts and wires clicks.
 // The weekly strips and the team pill are qb.js's, shared.
-import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=d9466d657c";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=d9466d657c";
-import { clubAbbr } from "../clublogo.js?v=d9466d657c";
-import { clubGames, tierNote, TIER_NAMES, MIN_POOL, POOL_PER_GAME, POOL_FLOOR, snapMethodNote } from "../agg.js?v=d9466d657c";
+import { fromQuery, toQuery, seasonsOf, weekLabel, POSITIONS } from "../filters.js?v=1066781ff1";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=1066781ff1";
+import { clubAbbr } from "../clublogo.js?v=1066781ff1";
+import { clubGames, tierNote, TIER_NAMES, MIN_POOL, POOL_PER_GAME, POOL_FLOOR, snapMethodNote } from "../agg.js?v=1066781ff1";
 import {
   aggregateRush,
   rushReference,
@@ -20,11 +20,11 @@ import {
   RUSH_TIER_KEYS,
   BIN_LABELS,
   GOAL_LINE,
-} from "../agg_rush.js?v=d9466d657c";
-import { renderFilterBar } from "../filterbar.js?v=d9466d657c";
-import { decorateDeciding } from "../deciding.js?v=d9466d657c";
-import { involvementSignals, signalHtml } from "../agg_signal.js?v=d9466d657c";
-import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=d9466d657c";
+} from "../agg_rush.js?v=1066781ff1";
+import { renderFilterBar } from "../filterbar.js?v=1066781ff1";
+import { decorateDeciding } from "../deciding.js?v=1066781ff1";
+import { involvementSignals, signalHtml } from "../agg_signal.js?v=1066781ff1";
+import { esc, NA, isNum, pct, fix, signed, int, teamPill, qbStrips, seasonLabel } from "./qb.js?v=1066781ff1";
 import {
   DK_TIPS,
   CATCH_TIP,
@@ -54,7 +54,7 @@ import {
   hlOf,
   withHl,
   scrollToHl,
-} from "../table.js?v=d9466d657c";
+} from "../table.js?v=1066781ff1";
 
 // 👁 fix round, finding 4: qb.js's fix()/int() print JS's native ASCII hyphen for a negative value ("-2", "-0.12"),
 // while epaCar/epaTgt/epaOpp/ryoeAtt on this same table already use signed() and print the true minus ("−0.90").

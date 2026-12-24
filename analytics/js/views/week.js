@@ -15,14 +15,14 @@
 //       position (agg_week.js weekAllowedCells + vsUsualFor, drawn by kit.js vsUsualCell: the strip's own figure and
 //       hover). An out starter is red with his fill-in beneath him.
 // Every figure is computed elsewhere; this file loads, picks and draws.
-import { backLink } from "../router.js?v=d9466d657c";
-import { fromQuery, toQuery, weekLabel } from "../filters.js?v=d9466d657c";
-import { loadFor, loadTeams, loadStatusFeed, loadTeamView } from "../data.js?v=d9466d657c";
-import { aggregateTeams, teamReference, teamTargets, teamCarries } from "../agg_team.js?v=d9466d657c";
-import { gridRows } from "../agg_grid.js?v=d9466d657c";
-import { trendFigures } from "../agg_player.js?v=d9466d657c";
-import { qbTrend, aggregateQb } from "../agg_qb.js?v=d9466d657c";
-import { posGroup } from "../agg_allowed.js?v=d9466d657c";
+import { backLink } from "../router.js?v=1066781ff1";
+import { fromQuery, toQuery, weekLabel } from "../filters.js?v=1066781ff1";
+import { loadFor, loadTeams, loadStatusFeed, loadTeamView } from "../data.js?v=1066781ff1";
+import { aggregateTeams, teamReference, teamTargets, teamCarries } from "../agg_team.js?v=1066781ff1";
+import { gridRows } from "../agg_grid.js?v=1066781ff1";
+import { trendFigures } from "../agg_player.js?v=1066781ff1";
+import { qbTrend, aggregateQb } from "../agg_qb.js?v=1066781ff1";
+import { posGroup } from "../agg_allowed.js?v=1066781ff1";
 import {
   weekState,
   seasonBlocks,
@@ -33,14 +33,14 @@ import {
   gameOdds,
   skillStarters,
   resolveWeekRoute,
-} from "../agg_week.js?v=d9466d657c";
-import { gamesBarHtml, wireGamesToggle, fmtKickoffET } from "../../../js/gamesbar.js?v=d9466d657c";
-import { esc, isNum, pct, teamPill, pfrNote } from "./qb.js?v=d9466d657c";
-import { shareSample, shareCountHtml } from "../table.js?v=d9466d657c";
-import { snapMethodNote, SNAP_SHARE_DEF } from "../agg.js?v=d9466d657c";
-import { teamPageState, playCallingHtml, olineBlockHtml, olineStripHtml } from "./team.js?v=d9466d657c";
-import { dlineBlockHtml, coverageTilesHtml, dlineStripHtml, coverageStripHtml } from "./team_def.js?v=d9466d657c";
-import { vsUsualCell, statusChip, statusNameClass, fmtVsUsual, WEEK_TREND_LABELS } from "./kit.js?v=d9466d657c";
+} from "../agg_week.js?v=1066781ff1";
+import { gamesBarHtml, wireGamesToggle, fmtKickoffET } from "../../../js/gamesbar.js?v=1066781ff1";
+import { esc, isNum, pct, teamPill, pfrNote } from "./qb.js?v=1066781ff1";
+import { shareSample, shareCountHtml } from "../table.js?v=1066781ff1";
+import { snapMethodNote, SNAP_SHARE_DEF } from "../agg.js?v=1066781ff1";
+import { teamPageState, playCallingHtml, olineBlockHtml, olineStripHtml } from "./team.js?v=1066781ff1";
+import { dlineBlockHtml, coverageTilesHtml, dlineStripHtml, coverageStripHtml } from "./team_def.js?v=1066781ff1";
+import { vsUsualCell, statusChip, statusNameClass, fmtVsUsual, WEEK_TREND_LABELS } from "./kit.js?v=1066781ff1";
 
 const DASH = "–";
 // The games strip from inside the analytics app: a chip opens the depth chart's Matchup page one folder up, its

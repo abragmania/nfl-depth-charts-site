@@ -8,9 +8,9 @@
 // through its bottom edge, or along the seam under the banner), so no line runs across another part.
 // planLeaders is the pure layout (measured boxes in, lines and label positions out); tests/guide.test.mjs drives it.
 // GUIDE_CALLOUTS is also the claims table: each sentence names the rulings it rests on.
-import { renderColumn, esc, fitNames } from "./cards.js?v=d9466d657c";
-import { layoutStyle } from "./field.js?v=d9466d657c";
-import { registerView } from "./viewfit.js?v=d9466d657c";
+import { renderColumn, esc, fitNames } from "./cards.js?v=1066781ff1";
+import { layoutStyle } from "./field.js?v=1066781ff1";
+import { registerView } from "./viewfit.js?v=1066781ff1";
 
 // ---- the sample: a right tackle column on a made-up club -----------------------------------------------------
 // The opening starter is on IR, so the first healthy man below him plays and takes line one with the green
@@ -57,7 +57,7 @@ export const SAMPLE_SLOT = {
     man("castile", "Byron Castile", 72, 86, {
       role: "STARTER_OUT",
       openingStarter: true,
-      status: { code: "IR", label: "Injured Reserve", detail: "Knee", returnDate: "2026-10-18T12:00:00Z" },
+      status: { code: "IR", label: "Injured Reserve", detail: "Knee" },
     }),
     man("munro", "Theo Munro", 79, 72, { role: "ACTIVE", signals: ["NEW_ARRIVAL"], snapHistory: snaps(100, 100, 0) }),
     man("bell", "Ike Bell", 63, 64, {
@@ -134,6 +134,8 @@ export const STATUS_KEY = [
   ["INACTIVE", "on the game-day inactive list"],
   ["PS", "up from the practice squad"],
   ["NR", "no Madden rating"],
+  ["Wk1", "opened the season as the starter here and has since been passed on the chart"],
+  ["grey position tag", "also listed at that position on the club's chart"],
 ];
 export const STATUS_KEY_RULINGS = ["D25", "D26", "D60", "D81", "D105"];
 

@@ -7,15 +7,15 @@
 // Under the grid, D196's "What each defense allows, by position" (views/allowed_table.js; Adam, 2026-09-25: on this
 // page, not the Defense page), on the same filters and window; its own sort (psort, pdir) and vs-usual switch (vs=1)
 // ride in the same hash. The Rating / Rank switch is the grid's only.
-import { fromQuery, toQuery, seasonsOf, weekLabel, defaultState } from "../filters.js?v=d9466d657c";
-import { loadFor, loadTeams } from "../data.js?v=d9466d657c";
-import { aggregateTeams } from "../agg_team.js?v=d9466d657c";
-import { allowedByPosition, allowedVsUsual } from "../agg_allowed.js?v=d9466d657c";
-import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=d9466d657c";
-import { renderFilterBar } from "../filterbar.js?v=d9466d657c";
-import { esc, teamPill, seasonLabel } from "./qb.js?v=d9466d657c";
-import { teamPageState, ordinal } from "./team.js?v=d9466d657c";
-import { allowedState, allowedQuery, posCells, allowedSectionHtml, posBestDir } from "./allowed_table.js?v=d9466d657c";
+import { fromQuery, toQuery, seasonsOf, weekLabel, defaultState } from "../filters.js?v=1066781ff1";
+import { loadFor, loadTeams } from "../data.js?v=1066781ff1";
+import { aggregateTeams } from "../agg_team.js?v=1066781ff1";
+import { allowedByPosition, allowedVsUsual } from "../agg_allowed.js?v=1066781ff1";
+import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=1066781ff1";
+import { renderFilterBar } from "../filterbar.js?v=1066781ff1";
+import { esc, teamPill, seasonLabel } from "./qb.js?v=1066781ff1";
+import { teamPageState, ordinal } from "./team.js?v=1066781ff1";
+import { allowedState, allowedQuery, posCells, allowedSectionHtml, posBestDir } from "./allowed_table.js?v=1066781ff1";
 
 const SIDES = [
   ["off", "Offense"],
