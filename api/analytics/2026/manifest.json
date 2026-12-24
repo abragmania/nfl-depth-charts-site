@@ -59,27 +59,27 @@
  "weeks": [
   {
    "week": 1,
-   "hash": "39807f0cee6679bf",
+   "hash": "c9cc7b9da73bdf11",
    "plays": 1924,
-   "builtAt": "2026-12-24T18:09:18.752Z"
+   "builtAt": "2026-12-24T18:36:14.722Z"
   },
   {
    "week": 2,
-   "hash": "ac82350d5a87ddc7",
+   "hash": "f3eef53e750c0c92",
    "plays": 1936,
-   "builtAt": "2026-12-24T18:09:18.752Z"
+   "builtAt": "2026-12-24T18:36:14.722Z"
   },
   {
    "week": 3,
-   "hash": "6acc1fdd1ed7dc21",
+   "hash": "9c19a9a9f5be8a97",
    "plays": 2000,
-   "builtAt": "2026-12-24T18:09:18.752Z"
+   "builtAt": "2026-12-24T18:36:14.722Z"
   },
   {
    "week": 4,
-   "hash": "505fd9ccd0a7ca7a",
+   "hash": "3228cdd1cdd32036",
    "plays": 1990,
-   "builtAt": "2026-12-24T18:09:18.752Z"
+   "builtAt": "2026-12-24T18:36:14.722Z"
   },
   {
    "week": 5,
@@ -125,9 +125,9 @@
   },
   {
    "week": 12,
-   "hash": "06769715c6cdaddb",
+   "hash": "d22588cf32af2ed7",
    "plays": 1952,
-   "builtAt": "2026-12-24T18:09:18.752Z"
+   "builtAt": "2026-12-24T18:36:14.722Z"
   },
   {
    "week": 13,
@@ -151,7 +151,10 @@
  "throughWeek": 15,
  "currentWeek": 16,
  "heldUntil": "2026-12-29T10:00:00.000Z",
+ "routesMissing": [],
+ "pfrMissing": [],
  "hasMadden": true,
+ "pfrUncharted": "e27fa39c15348cb9",
  "snapPatches": "15cdecc72eec8fb7",
  "sources": {
   "pbp": {
