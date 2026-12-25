@@ -18,17 +18,17 @@ import {
   snapMethodNote,
   routeTotalEstText,
   routeMark,
-} from "./agg.js?v=05c1abc9de";
-import { weekLabel, POSITIONS, seasonsOf } from "./filters.js?v=05c1abc9de";
-import { svgSize } from "../../js/rempx.js?v=05c1abc9de";
-import { rzI5Shares } from "./agg_player.js?v=05c1abc9de";
+} from "./agg.js?v=2727f8689d";
+import { weekLabel, POSITIONS, seasonsOf } from "./filters.js?v=2727f8689d";
+import { svgSize } from "../../js/rempx.js?v=2727f8689d";
+import { rzI5Shares } from "./agg_player.js?v=2727f8689d";
 // D196: the injury badge and red-name rule, kit.js's own copy (built the same round by the player-page builder,
 // which owns kit.js/analytics_recut.css) - re-exported here so the Receivers/QB/Running backs tables draw the
 // exact same badge, in the exact same CSS (.an-stchip/.an-st-*, already in analytics_recut.css), as the player
 // pages, rather than keeping a second parallel implementation.
-import { statusChip, statusNameClass } from "./views/kit.js?v=05c1abc9de";
-import { involvementSignals, signalHtml } from "./agg_signal.js?v=05c1abc9de";
-import { clubChip, clubAbbr } from "./clublogo.js?v=05c1abc9de";
+import { statusChip, statusNameClass } from "./views/kit.js?v=2727f8689d";
+import { involvementSignals, signalHtml } from "./agg_signal.js?v=2727f8689d";
+import { clubChip, clubAbbr } from "./clublogo.js?v=2727f8689d";
 export { statusChip, statusNameClass };
 
 const esc = (s) =>

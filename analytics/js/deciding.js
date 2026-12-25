@@ -10,12 +10,12 @@
 //     vsUsualFor; kit.js vsUsualCell, so the figure, colour and rank are the This-week strip's, never recomputed here).
 //     Current season only: a past season's table (or a club the teams file lacks) gets dashes. wkOpp sorts by club,
 //     wkVs by the DK/g vs-usual figure.
-import { aggregateUsage } from "./agg.js?v=05c1abc9de";
-import { aggregateRush } from "./agg_rush.js?v=05c1abc9de";
-import { aggregateQb } from "./agg_qb.js?v=05c1abc9de";
-import { posGroup } from "./agg_allowed.js?v=05c1abc9de";
-import { nextGame, vsUsualFor, weekAllowedCells, weekState, seasonBlocks, VS_USUAL_TEXT } from "./agg_week.js?v=05c1abc9de";
-import { vsUsualCell } from "./views/kit.js?v=05c1abc9de";
+import { aggregateUsage } from "./agg.js?v=2727f8689d";
+import { aggregateRush } from "./agg_rush.js?v=2727f8689d";
+import { aggregateQb } from "./agg_qb.js?v=2727f8689d";
+import { posGroup } from "./agg_allowed.js?v=2727f8689d";
+import { nextGame, vsUsualFor, weekAllowedCells, weekState, seasonBlocks, VS_USUAL_TEXT } from "./agg_week.js?v=2727f8689d";
+import { vsUsualCell } from "./views/kit.js?v=2727f8689d";
 
 const esc = (s) =>
   String(s ?? "").replace(

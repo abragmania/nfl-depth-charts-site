@@ -1,5 +1,5 @@
-import { getTeams } from "./api.js?v=05c1abc9de";
-import { gamesRowHtml, wireGamesToggle } from "./gamesbar.js?v=05c1abc9de";
+import { getTeams } from "./api.js?v=2727f8689d";
+import { gamesRowHtml, wireGamesToggle } from "./gamesbar.js?v=2727f8689d";
 
 export const DIVISION_ORDER = [
   "AFC East",

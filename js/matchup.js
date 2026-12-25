@@ -8,7 +8,7 @@
 //
 // Route #/matchup/:a/:b renders A-offense-over-B-defense; #/matchup/:a alone resolves B from A's
 // header.nextOpponent (this week's schedule) and redirects, or shows a picker on a bye week.
-import { getTeams, getTeam } from "./api.js?v=05c1abc9de";
+import { getTeams, getTeam } from "./api.js?v=2727f8689d";
 import {
   esc,
   renderColumn,
@@ -18,15 +18,15 @@ import {
   espnSchemeOf,
   unitTagsHtml,
   assetUrl,
-} from "./cards.js?v=05c1abc9de";
-import { computeLayout, renderFieldSvg, renderLevelLabels } from "./field.js?v=05c1abc9de";
-import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE } from "./viewfit.js?v=05c1abc9de";
-import { navStripHtml, wireNav } from "./nav.js?v=05c1abc9de";
-import { isLightWash } from "./landing.js?v=05c1abc9de";
+} from "./cards.js?v=2727f8689d";
+import { computeLayout, renderFieldSvg, renderLevelLabels } from "./field.js?v=2727f8689d";
+import { mountScaledField, disposeCurrentView, MIN_READABLE_SCALE } from "./viewfit.js?v=2727f8689d";
+import { navStripHtml, wireNav } from "./nav.js?v=2727f8689d";
+import { isLightWash } from "./landing.js?v=2727f8689d";
 // D173: this week's games strip (shared with the landing page) and the game line for the game being viewed.
-import { gamesBarHtml, gameLineHtml, findGame, wireGamesToggle } from "./gamesbar.js?v=05c1abc9de";
+import { gamesBarHtml, gameLineHtml, findGame, wireGamesToggle } from "./gamesbar.js?v=2727f8689d";
 // D111: one legend, drawn on both pages (see matchupLegendHtml). D134: one reduced-depth option object too.
-import { legendHtml, wireLegend, REDUCED_DEPTH_OPTS, sampleChipHtml } from "./team.js?v=05c1abc9de";
+import { legendHtml, wireLegend, REDUCED_DEPTH_OPTS, sampleChipHtml } from "./team.js?v=2727f8689d";
 
 const dash = "\u2014";
 const record = (r) => (r ? `${r.wins}-${r.losses}${r.ties ? "-" + r.ties : ""}` : dash);

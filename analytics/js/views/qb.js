@@ -5,13 +5,13 @@
 // pocket passers sit quiet; the expanded row gives passing the dominant block and rushing its own block beside it.
 // Every figure comes from agg_qb.js (pure); this file draws, sorts and wires clicks. The chart helpers below
 // (signed weekly strips, the QB zone field, the team pill) are shared with the QB player page (qbplayer.js).
-import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, isSituational } from "../filters.js?v=05c1abc9de";
-import { svgSize } from "../../../js/rempx.js?v=05c1abc9de";
-import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=05c1abc9de";
-import { clubGames } from "../agg.js?v=05c1abc9de";
-import { aggregateQb, qbReference, qbTier, qbZones, sortQbRows, QB_MIN_DB } from "../agg_qb.js?v=05c1abc9de";
-import { renderFilterBar } from "../filterbar.js?v=05c1abc9de";
-import { clubChip, clubAbbr } from "../clublogo.js?v=05c1abc9de";
+import { fromQuery, toQuery, seasonsOf, weekLabel, splitKey, isSituational } from "../filters.js?v=2727f8689d";
+import { svgSize } from "../../../js/rempx.js?v=2727f8689d";
+import { loadFor, loadTeams, loadStatusFeed, displayName } from "../data.js?v=2727f8689d";
+import { clubGames } from "../agg.js?v=2727f8689d";
+import { aggregateQb, qbReference, qbTier, qbZones, sortQbRows, QB_MIN_DB } from "../agg_qb.js?v=2727f8689d";
+import { renderFilterBar } from "../filterbar.js?v=2727f8689d";
+import { clubChip, clubAbbr } from "../clublogo.js?v=2727f8689d";
 import {
   statusChip,
   statusNameClass,
@@ -33,7 +33,7 @@ import {
   WK_COLS,
   L3_NOTE,
   wireView,
-} from "../table.js?v=05c1abc9de";
+} from "../table.js?v=2727f8689d";
 
 export const esc = (s) =>
   String(s ?? "").replace(
@@ -667,7 +667,7 @@ export async function renderQb(ctx, query) {
   // demand: deciding.js reaches the allowed table, which imports this file, so a static import here would be a cycle.
   if (qbWantsDeciding(st)) {
     try {
-      (await import("../deciding.js?v=05c1abc9de")).decorateDeciding(agg.rows, "qb", {
+      (await import("../deciding.js?v=2727f8689d")).decorateDeciding(agg.rows, "qb", {
         blocks: data.blocks,
         players: data.players,
         st,

@@ -10,8 +10,8 @@
 // A cell's RANK: competition ranking on the value rounded to the digits the page shows (1, 2, 2, 4), best first.
 // A club with no value is null everywhere (value, rating, rank, n) and is not counted in anyone's mean, deviation,
 // rank or n.
-import { OFF_TIER, DEF_TIER } from "./agg_team.js?v=05c1abc9de";
-import { nameOf } from "./names.js?v=05c1abc9de";
+import { OFF_TIER, DEF_TIER } from "./agg_team.js?v=2727f8689d";
+import { nameOf } from "./names.js?v=2727f8689d";
 
 // Frozen all the way down (the table is shared by every page that draws the grid).
 const deepFreeze = (o) => {
