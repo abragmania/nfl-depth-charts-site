@@ -478,12 +478,20 @@ td[class*=" t-"] > span { color:var(--t); font-weight:700; }
 .an-rush-zone b { display:block; color:var(--ink); font-size:1rem; }
 
 /* ---- teams picker (#/teams) and the team page (#/team/:abbr, the offense) ---- */
-.an-tm-grid { display:grid; grid-template-columns:repeat(4, minmax(13.75rem, 17.5rem)); gap:.875rem 1.125rem; margin-top:.375rem; }
+.an-tm-grid { display:grid; grid-template-columns:repeat(4, minmax(13.75rem, 1fr)); gap:.875rem 1.125rem; margin-top:.375rem; }
 @media (max-width:1100px) { .an-tm-grid { grid-template-columns:repeat(2, minmax(12.5rem, 1fr)); } }
 .an-tm-div { background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-card); padding:.625rem .75rem; }
 .an-tm-pick { display:flex; align-items:center; gap:.5625rem; padding:.25rem .125rem; }
 .an-tm-pick > a:last-child { color:var(--ink); text-decoration:none; font-weight:600; font-size:.8125rem; }
 .an-tm-pick > a:last-child:hover { color:var(--accent); }
+/* On a wide window the cards fill the page, so the rows grow with them instead of leaving small names in big boxes. */
+@media (min-width:1500px) {
+  .an-tm-div { padding:1rem 1.25rem; }
+  .an-tm-pick { gap:1rem; padding:.5rem .125rem; }
+  .an-tm-pick > a:last-child { font-size:1.125rem; }
+  .an-tm-pick .an-teampill.an-logo.an-tm-pill { width:3rem; height:2.625rem; }
+  .an-tm-pick .an-teampill.an-logo.an-tm-pill img { width:2.75rem; height:2.75rem; }
+}
 .an-tm-pill { min-width:2.5rem; text-align:center; font-size:.75rem; padding:.125rem .4375rem; }
 .an-teams .an-sub a { color:var(--accent); }
 .an-tm-headpill { font-size:.9375rem; padding:.1875rem .625rem; }

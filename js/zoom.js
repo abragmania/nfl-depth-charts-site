@@ -17,7 +17,7 @@
 // reusing the SAME class names cards.js/styles.css already define (card, tier-elite/strong/avg/weak/flat,
 // card-banner, banner-out, banner-active, badge*, rating-pill, tray-label/tray-chip)
 // rather than inventing parallel styles.
-import { getTeams, getTeam, invalidateTeam } from "./api.js?v=0e9199b0f5";
+import { getTeams, getTeam, invalidateTeam } from "./api.js?v=3edb08d53b";
 import {
   esc,
   BAND_DISPLAY,
@@ -31,11 +31,11 @@ import {
   snapHistoryHtml,
   withClubRole,
   gameEndNote,
-} from "./cards.js?v=0e9199b0f5";
-import { headerHtml, mountTeamField, teamBodyHtml } from "./team.js?v=0e9199b0f5";
-import { SIDE_CARD_W, SIDE_MAX_DEPTH_ROWS } from "./field.js?v=0e9199b0f5";
-import { fitToViewport, disposeCurrentView, SIDE_MIN_READABLE_SCALE } from "./viewfit.js?v=0e9199b0f5";
-import { navStripHtml, wireNav } from "./nav.js?v=0e9199b0f5";
+} from "./cards.js?v=3edb08d53b";
+import { headerHtml, mountTeamField, teamBodyHtml } from "./team.js?v=3edb08d53b";
+import { SIDE_CARD_W, SIDE_MAX_DEPTH_ROWS } from "./field.js?v=3edb08d53b";
+import { fitToViewport, disposeCurrentView, SIDE_MIN_READABLE_SCALE } from "./viewfit.js?v=3edb08d53b";
+import { navStripHtml, wireNav } from "./nav.js?v=3edb08d53b";
 
 // Which unit a #/team/X/group/BAND route belongs to, and what each band is called in prose. D72 retired
 // this file's own level tables (OFF_BAND_LEVEL / DEF_LEVEL_SEQUENCE and friends): a side page's levels,

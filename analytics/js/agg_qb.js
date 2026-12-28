@@ -52,9 +52,9 @@ import {
   plainMean,
   snapGame,
   poolSnapShare,
-} from "./agg.js?v=0e9199b0f5";
-import { gamesInWindow, playPredicate, isSituational } from "./filters.js?v=0e9199b0f5";
-import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=0e9199b0f5";
+} from "./agg.js?v=3edb08d53b";
+import { gamesInWindow, playPredicate, isSituational } from "./filters.js?v=3edb08d53b";
+import { fantasyByPlayer, dkFields } from "./agg_fantasy.js?v=3edb08d53b";
 
 const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(+v) ? null : +v);
 const truthy = (v) => v === true || v === 1 || v === "1" || v === "true";
