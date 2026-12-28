@@ -4,9 +4,9 @@
 // league line (D181 totals); the pass zone field compares each cell with every attempt in the league; the target and
 // carry distributions list the club's pass catchers and ball carriers, each a way into his player page (D177
 // interactivity). Every figure comes from agg_team.js (pure); this file draws and wires clicks.
-import { backLink } from "../router.js?v=2727f8689d";
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=2727f8689d";
-import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=2727f8689d";
+import { backLink } from "../router.js?v=0e9199b0f5";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=0e9199b0f5";
+import { loadFor, loadTeams, loadStatusFeed, loadClubCards, displayName } from "../data.js?v=0e9199b0f5";
 import {
   aggregateTeams,
   teamReference,
@@ -19,10 +19,10 @@ import {
   DEF_TIER,
   SOFT_KEYS,
   RANK_LOW_FIRST,
-} from "../agg_team.js?v=2727f8689d";
-import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=2727f8689d";
-import { absences, isMissing } from "../agg_absence.js?v=2727f8689d";
-import { renderFilterBar } from "../filterbar.js?v=2727f8689d";
+} from "../agg_team.js?v=0e9199b0f5";
+import { gridRows, GRID_CATEGORIES, displayed } from "../agg_grid.js?v=0e9199b0f5";
+import { absences, isMissing } from "../agg_absence.js?v=0e9199b0f5";
+import { renderFilterBar } from "../filterbar.js?v=0e9199b0f5";
 import {
   esc,
   NA,
@@ -38,12 +38,12 @@ import {
   QB_ZONE_MODES,
   pfrNote,
   seasonLabel,
-} from "./qb.js?v=2727f8689d";
-import { windowName } from "./qbplayer.js?v=2727f8689d";
-import { lostCardHtml } from "./lost.js?v=2727f8689d";
-import { lineBlock } from "./kit.js?v=2727f8689d";
-import { depthBarHtml } from "../table.js?v=2727f8689d";
-import { snapMethodNote, routeMark, routeTotalEstText } from "../agg.js?v=2727f8689d";
+} from "./qb.js?v=0e9199b0f5";
+import { windowName } from "./qbplayer.js?v=0e9199b0f5";
+import { lostCardHtml } from "./lost.js?v=0e9199b0f5";
+import { lineBlock } from "./kit.js?v=0e9199b0f5";
+import { depthBarHtml } from "../table.js?v=0e9199b0f5";
+import { snapMethodNote, routeMark, routeTotalEstText } from "../agg.js?v=0e9199b0f5";
 
 // D241, PURE: a target row's window Routes figure for the club pages' Target distribution ("~N" when the window takes
 // in only part of an averaged span; "–" with none), and the hover's routes clause with the estimate's reason.
@@ -53,7 +53,7 @@ export const routesHoverText = (r) =>
   isNum(r?.routes)
     ? `; ${routesCellText(r)} routes (heatradar)${r.routesEst?.length ? ` (${routeTotalEstText(r.routesEst)})` : ""}`
     : "";
-import { nameOf } from "../names.js?v=2727f8689d";
+import { nameOf } from "../names.js?v=0e9199b0f5";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) + "%" : NA);
 // A missing figure on a kit.js lineBlock tile. lineBlock escapes every value, so the NA placeholder (HTML markup, for

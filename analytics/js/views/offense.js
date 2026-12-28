@@ -7,9 +7,9 @@
 //
 // The root <section> carries "an-def an-pl an-off": an-pl for the page spacing every analytics page shares, an-off
 // so a rule can address this page alone.
-import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=2727f8689d";
-import { svgSize } from "../../../js/rempx.js?v=2727f8689d";
-import { loadFor, loadTeams } from "../data.js?v=2727f8689d";
+import { fromQuery, toQuery, seasonsOf, weekLabel } from "../filters.js?v=0e9199b0f5";
+import { svgSize } from "../../../js/rempx.js?v=0e9199b0f5";
+import { loadFor, loadTeams } from "../data.js?v=0e9199b0f5";
 import {
   aggregateTeams,
   teamReference,
@@ -19,14 +19,14 @@ import {
   OFF_TIER,
   SOFT_KEYS,
   RANK_LOW_FIRST,
-} from "../agg_team.js?v=2727f8689d";
-import { TIER_NAMES } from "../agg.js?v=2727f8689d";
-import { renderFilterBar } from "../filterbar.js?v=2727f8689d";
-import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=2727f8689d";
-import { windowName } from "./qbplayer.js?v=2727f8689d";
-import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=2727f8689d";
-import { nameOf, headerOf } from "../names.js?v=2727f8689d";
-import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=2727f8689d";
+} from "../agg_team.js?v=0e9199b0f5";
+import { TIER_NAMES } from "../agg.js?v=0e9199b0f5";
+import { renderFilterBar } from "../filterbar.js?v=0e9199b0f5";
+import { esc, NA, isNum, pct, fix, signed, teamPill, qbStrips, pfrNote, seasonLabel } from "./qb.js?v=0e9199b0f5";
+import { windowName } from "./qbplayer.js?v=0e9199b0f5";
+import { moreFrom, visibleCols, allOpen, toggleMore, moreCell, fitOpen, wireMore } from "../table.js?v=0e9199b0f5";
+import { nameOf, headerOf } from "../names.js?v=0e9199b0f5";
+import { teamPageState, clubZoneField, clubZoneLegend, zonePlaysHtml, TEAM_ZONE_MODES } from "./team.js?v=0e9199b0f5";
 
 const P = (v, d = 1) => (isNum(v) ? pct(v, d) : NA);
 // The headline "how good are they" measure, EPA/play, leads the table with a bar (signed, centred on zero); the

@@ -8,9 +8,9 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=2727f8689d";
-import { mountPullNow } from "./site_pull.js?v=2727f8689d";
-import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=2727f8689d";
+import { isStatic, resolveUrl } from "./api.js?v=0e9199b0f5";
+import { mountPullNow } from "./site_pull.js?v=0e9199b0f5";
+import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=0e9199b0f5";
 
 const POLL_MS = 5000;
 
@@ -106,7 +106,8 @@ export async function poll(onEachStatus) {
 // POSTs /api/refresh, disables buttonEl with a spinner label, polls until the run finishes, then dispatches
 // "nfl:data-refreshed" on window so any page (team.js, landing.js) can reload without this file importing them.
 // D65: the plain button is never forced - the server decides per source what is actually due, so clicking it
-// twenty times does not re-ping the club sites. force:true (a deliberate "fetch everything now") is passed
+// twenty times does not re-ping the club sites. What it does read every time: injuries, game status, the lines,
+// Sleeper's list and the weather. force:true (a deliberate "fetch everything now") is passed
 // through as ?force=1 and makes the server ignore the cadence for that one run.
 export async function trigger(buttonEl, { force = false } = {}) {
   if (isStatic()) return; // D67: nothing to refresh - the published copy is a snapshot, and the button is hidden
@@ -280,8 +281,9 @@ export async function renderStatus(el) {
 // poll() and dispatches the same "nfl:data-refreshed" event as the manual trigger() so every open view
 // re-renders identically regardless of which path started the cycle.
 // D65: the question "should this page ask for a refresh at all" is answered here, but WHAT that refresh fetches
-// is the server's decision, per source. So opening the app after two hours (D171; was six) reads the injury
-// feeds and leaves the football sources alone until the NFL week has moved on. No computer task refreshes on a
+// is the server's decision, per source. So opening the app with data over two hours old reads what a press reads
+// (injuries, game status, the lines, Sleeper's list, the weather) and leaves the football sources alone until the NFL
+// week has moved on. No computer task refreshes on a
 // timer: this, a press, and the weekly cloud run are the only starts (rule R248).
 export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
   if (isStatic()) return; // D67: the published copy never contacts a football source

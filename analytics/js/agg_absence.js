@@ -78,9 +78,9 @@ import {
   poolSnapShare,
   countsAsClubAttempt,
   partialSpans,
-} from "./agg.js?v=2727f8689d";
-import { gamesInWindow, splitKey, weekInScope } from "./filters.js?v=2727f8689d";
-import { fantasyByPlayer } from "./agg_fantasy.js?v=2727f8689d";
+} from "./agg.js?v=0e9199b0f5";
+import { gamesInWindow, splitKey, weekInScope } from "./filters.js?v=0e9199b0f5";
+import { fantasyByPlayer } from "./agg_fantasy.js?v=0e9199b0f5";
 
 export const SKILL_POS = new Set(["QB", "RB", "FB", "WR", "TE"]);
 export const DEF_POS = new Set([
