@@ -23,9 +23,9 @@
 // note as on every other page; absences()'s own copy of the status is the fallback), cards (loadClubCards()'s map,
 // gsis -> { slot, ovr, posRank, posCount, maddenPos, role }; missing is fine), side ("both" by default; "off" leaves
 // the Defense names out, "def" draws only the Defense names, for the defense sub-page) }.
-import { esc, isNum } from "./qb.js?v=3edb08d53b";
-import { statusChip, statusNameClass, shortDate } from "./kit.js?v=3edb08d53b";
-import { snapMethodNote } from "../agg.js?v=3edb08d53b";
+import { esc, isNum } from "./qb.js?v=0910edf9da";
+import { statusChip, statusNameClass, shortDate } from "./kit.js?v=0910edf9da";
+import { snapMethodNote } from "../agg.js?v=0910edf9da";
 
 const BAND = (pos) => (pos === "RB" || pos === "FB" ? "BACKFIELD" : pos);
 const SKILL_BANDS = new Set(["QB", "BACKFIELD", "WR", "TE"]);

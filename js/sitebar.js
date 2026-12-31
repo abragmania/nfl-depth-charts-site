@@ -6,6 +6,8 @@
 // The depth-chart page loads this directly (a <script type="module"> in public/index.html); the analytics
 // page loads it as a side effect from public/analytics/js/main.js, the same pattern public/js/main.js already
 // uses for public/js/refresh.js.
+import "./arrive.js?v=0910edf9da"; // side effect only: both sections keep themselves on the newest code and data
+
 export function siteBarHtml(active) {
   // active: "depth" | "analytics". Hrefs are relative to whichever page loads this module: the analytics
   // page (one directory down from the site root) reaches the depth-chart app with "../", the depth-chart

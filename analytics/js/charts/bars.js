@@ -4,8 +4,8 @@
 // and when two seasons are loaded a divider with the season names separates them. Each week is one clickable
 // column (data-key) whose native tooltip gives the week, the opponent and every strip's value.
 // Same rules and look as the expanded leaderboard row (table.js weeklyBars), sized up for a page.
-import { weekLabel, splitKey } from "../filters.js?v=3edb08d53b";
-import { svgSize } from "../../../js/rempx.js?v=3edb08d53b";
+import { weekLabel, splitKey } from "../filters.js?v=0910edf9da";
+import { svgSize } from "../../../js/rempx.js?v=0910edf9da";
 
 const esc = (s) =>
   String(s ?? "").replace(

@@ -161,39 +161,39 @@
  "pfrMissing": [],
  "hasMadden": true,
  "pfrUncharted": "e27fa39c15348cb9",
- "snapPatches": "2f50846cef681e26",
+ "snapPatches": "e125bf6c86cd44a7",
  "sources": {
   "pbp": {
-   "fetchedAt": "2026-12-31T18:31:40.427Z",
+   "fetchedAt": "2026-12-31T19:56:39.814Z",
    "sha": "089c206616ce590e4f012887ecf8f9711a9258897e0133c679cbc79d39799c4d"
   },
   "ftn": {
-   "fetchedAt": "2026-12-31T18:31:41.375Z",
+   "fetchedAt": "2026-12-31T19:56:40.634Z",
    "sha": "6df83b15e08f2a37b5271d712b8caf82c796e4d26bf61ed1e9cdfda0062cd21e"
   },
   "ngs": {
-   "fetchedAt": "2026-12-31T18:31:42.067Z",
+   "fetchedAt": "2026-12-31T19:56:41.330Z",
    "sha": "2aedf0ea35032835"
   },
   "pfr": {
-   "fetchedAt": "2026-12-31T18:31:42.524Z",
+   "fetchedAt": "2026-12-31T19:56:41.743Z",
    "sha": "e61845dd66b8ff04"
   },
   "pfrRush": {
-   "fetchedAt": "2026-12-31T18:31:42.803Z",
+   "fetchedAt": "2026-12-31T19:56:41.996Z",
    "sha": "f4e75fef7ed990359b0812e9b24695499d91343411400259dcce9eb24255e5e4"
   },
   "pfrRec": {
-   "fetchedAt": "2026-12-31T18:31:43.074Z",
+   "fetchedAt": "2026-12-31T19:56:42.265Z",
    "sha": "84c9d6578752936cabf192639c2671e99c5d1e31e29b1006b8140184354139b7"
   },
   "routes": {
-   "fetchedAt": "2026-12-31T18:31:43.353Z",
+   "fetchedAt": "2026-12-31T19:56:42.513Z",
    "sha": "5bdab2fea8d881bc78ee981881874313a52bc7991bcec508bf675120682a7f9f"
   },
   "participation": null,
   "snaps": {
-   "fetchedAt": "2026-12-31T18:31:00.812Z",
+   "fetchedAt": "2026-12-31T19:55:40.725Z",
    "sha": "a7307da4053b32c50c7f9d1c331faa736dffef31eabe191f0bf9ec035cfe3b5f"
   }
  }

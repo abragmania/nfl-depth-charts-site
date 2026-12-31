@@ -8,9 +8,10 @@
 // (the <meta name="nfl-static"> flag publish.mjs injects); resolveUrl() maps /api/refresh/status onto the
 // published api/refresh/status.json.
 // Cloud pull: the published copy's Pull now (public/js/site_pull.js) sits beside its published-time chip instead.
-import { isStatic, resolveUrl } from "./api.js?v=3edb08d53b";
-import { mountPullNow } from "./site_pull.js?v=3edb08d53b";
-import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=3edb08d53b";
+import { isStatic, resolveUrl } from "./api.js?v=0910edf9da";
+import { mountPullNow } from "./site_pull.js?v=0910edf9da";
+import { freshnessMark, setFreshness, statusInputs } from "./freshness.js?v=0910edf9da";
+import { arrivalSettled, duringOwnCycle } from "./arrive.js?v=0910edf9da";
 
 const POLL_MS = 5000;
 
@@ -90,15 +91,34 @@ function setSpinning(buttonEl, on) {
   buttonEl.textContent = on ? "Refreshing…" : buttonEl.dataset.origLabel;
 }
 
-// Polls GET /api/refresh/status every 5s until running is false, then returns the final status (or null if
-// every poll failed, e.g. the server was unreachable throughout). Callable on its own — no argument
-// required — or with a tick callback (trigger() below uses this to know when to stop spinning).
-export async function poll(onEachStatus) {
+// Polls GET /api/refresh/status every 5s until running is false, then returns the final status. A server that restarts on
+// newer code just after it answered a press leaves a few reads unanswered while the cycle runs on, so an unanswered one is
+// asked again; an answer starts the count over. Returns null once a minute has passed with no answer: the cycle's end was
+// not seen, and the caller must not say the data was updated. onEachStatus is called with each answer, null for none;
+// wait is for tests.
+const STATUS_TRIES = 12;
+const NO_END_SEEN = "the server stopped answering, so whether the refresh finished is not known";
+export async function poll(onEachStatus, { wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
+  let unanswered = 0;
   for (;;) {
     const { ok, body } = await getJson("/api/refresh/status");
     const status = ok ? body : null;
     if (onEachStatus) onEachStatus(status);
-    if (!status || !status.running) return status;
+    if (status && !status.running) return status;
+    unanswered = status ? 0 : unanswered + 1;
+    if (unanswered > STATUS_TRIES) return null;
+    await wait(POLL_MS);
+  }
+}
+
+// POSTs /api/refresh. A server that is restarting on newer code says so (503) instead of being cut off in its answer; the
+// press is made again until the new one takes it.
+const RESTART_TRIES = 12;
+async function postRefresh(query = "") {
+  for (let tries = 1; ; tries++) {
+    const r = await getJson(`/api/refresh${query}`, { method: "POST" });
+    const away = r.body?.error?.code === "restarting" || (tries > 1 && r.networkError);
+    if (!away || tries >= RESTART_TRIES) return r;
     await new Promise((resolve) => setTimeout(resolve, POLL_MS));
   }
 }
@@ -111,12 +131,14 @@ export async function poll(onEachStatus) {
 // through as ?force=1 and makes the server ignore the cadence for that one run.
 export async function trigger(buttonEl, { force = false } = {}) {
   if (isStatic()) return; // D67: nothing to refresh - the published copy is a snapshot, and the button is hidden
+  await duringOwnCycle(() => press(buttonEl, force));
+}
+
+async function press(buttonEl, force) {
   setSpinning(buttonEl, true);
   let notRefreshed = false;
   try {
-    const { ok, status, body, networkError } = await getJson(`/api/refresh${force ? "?force=1" : ""}`, {
-      method: "POST",
-    });
+    const { ok, status, body, networkError } = await postRefresh(force ? "?force=1" : "");
     if (networkError) throw new Error("could not reach the server");
     // A 409 other than already_running refreshed nothing and is an error Adam sees.
     if (status === 409 && body?.error?.code !== "already_running") {
@@ -124,10 +146,11 @@ export async function trigger(buttonEl, { force = false } = {}) {
       throw new Error(body?.error?.message || "this computer did not refresh");
     }
     if (!ok && status !== 409) throw new Error(body?.error?.message || `refresh failed to start (${status})`);
-    // A 409 already_running means one is already running (e.g. the scheduled task fired moments ago) - fall
-    // through and poll that run instead of treating it as a failure.
+    // A 409 already_running means one is already running (another tab's, or the one that takes in newer data from
+    // GitHub) - fall through and poll that run instead of treating it as a failure.
     const final = await poll();
-    showPublishNote(final?.publish ?? null);
+    if (!final) throw new Error(NO_END_SEEN);
+    showPublishNote(final.publish ?? null);
     window.dispatchEvent(new CustomEvent("nfl:data-refreshed"));
   } catch (e) {
     console.error("NFLRefresh.trigger failed:", e);
@@ -284,7 +307,8 @@ export async function renderStatus(el) {
 // is the server's decision, per source. So opening the app with data over two hours old reads what a press reads
 // (injuries, game status, the lines, Sleeper's list, the weather) and leaves the football sources alone until the NFL
 // week has moved on. No computer task refreshes on a
-// timer: this, a press, and the weekly cloud run are the only starts (rule R248).
+// timer: this, a press, and the weekly cloud run are the only starts, beside the cycle that takes in data another
+// computer or the cloud already read (tools/app_arrive.mjs). That one is waited for first, so what it brought counts here.
 export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
   if (isStatic()) return; // D67: the published copy never contacts a football source
   if (autoRefreshAttemptedThisLoad) return; // never more than once per page load
@@ -293,26 +317,31 @@ export async function autoRefreshIfStale({ maxAgeHours = 2 } = {}) {
   const lastAttempt = readLastAutoRefreshAttempt();
   if (lastAttempt && Date.now() - lastAttempt < AUTO_REFRESH_MIN_GAP_MS) return; // never more than once/hour
 
+  await arrivalSettled();
   const { ok, body } = await getJson("/api/refresh/status");
   if (!ok || !body) return; // server unreachable - nothing to trigger, and no point recording an attempt
-  if (body.running) return; // a scheduled run, a manual click, or another tab already started one
+  if (body.running) return; // a press or another tab already started one
 
   const newest = body.lastRun?.finishedAt ?? newestSuccess(body.sources);
   const ageHours = newest ? (Date.now() - Date.parse(newest)) / 3_600_000 : Infinity;
   if (Number.isFinite(ageHours) && ageHours <= maxAgeHours) return; // fresh enough - nothing to do
 
   writeLastAutoRefreshAttempt(Date.now());
+  await duringOwnCycle(autoRefresh);
+}
+
+async function autoRefresh() {
   try {
     showAutoRefreshToast("Refreshing data…");
-    const { ok: postOk, status, body, networkError } = await getJson("/api/refresh", { method: "POST" });
+    const { ok: postOk, status, body, networkError } = await postRefresh();
     if (networkError) throw new Error("could not reach the server");
-    // 409 already_running = a run started between our status check and this POST (another tab, the scheduled task,
-    // a manual click) - not a failure, just poll that run instead, exactly like trigger() does. Any other 409
+    // 409 already_running = a run started between our status check and this POST (another tab, a manual click)
+    // - not a failure, just poll that run instead, exactly like trigger() does. Any other 409
     // refreshed nothing, so "Data updated" is never shown for it.
     if (status === 409 && body?.error?.code !== "already_running")
       throw new Error(body?.error?.message || "this computer did not refresh");
     if (!postOk && status !== 409) throw new Error(`auto-refresh failed to start (${status})`);
-    await poll();
+    if (!(await poll())) throw new Error(NO_END_SEEN);
     showAutoRefreshToast("Data updated");
     window.dispatchEvent(new CustomEvent("nfl:data-refreshed"));
     hideAutoRefreshToast();
